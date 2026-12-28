@@ -1,0 +1,11 @@
+name: MiaoTag viewer updated
+on:
+  push:
+    branches: [feat/a6, feat/a7]
+    paths: [Start.html, 'visuals/**', .github/workflows/viewer.yml]
+permissions: {}
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo 'The main branch will rebuild all three viewers.'

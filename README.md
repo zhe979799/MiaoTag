@@ -1,5 +1,15 @@
 # 喵迹 A7 · Air8000A 双平板猫用定位器
 
+## [三维展厅](https://zhe979799.github.io/MiaoTag/)与物料清单
+
+| 版本及交互模型 | 每台板级 BOM | 电池、天线、结构件与服务 |
+| --- | --- | --- |
+| [A5](https://zhe979799.github.io/MiaoTag/a5/) | [主板 48 件](https://github.com/zhe979799/MiaoTag/blob/main/hardware/BOM.csv) | [整机附件](https://github.com/zhe979799/MiaoTag/blob/main/hardware/Accessories.csv) |
+| [A6](https://zhe979799.github.io/MiaoTag/a6/) | [主板 48 件](https://github.com/zhe979799/MiaoTag/blob/feat/a6/hardware/Main/BOM.csv) · [USB 板 6 件](https://github.com/zhe979799/MiaoTag/blob/feat/a6/hardware/USB/BOM.csv) | [整机附件](https://github.com/zhe979799/MiaoTag/blob/feat/a6/hardware/Accessories.csv) |
+| [A7](https://zhe979799.github.io/MiaoTag/a7/) | [核心板 32 件](https://github.com/zhe979799/MiaoTag/blob/feat/a7/hardware/Core/BOM.csv) · [电源板 21 件](https://github.com/zhe979799/MiaoTag/blob/feat/a7/hardware/Power/BOM.csv) | [整机附件](https://github.com/zhe979799/MiaoTag/blob/feat/a7/hardware/Accessories.csv) |
+
+板级件数按 Quantity 合计。A6 整机附件中的 USB 小板预算与小板单独报价不能重复计入。附件目标价与样机参数待实物确认。
+
 **A7 把两块功能板真正叠起来了。** 31 × 26 mm 的核心板放在靠颈侧，31 × 12.6 mm 电源板覆盖前半部。电池紧挨电源板，不再单独垫高一层。机身前缘用普通 USB-C 线充电，不需要专用充电座。当前是做过数字校核的工程设计，未打样、烧录实机或给动物试戴。
 
 [打开离线 3D 和剖面](Start.html) · [一页总览](design/A7.pdf) · [纸样与装配图](design/Scale.pdf) · [手机控制页](index.html) · [电路总图](hardware/System.pdf) · [可编辑预算](design/Budget.xlsx)
