@@ -1,0 +1,52 @@
+name: MiaoTag Pages
+on:
+  push:
+    branches: [main]
+    paths: [case/Preview.html, 'visuals/**', .github/gallery.py, .github/workflows/pages.yml]
+  workflow_run:
+    workflows: ['MiaoTag viewer updated']
+    types: [completed]
+    branches: [feat/a6, feat/a7]
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: gallery-pages
+  cancel-in-progress: false
+jobs:
+  package:
+    if: github.ref == 'refs/heads/main' && (github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_repository.full_name == github.repository))
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          ref: main
+          path: a5
+          persist-credentials: false
+      - uses: actions/checkout@v7.0.1
+        with:
+          ref: feat/a6
+          path: a6
+          persist-credentials: false
+      - uses: actions/checkout@v7.0.1
+        with:
+          ref: feat/a7
+          path: a7
+          persist-credentials: false
+      - run: python3 a5/.github/gallery.py
+      - uses: actions/upload-pages-artifact@v5.0.1
+        with:
+          path: site
+  deploy:
+    needs: package
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - id: publish
+        uses: actions/deploy-pages@v5.0.1

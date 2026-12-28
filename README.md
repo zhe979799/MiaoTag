@@ -1,5 +1,15 @@
 # 喵迹 Moon A5 · Air8000A
 
+## [三维展厅](https://zhe979799.github.io/MiaoTag/)与物料清单
+
+| 版本及交互模型 | 每台板级 BOM | 电池、天线、结构件与服务 |
+| --- | --- | --- |
+| [A5](https://zhe979799.github.io/MiaoTag/a5/) | [主板 48 件](https://github.com/zhe979799/MiaoTag/blob/main/hardware/BOM.csv) | [整机附件](https://github.com/zhe979799/MiaoTag/blob/main/hardware/Accessories.csv) |
+| [A6](https://zhe979799.github.io/MiaoTag/a6/) | [主板 48 件](https://github.com/zhe979799/MiaoTag/blob/feat/a6/hardware/Main/BOM.csv) · [USB 板 6 件](https://github.com/zhe979799/MiaoTag/blob/feat/a6/hardware/USB/BOM.csv) | [整机附件](https://github.com/zhe979799/MiaoTag/blob/feat/a6/hardware/Accessories.csv) |
+| [A7](https://zhe979799.github.io/MiaoTag/a7/) | [核心板 32 件](https://github.com/zhe979799/MiaoTag/blob/feat/a7/hardware/Core/BOM.csv) · [电源板 21 件](https://github.com/zhe979799/MiaoTag/blob/feat/a7/hardware/Power/BOM.csv) | [整机附件](https://github.com/zhe979799/MiaoTag/blob/feat/a7/hardware/Accessories.csv) |
+
+板级件数按 Quantity 合计。A6 整机附件中的 USB 小板预算与小板单独报价不能重复计入。附件目标价与样机参数待实物确认。
+
 **中国大陆全弧形工程样机，主板 Rev 5，应用 005.000.004。** 两片连续弧面壳把平直主板与平直软包电池分放在颈部圆弧的两侧。两片柔性天线贴上盖内壁，北斗 / GPS 有源天线朝外。电池和主板都保持平直。没有外伸天线。可拆软托适配已有的 10 或 12 mm 织带。
 
 请完整解压后打开 [Start.html](Start.html)。可切换佩戴、侧面与内部视图，按批量和报价重算预算，按网络和定位策略比较续航。离线浏览无需注册。另有 [九页图解](design/Guide.pdf)、[可旋转装配](case/Preview.html)和[手机控制页](index.html)。
