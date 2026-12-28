@@ -1,0 +1,182 @@
+[
+  {
+    "name": "MoonC",
+    "band_mm": 10,
+    "inner_mm": 220,
+    "reference_R_mm": 35.01409,
+    "shift_mm": 0.0,
+    "radial_mm": 14.7697,
+    "stand_gap_mm": {
+      "Trial": 0.7855,
+      "Grip": 0.0,
+      "Belt": 0.75
+    },
+    "stand_section_error_mm": 0.00181,
+    "solid_mass_g_estimated": 20.54
+  },
+  {
+    "name": "MoonC",
+    "band_mm": 10,
+    "inner_mm": 240,
+    "reference_R_mm": 38.19719,
+    "shift_mm": 0.0,
+    "radial_mm": 14.4828,
+    "stand_gap_mm": {
+      "Trial": 0.73,
+      "Grip": 0.0,
+      "Belt": 0.75
+    },
+    "stand_section_error_mm": 0.00182,
+    "solid_mass_g_estimated": 20.54
+  },
+  {
+    "name": "MoonC",
+    "band_mm": 10,
+    "inner_mm": 260,
+    "reference_R_mm": 41.38029,
+    "shift_mm": 0.1415,
+    "radial_mm": 14.6243,
+    "stand_gap_mm": {
+      "Trial": 0.7895,
+      "Grip": 0.0,
+      "Belt": 0.1012
+    },
+    "stand_section_error_mm": 0.00181,
+    "solid_mass_g_estimated": 20.54
+  },
+  {
+    "name": "MoonC",
+    "band_mm": 12,
+    "inner_mm": 220,
+    "reference_R_mm": 35.01409,
+    "shift_mm": 0.0,
+    "radial_mm": 14.7697,
+    "stand_gap_mm": {
+      "Trial": 0.7855,
+      "Grip": 0.0,
+      "Belt": 0.75
+    },
+    "stand_section_error_mm": 0.00181,
+    "solid_mass_g_estimated": 20.498
+  },
+  {
+    "name": "MoonC",
+    "band_mm": 12,
+    "inner_mm": 240,
+    "reference_R_mm": 38.19719,
+    "shift_mm": 0.0,
+    "radial_mm": 14.4828,
+    "stand_gap_mm": {
+      "Trial": 0.73,
+      "Grip": 0.0,
+      "Belt": 0.75
+    },
+    "stand_section_error_mm": 0.00182,
+    "solid_mass_g_estimated": 20.498
+  },
+  {
+    "name": "MoonC",
+    "band_mm": 12,
+    "inner_mm": 260,
+    "reference_R_mm": 41.38029,
+    "shift_mm": 0.1415,
+    "radial_mm": 14.6243,
+    "stand_gap_mm": {
+      "Trial": 0.7895,
+      "Grip": 0.0,
+      "Belt": 0.1012
+    },
+    "stand_section_error_mm": 0.00181,
+    "solid_mass_g_estimated": 20.498
+  },
+  {
+    "name": "Mini",
+    "band_mm": 10,
+    "inner_mm": 220,
+    "reference_R_mm": 35.01409,
+    "shift_mm": 0.0,
+    "radial_mm": 20.3876,
+    "stand_gap_mm": {
+      "Trial": 0.7855,
+      "Grip": 0.0,
+      "Belt": 0.75
+    },
+    "stand_section_error_mm": 0.00181,
+    "solid_mass_g_estimated": 23.31
+  },
+  {
+    "name": "Mini",
+    "band_mm": 10,
+    "inner_mm": 240,
+    "reference_R_mm": 38.19719,
+    "shift_mm": 0.0,
+    "radial_mm": 20.2628,
+    "stand_gap_mm": {
+      "Trial": 0.73,
+      "Grip": 0.0,
+      "Belt": 0.75
+    },
+    "stand_section_error_mm": 0.00182,
+    "solid_mass_g_estimated": 23.31
+  },
+  {
+    "name": "Mini",
+    "band_mm": 10,
+    "inner_mm": 260,
+    "reference_R_mm": 41.38029,
+    "shift_mm": 0.1415,
+    "radial_mm": 20.4043,
+    "stand_gap_mm": {
+      "Trial": 0.7895,
+      "Grip": 0.0,
+      "Belt": 0.1012
+    },
+    "stand_section_error_mm": 0.00181,
+    "solid_mass_g_estimated": 23.31
+  },
+  {
+    "name": "Mini",
+    "band_mm": 12,
+    "inner_mm": 220,
+    "reference_R_mm": 35.01409,
+    "shift_mm": 0.0,
+    "radial_mm": 20.3876,
+    "stand_gap_mm": {
+      "Trial": 0.7855,
+      "Grip": 0.0,
+      "Belt": 0.75
+    },
+    "stand_section_error_mm": 0.00181,
+    "solid_mass_g_estimated": 23.268
+  },
+  {
+    "name": "Mini",
+    "band_mm": 12,
+    "inner_mm": 240,
+    "reference_R_mm": 38.19719,
+    "shift_mm": 0.0,
+    "radial_mm": 20.2628,
+    "stand_gap_mm": {
+      "Trial": 0.73,
+      "Grip": 0.0,
+      "Belt": 0.75
+    },
+    "stand_section_error_mm": 0.00182,
+    "solid_mass_g_estimated": 23.268
+  },
+  {
+    "name": "Mini",
+    "band_mm": 12,
+    "inner_mm": 260,
+    "reference_R_mm": 41.38029,
+    "shift_mm": 0.1415,
+    "radial_mm": 20.4043,
+    "stand_gap_mm": {
+      "Trial": 0.7895,
+      "Grip": 0.0,
+      "Belt": 0.1012
+    },
+    "stand_section_error_mm": 0.00181,
+    "solid_mass_g_estimated": 23.268
+  }
+]

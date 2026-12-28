@@ -1,0 +1,67 @@
+[
+  {
+    "tag": "Mini",
+    "wire": "RF4",
+    "surface": "Cap",
+    "main_mm": 0.7,
+    "mesh_gap_mm": 0.21198,
+    "sampling_limit_mm": 0.03955,
+    "centre_mm": [
+      7.2649,
+      13.298,
+      56.5242
+    ]
+  },
+  {
+    "tag": "Mini",
+    "wire": "RF4",
+    "surface": "Cap",
+    "main_mm": 0.8,
+    "mesh_gap_mm": 0.20221,
+    "sampling_limit_mm": 0.03947,
+    "centre_mm": [
+      8.073,
+      13.6898,
+      56.4257
+    ]
+  },
+  {
+    "tag": "Mini",
+    "wire": "RF4",
+    "surface": "Cap",
+    "main_mm": 0.9,
+    "mesh_gap_mm": 0.18199,
+    "sampling_limit_mm": 0.03939,
+    "centre_mm": [
+      8.3536,
+      13.8509,
+      56.4038
+    ]
+  },
+  {
+    "tag": "MoonC",
+    "wire": "In5",
+    "surface": "Shell",
+    "main_mm": 0.8,
+    "mesh_gap_mm": 0.28011,
+    "sampling_limit_mm": 0.06641,
+    "centre_mm": [
+      0.8734,
+      -5.94,
+      43.988
+    ]
+  },
+  {
+    "tag": "MoonC",
+    "wire": "InG",
+    "surface": "Shell",
+    "main_mm": 0.8,
+    "mesh_gap_mm": 1.26167,
+    "sampling_limit_mm": 0.13814,
+    "centre_mm": [
+      1.4664,
+      -6.6684,
+      44.3856
+    ]
+  }
+]

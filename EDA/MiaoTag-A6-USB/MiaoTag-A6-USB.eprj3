@@ -1,0 +1,90 @@
+{
+  "name": "MiaoTag-A6-USB",
+  "owner_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "creator_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "created_at": "2026-12-18 11:29:10",
+  "updated_at": "2026-12-18 11:29:10",
+  "modifier_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "content": "A6 / Air8000A / 5 V USB-C inlet",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 10000,
+  "g_ticket": 10000,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "default_sheet": "",
+  "branch_uuid": "",
+  "pcb_count": 1,
+  "format": "folder",
+  "profile": {
+    "boards": {
+      "a01d286ed5c5072a": {
+        "uuid": "a01d286ed5c5072a",
+        "title": "USB-C",
+        "zIndex": 1
+      }
+    },
+    "schematics": {
+      "4eb081e64336cc3a": {
+        "uuid": "4eb081e64336cc3a",
+        "name": "USB-C",
+        "board": "a01d286ed5c5072a",
+        "source": "",
+        "version": "1798425378603",
+        "updateTime": 1798425378603
+      }
+    },
+    "sheets": {
+      "bcf5341db7f838eb": {
+        "uuid": "bcf5341db7f838eb",
+        "title": "MiaoTag_A6_Power",
+        "schematic_uuid": "4eb081e64336cc3a",
+        "zIndex": 1,
+        "source": "",
+        "version": "1798425378603",
+        "updateTime": 1798425378603
+      }
+    },
+    "pcbs": {
+      "5ac658ae84741002": {
+        "uuid": "5ac658ae84741002",
+        "title": "A6_USB_C",
+        "board": "a01d286ed5c5072a",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1798425399926",
+        "updateTime": 1798425399926
+      }
+    },
+    "panels": {},
+    "blockSymbols": {},
+    "owner": {
+      "uuid": "0819f05c4eef4c71ace90d822a990e87"
+    },
+    "simSchematics": {},
+    "simulations": {}
+  },
+  "config": {
+    "defaultSheet": "",
+    "settings": {
+      "UNIVERSAL": {
+        "dataType": "UNIVERSAL",
+        "data": {
+          "allowLibRename": true,
+          "defaultNetName": true,
+          "wireMultipleNet": true,
+          "netFlagCrossLayerConnection": true,
+          "netLabelCrossPageConnection": true,
+          "busGenerateNetClass": true,
+          "relevanceDisplayRow": "SINGLE",
+          "relevanceBelongSchPage": "NAME",
+          "relevanceLocation": "ZONE",
+          "multipartCrossLayer": true,
+          "nonElectronicAddIntoBom": false,
+          "nonElectronicUpdatePcb": false
+        }
+      }
+    }
+  }
+}

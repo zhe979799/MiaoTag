@@ -4,7 +4,7 @@ from math import log,exp
 import csv,itertools,json,sys
 BASE=Path(__file__).resolve().parents[1]
 def rows(file):
-    with open(BASE/'hardware'/file,encoding='utf-8-sig') as fp:return list(csv.DictReader(fp))
+    with open(BASE/'hardware'/'Main'/file,encoding='utf-8-sig') as fp:return list(csv.DictReader(fp))
 parts={ref:p for p in rows('BOM.csv') for ref in p['Designator'].split(',')}
 nets={(p['Designator'],p['Pin']):p['Net'] for p in rows('Pads.csv')}
 def expect(ref,*seq):

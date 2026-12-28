@@ -1,0 +1,46 @@
+{
+  "resolution_px_per_mm": 200,
+  "comparison": "A6 第一次导出与背面丝印修订后的 CAM",
+  "results": {
+    "GTL": {
+      "different_pixels": 0,
+      "render_sha256": "1f5fb75a72ac12ac27ba336e235c6ab034264a5965ae44b9603b21fd92c445f2"
+    },
+    "GBL": {
+      "different_pixels": 0,
+      "render_sha256": "a41eaae97938cb7d7575d05ec9bd055737cd952ad4faefdcf7e7fc9b47c66fc7"
+    },
+    "GTO": {
+      "different_pixels": 0,
+      "render_sha256": "5ac375d4f7dc1214747ce3c61b248a11fc1ad871fcc35745d4cdc4d30963088e"
+    },
+    "GBO": {
+      "different_pixels": 157764,
+      "render_sha256": "fb2e08e0bad5a2a7324fb65fcdf093b27993088739775cbe0df5ce0126043892",
+      "via_4.56_center_silk_mm": 0.620987117418711,
+      "via_8.44_center_silk_mm": 0.605
+    },
+    "GTS": {
+      "different_pixels": 0,
+      "render_sha256": "51681769ffc42904a0c6363eccf445cf17223f125a8deeeefc8e7f2fc09fee5f"
+    },
+    "GBS": {
+      "different_pixels": 0,
+      "render_sha256": "e4c352ebab826f948f17a764a242f1c039da33311a967a4cb702121c3e7e4f9e"
+    },
+    "GTP": {
+      "different_pixels": 0,
+      "render_sha256": "639e3e3efcf327b6b1b83c272c76b240a1297b3273c14eedd657d05236b7e8c2"
+    },
+    "GKO": {
+      "different_pixels": 0,
+      "render_sha256": "462e6c7f974b740942357979d1094f4f3fd15a4edf8e8635e45dead21973d290"
+    },
+    "Drill_PTH_Through.DRL": {
+      "commands_unchanged": true
+    },
+    "Drill_PTH_Through_Via.DRL": {
+      "commands_unchanged": true
+    }
+  }
+}

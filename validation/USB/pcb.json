@@ -1,0 +1,438 @@
+{
+ "version": "2.0.0",
+ "projectId": "e54c8f4e715b11ab36a8386362bcb740f20b65cbf7311acf7b03eff9385ed27d",
+ "components": {
+  "mtJ201": {
+   "props": {
+    "Footprint": "36d64dfd254df274",
+    "Designator": "J201",
+    "Value": "USB-C 6P",
+    "Name": "USB-C 6P",
+    "Add into BOM": "yes",
+    "Manufacturer Part": "MLD-TYPE-C-6P-L6.5",
+    "LCSC Reference": "C52750851",
+    "Manufacturer": "Minlenda",
+    "Unique ID": "mtJ201",
+    "Reuse Block": "",
+    "Group ID": "",
+    "Channel ID": "$1I1",
+    "DeviceName": "USB6_USB6_USB-C_6P",
+    "FootprintName": "MT_USB6",
+    "Device": "27a0399823e8008c",
+    "PCB Layer": "TopLayer",
+    "Convert to PCB": "yes"
+   },
+   "footprintAttrKeys": [
+    "Footprint",
+    "Designator"
+   ],
+   "pinInfoMap": {
+    "A1": {
+     "name": "",
+     "number": "A1",
+     "net": "GND",
+     "pinClass": "",
+     "pinDifferentialPairClass": ""
+    },
+    "B9": {
+     "name": "",
+     "number": "B9",
+     "net": "DOCK5",
+     "pinClass": "",
+     "pinDifferentialPairClass": ""
+    },
+    "A5": {
+     "name": "",
+     "number": "A5",
+     "net": "CC1",
+     "pinClass": "",
+     "pinDifferentialPairClass": ""
+    },
+    "B5": {
+     "name": "",
+     "number": "B5",
+     "net": "CC2",
+     "pinClass": "",
+     "pinDifferentialPairClass": ""
+    },
+    "B4": {
+     "name": "",
+     "number": "B4",
+     "net": "DOCK5",
+     "pinClass": "",
+     "pinDifferentialPairClass": ""
+    },
+    "A12": {
+     "name": "",
+     "number": "A12",
+     "net": "GND",
+     "pinClass": "",
+     "pinDifferentialPairClass": ""
+    },
+    "S1": {
+     "name": "",
+     "number": "S1",
+     "net": "GND",
+     "pinClass": "",
+     "pinDifferentialPairClass": ""
+    },
+    "S2": {
+     "name": "",
+     "number": "S2",
+     "net": "GND",
+     "pinClass": "",
+     "pinDifferentialPairClass": ""
+    },
+    "S3": {
+     "name": "",
+     "number": "S3",
+     "net": "GND",
+     "pinClass": "",
+     "pinDifferentialPairClass": ""
+    },
+    "S4": {
+     "name": "",
+     "number": "S4",
+     "net": "GND",
+     "pinClass": "",
+     "pinDifferentialPairClass": ""
+    }
+   },
+   "altLibs": {}
+  },
+  "mtR201": {
+   "props": {
+    "Footprint": "7ca9f4e710881de4",
+    "Designator": "R201",
+    "Value": "5.1k 1%",
+    "Name": "5.1k 1%",
+    "Add into BOM": "yes",
+    "Manufacturer Part": "0402WGF5101TCE",
+    "LCSC Reference": "C25905",
+    "Manufacturer": "UNI-ROYAL",
+    "Unique ID": "mtR201",
+    "Reuse Block": "",
+    "Group ID": "",
+    "Channel ID": "$1I3",
+    "DeviceName": "R_R0402_5.1k_1%",
+    "FootprintName": "MT_R0402",
+    "Device": "f21d540e394fc805",
+    "PCB Layer": "TopLayer",
+    "Convert to PCB": "yes"
+   },
+   "footprintAttrKeys": [
+    "Footprint",
+    "Designator"
+   ],
+   "pinInfoMap": {
+    "1": {
+     "name": "",
+     "number": "1",
+     "net": "CC1",
+     "pinClass": "",
+     "pinDifferentialPairClass": ""
+    },
+    "2": {
+     "name": "",
+     "number": "2",
+     "net": "GND",
+     "pinClass": "",
+     "pinDifferentialPairClass": ""
+    }
+   },
+   "altLibs": {}
+  },
+  "mtR202": {
+   "props": {
+    "Footprint": "7ca9f4e710881de4",
+    "Designator": "R202",
+    "Value": "5.1k 1%",
+    "Name": "5.1k 1%",
+    "Add into BOM": "yes",
+    "Manufacturer Part": "0402WGF5101TCE",
+    "LCSC Reference": "C25905",
+    "Manufacturer": "UNI-ROYAL",
+    "Unique ID": "mtR202",
+    "Reuse Block": "",
+    "Group ID": "",
+    "Channel ID": "$1I5",
+    "DeviceName": "R_R0402_5.1k_1%",
+    "FootprintName": "MT_R0402",
+    "Device": "f21d540e394fc805",
+    "PCB Layer": "TopLayer",
+    "Convert to PCB": "yes"
+   },
+   "footprintAttrKeys": [
+    "Footprint",
+    "Designator"
+   ],
+   "pinInfoMap": {
+    "1": {
+     "name": "",
+     "number": "1",
+     "net": "CC2",
+     "pinClass": "",
+     "pinDifferentialPairClass": ""
+    },
+    "2": {
+     "name": "",
+     "number": "2",
+     "net": "GND",
+     "pinClass": "",
+     "pinDifferentialPairClass": ""
+    }
+   },
+   "altLibs": {}
+  },
+  "mtD201": {
+   "props": {
+    "Footprint": "2d5a513f1351ca6a",
+    "Designator": "D201",
+    "Value": "ESD5V",
+    "Name": "ESD5V",
+    "Add into BOM": "yes",
+    "Manufacturer Part": "LESD8LS5.0CT5G",
+    "LCSC Reference": "C172424",
+    "Manufacturer": "LRC",
+    "Unique ID": "mtD201",
+    "Reuse Block": "",
+    "Group ID": "",
+    "Channel ID": "$1I2",
+    "DeviceName": "TVS_SOD882_ESD5V",
+    "FootprintName": "MT_SOD882",
+    "Device": "1d8b9acade5c8feb",
+    "PCB Layer": "TopLayer",
+    "Convert to PCB": "yes"
+   },
+   "footprintAttrKeys": [
+    "Footprint",
+    "Designator"
+   ],
+   "pinInfoMap": {
+    "1": {
+     "name": "",
+     "number": "1",
+     "net": "CC1",
+     "pinClass": "",
+     "pinDifferentialPairClass": ""
+    },
+    "2": {
+     "name": "",
+     "number": "2",
+     "net": "GND",
+     "pinClass": "",
+     "pinDifferentialPairClass": ""
+    }
+   },
+   "altLibs": {}
+  },
+  "mtD202": {
+   "props": {
+    "Footprint": "2d5a513f1351ca6a",
+    "Designator": "D202",
+    "Value": "ESD5V",
+    "Name": "ESD5V",
+    "Add into BOM": "yes",
+    "Manufacturer Part": "LESD8LS5.0CT5G",
+    "LCSC Reference": "C172424",
+    "Manufacturer": "LRC",
+    "Unique ID": "mtD202",
+    "Reuse Block": "",
+    "Group ID": "",
+    "Channel ID": "$1I4",
+    "DeviceName": "TVS_SOD882_ESD5V",
+    "FootprintName": "MT_SOD882",
+    "Device": "1d8b9acade5c8feb",
+    "PCB Layer": "TopLayer",
+    "Convert to PCB": "yes"
+   },
+   "footprintAttrKeys": [
+    "Footprint",
+    "Designator"
+   ],
+   "pinInfoMap": {
+    "1": {
+     "name": "",
+     "number": "1",
+     "net": "CC2",
+     "pinClass": "",
+     "pinDifferentialPairClass": ""
+    },
+    "2": {
+     "name": "",
+     "number": "2",
+     "net": "GND",
+     "pinClass": "",
+     "pinDifferentialPairClass": ""
+    }
+   },
+   "altLibs": {}
+  },
+  "mtD203": {
+   "props": {
+    "Footprint": "2d5a513f1351ca6a",
+    "Designator": "D203",
+    "Value": "ESD5V",
+    "Name": "ESD5V",
+    "Add into BOM": "yes",
+    "Manufacturer Part": "LESD8LS5.0CT5G",
+    "LCSC Reference": "C172424",
+    "Manufacturer": "LRC",
+    "Unique ID": "mtD203",
+    "Reuse Block": "",
+    "Group ID": "",
+    "Channel ID": "$1I6",
+    "DeviceName": "TVS_SOD882_ESD5V",
+    "FootprintName": "MT_SOD882",
+    "Device": "1d8b9acade5c8feb",
+    "PCB Layer": "TopLayer",
+    "Convert to PCB": "yes"
+   },
+   "footprintAttrKeys": [
+    "Footprint",
+    "Designator"
+   ],
+   "pinInfoMap": {
+    "1": {
+     "name": "",
+     "number": "1",
+     "net": "DOCK5",
+     "pinClass": "",
+     "pinDifferentialPairClass": ""
+    },
+    "2": {
+     "name": "",
+     "number": "2",
+     "net": "GND",
+     "pinClass": "",
+     "pinDifferentialPairClass": ""
+    }
+   },
+   "altLibs": {}
+  },
+  "mtTP201": {
+   "props": {
+    "Footprint": "3aea27ff2260f1a7",
+    "Designator": "TP201",
+    "Value": "DOCK5",
+    "Name": "DOCK5",
+    "Add into BOM": "no",
+    "Manufacturer Part": "Wire land",
+    "Unique ID": "mtTP201",
+    "Reuse Block": "",
+    "Group ID": "",
+    "Channel ID": "$1I7",
+    "DeviceName": "TP_TIE_DOCK5",
+    "FootprintName": "MT_TIE",
+    "Device": "f18df97173cac863",
+    "PCB Layer": "TopLayer",
+    "Convert to PCB": "yes"
+   },
+   "footprintAttrKeys": [
+    "Footprint",
+    "Designator"
+   ],
+   "pinInfoMap": {
+    "1": {
+     "name": "",
+     "number": "1",
+     "net": "DOCK5",
+     "pinClass": "",
+     "pinDifferentialPairClass": ""
+    }
+   },
+   "altLibs": {}
+  },
+  "mtTP202": {
+   "props": {
+    "Footprint": "3aea27ff2260f1a7",
+    "Designator": "TP202",
+    "Value": "GND",
+    "Name": "GND",
+    "Add into BOM": "no",
+    "Manufacturer Part": "Wire land",
+    "Unique ID": "mtTP202",
+    "Reuse Block": "",
+    "Group ID": "",
+    "Channel ID": "$1I8",
+    "DeviceName": "TP_TIE_GND",
+    "FootprintName": "MT_TIE",
+    "Device": "de460a795035869e",
+    "PCB Layer": "TopLayer",
+    "Convert to PCB": "yes"
+   },
+   "footprintAttrKeys": [
+    "Footprint",
+    "Designator"
+   ],
+   "pinInfoMap": {
+    "1": {
+     "name": "",
+     "number": "1",
+     "net": "GND",
+     "pinClass": "",
+     "pinDifferentialPairClass": ""
+    }
+   },
+   "altLibs": {}
+  }
+ },
+ "designRule": {
+  "trackPhysics": {
+   "copperThickness1oz": {
+    "name": "copperThickness1oz",
+    "isDefault": true,
+    "unit": "mm",
+    "strokeValue": {
+     "1": {
+      "default": 0.254,
+      "min": 0.127,
+      "max": 2.54
+     }
+    }
+   },
+   "copperThickness2oz": {
+    "name": "copperThickness2oz",
+    "isDefault": false,
+    "unit": "mm",
+    "strokeValue": {
+     "1": {
+      "default": 0.254,
+      "min": 0.20299934,
+      "max": 2.54
+     }
+    }
+   }
+  },
+  "netRule": {
+   "CC1": {
+    "net": "CC1",
+    "ruleMap": {
+     "TrackPhysics": ""
+    }
+   },
+   "CC2": {
+    "net": "CC2",
+    "ruleMap": {
+     "TrackPhysics": ""
+    }
+   },
+   "DOCK5": {
+    "net": "DOCK5",
+    "ruleMap": {
+     "TrackPhysics": ""
+    }
+   },
+   "GND": {
+    "net": "GND",
+    "ruleMap": {
+     "TrackPhysics": ""
+    }
+   }
+  }
+ },
+ "netClass": {},
+ "equalLengthNetGroup": {},
+ "differentialPair": {},
+ "differentialPairGroups": {}
+}

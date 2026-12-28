@@ -1,0 +1,68 @@
+{
+  "MoonC": {
+    "usb_body_CPL_error_mm": {
+      "USB-C": 0.0,
+      "Rd1": 0.0,
+      "Rd0": 0.0,
+      "ESD1": 0.0,
+      "ESD0": 0.0,
+      "ESD2": 0.0
+    },
+    "usb_slots_wire_pad_error_mm": {
+      "ShellLeg10": 0.000707,
+      "ShellLeg11": 0.000762,
+      "ShellLeg01": 0.0005,
+      "ShellLeg00": 0.000412,
+      "Link1": 0.001044,
+      "Link0": 0.001334
+    },
+    "main_wire_error_mm": {
+      "In5": 0.0,
+      "InG": 0.0,
+      "Lead1": 0.0,
+      "Lead2": 0.0,
+      "Lead3": 0.0,
+      "RF3": 0.0,
+      "RF4": 0.0,
+      "RF5": 0.0
+    },
+    "sub_wire_error_mm": {
+      "In5": 0.001044,
+      "InG": 0.001334
+    },
+    "usb_contact_count": 6
+  },
+  "Mini": {
+    "usb_body_CPL_error_mm": {
+      "USB-C": 0.0,
+      "Rd1": 0.0,
+      "Rd0": 0.0,
+      "ESD1": 0.0,
+      "ESD0": 0.0,
+      "ESD2": 0.0
+    },
+    "usb_slots_wire_pad_error_mm": {
+      "ShellLeg10": 0.000707,
+      "ShellLeg11": 0.000762,
+      "ShellLeg01": 0.0005,
+      "ShellLeg00": 0.000412,
+      "Link1": 0.001044,
+      "Link0": 0.001334
+    },
+    "main_wire_error_mm": {
+      "In5": 0.0,
+      "InG": 0.0,
+      "Lead1": 0.0,
+      "Lead2": 0.0,
+      "Lead3": 0.0,
+      "RF3": 0.0,
+      "RF4": 0.0,
+      "RF5": 0.0
+    },
+    "sub_wire_error_mm": {
+      "In5": 0.001044,
+      "InG": 0.001334
+    },
+    "usb_contact_count": 6
+  }
+}

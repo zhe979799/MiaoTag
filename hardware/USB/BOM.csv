@@ -1,0 +1,4 @@
+﻿Comment,Designator,Footprint,LCSC Part #,Manufacturer Part,Manufacturer,Quantity,备料提示
+USB-C 6P,J201,MT_USB6,C52750851,MLD-TYPE-C-6P-L6.5,Minlenda,1,中间舌片朝外。复核 A1 在左，盖壳四个槽脚接地，另行确认焊接工序。
+5.1k 1%,"R201,R202",MT_R0402,C25905,0402WGF5101TCE,UNI-ROYAL,2,CC1 和 CC2 分别下拉，禁止合并。
+ESD5V,"D201,D202,D203",MT_SOD882,C172424,LESD8LS5.0CT5G,LRC,3,双向 5 V ESD，复核封装和实际 5 V 上偏漏电。

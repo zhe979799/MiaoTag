@@ -1,0 +1,20 @@
+{
+  "MoonC": {
+    "main_CPL_verified": 48,
+    "max_center_error_mm": 0.0,
+    "solid_count": 107,
+    "cable_solids": 4
+  },
+  "Pebble": {
+    "main_CPL_verified": 48,
+    "max_center_error_mm": 0.0,
+    "solid_count": 92,
+    "cable_solids": 4
+  },
+  "Mini": {
+    "main_CPL_verified": 48,
+    "max_center_error_mm": 0.0,
+    "solid_count": 104,
+    "cable_solids": 4
+  }
+}

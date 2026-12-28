@@ -1,0 +1,32 @@
+[
+  {
+    "main_mm": [
+      0.9,
+      0.9
+    ],
+    "od_mm": 0.81,
+    "lower_bound_mm": 0.181828,
+    "closest_sample_mm": 0.185825,
+    "center_mm": [
+      8.290284,
+      13.814225,
+      56.413275
+    ],
+    "point_solid_queries": 448
+  },
+  {
+    "main_mm": [
+      0.7,
+      0.9
+    ],
+    "od_mm": 0.81,
+    "lower_bound_mm": 0.179225,
+    "closest_sample_mm": 0.188192,
+    "center_mm": [
+      8.459776,
+      13.912542,
+      56.385713
+    ],
+    "point_solid_queries": 704
+  }
+]

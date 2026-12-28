@@ -1,0 +1,23 @@
+MiaoTag_A6_Power.esch2 True {'error': 0, 'warning': 0, 'info': 1, 'byCode': {'REF_UNVERIFIABLE': 1}}
+A6_USB_C.epcb2 True {'error': 0, 'warning': 0, 'info': 1, 'byCode': {'REF_UNVERIFIABLE': 1}}
+opened MiaoTag-A6-USB.eprj3
+board info [{'pcb': {'itemType': 'PCB', 'uuid': '5ac658ae84741002', 'name': 'A6_USB_C', 'parentProjectUuid': 'e54c8f4e715b11ab36a8386362bcb740f20b65cbf7311acf7b03eff9385ed27d', 'parentBoardName': 'USB-C'}, 'uuid': 'a01d286ed5c5072a', 'name': 'USB-C', 'zIndex': 1, 'schematic': {'itemType': 'Schematic', 'uuid': '4eb081e64336cc3a', 'page': [{'itemType': 'Schematic Page', 'uuid': 'bcf5341db7f838eb', 'name': 'MiaoTag_A6_Power', 'parentSchemat
+pcb
+True
+pcb 7106 {'version': '2.0.0', 'projectId': 'e54c8f4e715b11ab36a8386362bcb740f20b65cbf7311acf7b03eff9385ed27d', 'components':
+pins 720 [['J201', [['A1', 'GND', 147.6, 212.6], ['B9', 'DOCK5', 196.1, 212.6], ['A5', 'CC1', 236.2, 212.6], ['B5', 'CC2', 2
+sch
+{'ok': True, 'timeout': False, 'startTime': 1798428237788, 'endTime': 1798428238683}
+sch 7931 {'version': '2.0.0', 'projectId': 'e54c8f4e715b11ab36a8386362bcb740f20b65cbf7311acf7b03eff9385ed27d', 'components':
+erc 2 []
+svg
+pcb
+True
+pcb 7106 {'version': '2.0.0', 'projectId': 'e54c8f4e715b11ab36a8386362bcb740f20b65cbf7311acf7b03eff9385ed27d', 'components':
+pins 720 [['J201', [['A1', 'GND', 147.6, 212.6], ['B9', 'DOCK5', 196.1, 212.6], ['A5', 'CC1', 236.2, 212.6], ['B5', 'CC2', 2
+drc
+drc 2 []
+rat 43 {'items': [], 'hasMore': False, 'total': 0}
+gerber
+aux
+Closed only A6 USB headless session

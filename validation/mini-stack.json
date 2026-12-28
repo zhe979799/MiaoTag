@@ -1,0 +1,134 @@
+[
+  {
+    "main_t": 0.9,
+    "usb_t": 0.9,
+    "expansion_all_sides": 0.2,
+    "pack_t": 8.22,
+    "psa": 0.17,
+    "interference_mm3": {},
+    "gaps_mm": {
+      "Pack/BZ1": 0.44,
+      "Pack/D1": 0.78985,
+      "Pack/J6": 1.04,
+      "USB-PCB/Shell": 0.11662,
+      "USB-C/Cap": 0.20483,
+      "USB-C/Shell": 0.31017,
+      "Radio24/U1": 0.27276,
+      "GNSS/PCB": 0.89,
+      "LTE/PCB": 2.16592,
+      "RF4/Cap": 0.0,
+      "RF4/U1": 0.49701,
+      "PCB/Shell": 0.14,
+      "PCB/Cap": 0.17,
+      "RF5/U1": 1.71599,
+      "In5/USB-C": 2.56072,
+      "InG/USB-C": 0.67461
+    },
+    "bend_Rmin_mm": {
+      "In5": 1.429,
+      "InG": 1.427,
+      "RF3": 3.317,
+      "RF4": 3.454,
+      "RF5": 4.653
+    }
+  },
+  {
+    "main_t": 0.7,
+    "usb_t": 0.9,
+    "expansion_all_sides": 0.2,
+    "pack_t": 8.22,
+    "psa": 0.37,
+    "interference_mm3": {},
+    "gaps_mm": {
+      "Pack/BZ1": 0.44,
+      "Pack/D1": 0.78985,
+      "Pack/J6": 1.04,
+      "USB-PCB/Shell": 0.11662,
+      "USB-C/Cap": 0.20483,
+      "USB-C/Shell": 0.31017,
+      "Radio24/U1": 0.47276,
+      "GNSS/PCB": 0.89,
+      "LTE/PCB": 2.16592,
+      "RF4/Cap": 0.21557,
+      "RF4/U1": 0.67671,
+      "PCB/Shell": 0.14,
+      "PCB/Cap": 0.37,
+      "RF5/U1": 1.7328,
+      "In5/USB-C": 2.56072,
+      "InG/USB-C": 0.67461
+    },
+    "bend_Rmin_mm": {
+      "In5": 1.429,
+      "InG": 1.427,
+      "RF3": 3.317,
+      "RF4": 3.502,
+      "RF5": 4.653
+    }
+  },
+  {
+    "main_t": 0.7,
+    "usb_t": 0.7,
+    "expansion_all_sides": 0.2,
+    "pack_t": 8.22,
+    "psa": 0.37,
+    "interference_mm3": {},
+    "gaps_mm": {
+      "Pack/BZ1": 0.44,
+      "Pack/D1": 0.78985,
+      "Pack/J6": 1.04,
+      "USB-PCB/Shell": 0.146,
+      "USB-C/Cap": 0.31017,
+      "USB-C/Shell": 0.20483,
+      "Radio24/U1": 0.47276,
+      "GNSS/PCB": 0.89,
+      "LTE/PCB": 2.16592,
+      "RF4/Cap": 0.21557,
+      "RF4/U1": 0.67671,
+      "PCB/Shell": 0.14,
+      "PCB/Cap": 0.37,
+      "RF5/U1": 1.7328,
+      "In5/USB-C": 2.56072,
+      "InG/USB-C": 0.72417
+    },
+    "bend_Rmin_mm": {
+      "In5": 1.423,
+      "InG": 1.427,
+      "RF3": 3.317,
+      "RF4": 3.502,
+      "RF5": 4.653
+    }
+  },
+  {
+    "main_t": 0.9,
+    "usb_t": 0.7,
+    "expansion_all_sides": 0.2,
+    "pack_t": 8.22,
+    "psa": 0.17,
+    "interference_mm3": {},
+    "gaps_mm": {
+      "Pack/BZ1": 0.44,
+      "Pack/D1": 0.78985,
+      "Pack/J6": 1.04,
+      "USB-PCB/Shell": 0.146,
+      "USB-C/Cap": 0.31017,
+      "USB-C/Shell": 0.20483,
+      "Radio24/U1": 0.27276,
+      "GNSS/PCB": 0.89,
+      "LTE/PCB": 2.16592,
+      "RF4/Cap": 0.0,
+      "RF4/U1": 0.49701,
+      "PCB/Shell": 0.14,
+      "PCB/Cap": 0.17,
+      "RF5/U1": 1.71599,
+      "In5/USB-C": 2.56072,
+      "InG/USB-C": 0.72417
+    },
+    "bend_Rmin_mm": {
+      "In5": 1.423,
+      "InG": 1.427,
+      "RF3": 3.317,
+      "RF4": 3.454,
+      "RF5": 4.653
+    }
+  }
+]
