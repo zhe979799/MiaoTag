@@ -1,0 +1,7 @@
+# 交付清单按原文件字节校验，保留制造数据及源码各自的换行格式。
+* -text
+*.png binary
+*.pdf binary
+*.xlsx binary
+*.zip binary
+*.stl binary

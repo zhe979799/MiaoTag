@@ -1,0 +1,104 @@
+{
+  "stand_volume_cm3": 16.19495,
+  "stand_size_mm": [
+    68.445,
+    68.092,
+    40.0
+  ],
+  "trial_g_at_1p01": {
+    "Grip": 20.556,
+    "Grip12": 20.514
+  },
+  "placements": [
+    {
+      "circumference_mm": 220,
+      "radius_mm": 35.0141,
+      "width_mm": 10,
+      "vertical_shift_mm": 0.0,
+      "outer_radial_mm": 14.77,
+      "grip_centre_mm": 0.0,
+      "grip_11mm_mm": 0.155,
+      "stand_gap_mm": {
+        "Trial": 0.785,
+        "Grip": 0.0,
+        "Belt": 0.75
+      },
+      "arc_mesh_error_mm": 0.00181
+    },
+    {
+      "circumference_mm": 220,
+      "radius_mm": 35.0141,
+      "width_mm": 12,
+      "vertical_shift_mm": 0.0,
+      "outer_radial_mm": 14.77,
+      "grip_centre_mm": 0.0,
+      "grip_11mm_mm": 0.155,
+      "stand_gap_mm": {
+        "Trial": 0.785,
+        "Grip": 0.0,
+        "Belt": 0.75
+      },
+      "arc_mesh_error_mm": 0.00181
+    },
+    {
+      "circumference_mm": 240,
+      "radius_mm": 38.1972,
+      "width_mm": 10,
+      "vertical_shift_mm": 0.0,
+      "outer_radial_mm": 14.483,
+      "grip_centre_mm": 0.0,
+      "grip_11mm_mm": 0.0,
+      "stand_gap_mm": {
+        "Trial": 0.73,
+        "Grip": 0,
+        "Belt": 0.75
+      },
+      "arc_mesh_error_mm": 0.00182
+    },
+    {
+      "circumference_mm": 240,
+      "radius_mm": 38.1972,
+      "width_mm": 12,
+      "vertical_shift_mm": 0.0,
+      "outer_radial_mm": 14.483,
+      "grip_centre_mm": 0.0,
+      "grip_11mm_mm": 0.0,
+      "stand_gap_mm": {
+        "Trial": 0.73,
+        "Grip": 0,
+        "Belt": 0.75
+      },
+      "arc_mesh_error_mm": 0.00182
+    },
+    {
+      "circumference_mm": 260,
+      "radius_mm": 41.3803,
+      "width_mm": 10,
+      "vertical_shift_mm": 0.141,
+      "outer_radial_mm": 14.624,
+      "grip_centre_mm": 0.141,
+      "grip_11mm_mm": 0.012,
+      "stand_gap_mm": {
+        "Trial": 0.789,
+        "Grip": 0,
+        "Belt": 0.101
+      },
+      "arc_mesh_error_mm": 0.00181
+    },
+    {
+      "circumference_mm": 260,
+      "radius_mm": 41.3803,
+      "width_mm": 12,
+      "vertical_shift_mm": 0.141,
+      "outer_radial_mm": 14.624,
+      "grip_centre_mm": 0.141,
+      "grip_11mm_mm": 0.012,
+      "stand_gap_mm": {
+        "Trial": 0.789,
+        "Grip": 0,
+        "Belt": 0.101
+      },
+      "arc_mesh_error_mm": 0.00181
+    }
+  ]
+}

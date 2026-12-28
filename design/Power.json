@@ -1,0 +1,98 @@
+{
+  "ohms": {
+    "R2": 6800.0,
+    "R3": 1000000.0,
+    "R4": 470.0
+  },
+  "samples": [
+    {
+      "temp_C": -5,
+      "ntc_ohm": 44026.05,
+      "v_ratio": 0.86235,
+      "nominal_permit": false
+    },
+    {
+      "temp_C": 0,
+      "ntc_ohm": 33620.6,
+      "v_ratio": 0.829,
+      "nominal_permit": false
+    },
+    {
+      "temp_C": 5,
+      "ntc_ohm": 25924.56,
+      "v_ratio": 0.79087,
+      "nominal_permit": true
+    },
+    {
+      "temp_C": 10,
+      "ntc_ohm": 20174.58,
+      "v_ratio": 0.7484,
+      "nominal_permit": true
+    },
+    {
+      "temp_C": 25,
+      "ntc_ohm": 10000.0,
+      "v_ratio": 0.60376,
+      "nominal_permit": true
+    },
+    {
+      "temp_C": 35,
+      "ntc_ohm": 6505.53,
+      "v_ratio": 0.50463,
+      "nominal_permit": true
+    },
+    {
+      "temp_C": 40,
+      "ntc_ohm": 5301.47,
+      "v_ratio": 0.45766,
+      "nominal_permit": true
+    },
+    {
+      "temp_C": 45,
+      "ntc_ohm": 4348.14,
+      "v_ratio": 0.41354,
+      "nominal_permit": false
+    },
+    {
+      "temp_C": 50,
+      "ntc_ohm": 3588.18,
+      "v_ratio": 0.3728,
+      "nominal_permit": false
+    }
+  ],
+  "charge_current_formula_mA": 120.0,
+  "nominal_C": [
+    3.856,
+    40.844
+  ],
+  "tolerance_1pct": {
+    "cold_C": [
+      0.615,
+      4.454
+    ],
+    "hot_C": [
+      40.138,
+      43.854
+    ],
+    "samples": 128
+  },
+  "nominal_trip_ohm": [
+    27490.53,
+    5124.76
+  ],
+  "ratio_short": 0.06462,
+  "ratio_open": 0.99325,
+  "retired_values_C": {
+    "cold_C": [
+      -3.147,
+      1.685
+    ],
+    "hot_C": [
+      43.591,
+      48.082
+    ],
+    "samples": 128
+  },
+  "q_pair_ideal_at_2A_25C_mV": 45,
+  "total_path_limit_mOhm_at_3v65_2A": 175
+}

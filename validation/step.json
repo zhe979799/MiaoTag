@@ -1,0 +1,14 @@
+{
+  "Moon": {
+    "valid_solids": 74,
+    "CPL_centres": 48
+  },
+  "Belt12": {
+    "valid_solids": 2,
+    "CPL_centres": 0
+  },
+  "Dock": {
+    "valid_solids": 8,
+    "CPL_centres": 0
+  }
+}

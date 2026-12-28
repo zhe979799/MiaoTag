@@ -1,0 +1,38 @@
+{
+  "GTS": {
+    "via_mm": 0.15,
+    "NPTH_mm": 0.26,
+    "edge_mm": 0.2574
+  },
+  "GBS": {
+    "via_mm": 0.17,
+    "NPTH_mm": 1.31,
+    "edge_mm": 0.55
+  },
+  "GTP": {
+    "via_mm": 0.192,
+    "NPTH_mm": 0.32,
+    "edge_mm": 0.3131
+  },
+  "GBP": {
+    "via_mm": 0.244,
+    "NPTH_mm": 1.353,
+    "edge_mm": 0.59
+  },
+  "GTL": {
+    "NPTH_mm": 0.222,
+    "edge_mm": 0.31
+  },
+  "G1": {
+    "NPTH_mm": 0.222,
+    "edge_mm": 0.33
+  },
+  "G2": {
+    "NPTH_mm": 0.222,
+    "edge_mm": 0.33
+  },
+  "GBL": {
+    "NPTH_mm": 0.222,
+    "edge_mm": 0.33
+  }
+}

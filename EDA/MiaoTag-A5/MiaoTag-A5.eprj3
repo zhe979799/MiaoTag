@@ -1,0 +1,90 @@
+{
+  "name": "MiaoTag-A5",
+  "owner_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "creator_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "created_at": "2026-12-28 02:44:05",
+  "updated_at": "2026-12-28 02:44:05",
+  "modifier_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "content": "Air8000A / China / EVT A5 Rev 5",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 10000,
+  "g_ticket": 10000,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "default_sheet": "",
+  "branch_uuid": "",
+  "pcb_count": 1,
+  "format": "folder",
+  "profile": {
+    "boards": {
+      "c8812ff08477f338": {
+        "uuid": "c8812ff08477f338",
+        "title": "A5",
+        "zIndex": 1
+      }
+    },
+    "schematics": {
+      "ddb62d911970f610": {
+        "uuid": "ddb62d911970f610",
+        "name": "Tracker",
+        "board": "c8812ff08477f338",
+        "source": "",
+        "version": "1798396972486",
+        "updateTime": 1798396972486
+      }
+    },
+    "sheets": {
+      "dc3380f6436d5db6": {
+        "uuid": "dc3380f6436d5db6",
+        "title": "MiaoTag",
+        "schematic_uuid": "ddb62d911970f610",
+        "zIndex": 1,
+        "source": "",
+        "version": "1798396972486",
+        "updateTime": 1798396972486
+      }
+    },
+    "pcbs": {
+      "32fc483c1cb89f7e": {
+        "uuid": "32fc483c1cb89f7e",
+        "title": "MiaoTag_A5",
+        "board": "c8812ff08477f338",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1798397024082",
+        "updateTime": 1798397024082
+      }
+    },
+    "panels": {},
+    "blockSymbols": {},
+    "owner": {
+      "uuid": "0819f05c4eef4c71ace90d822a990e87"
+    },
+    "simSchematics": {},
+    "simulations": {}
+  },
+  "config": {
+    "defaultSheet": "",
+    "settings": {
+      "UNIVERSAL": {
+        "dataType": "UNIVERSAL",
+        "data": {
+          "allowLibRename": true,
+          "defaultNetName": true,
+          "wireMultipleNet": true,
+          "netFlagCrossLayerConnection": true,
+          "netLabelCrossPageConnection": true,
+          "busGenerateNetClass": true,
+          "relevanceDisplayRow": "SINGLE",
+          "relevanceBelongSchPage": "NAME",
+          "relevanceLocation": "ZONE",
+          "multipartCrossLayer": true,
+          "nonElectronicAddIntoBom": false,
+          "nonElectronicUpdatePcb": false
+        }
+      }
+    }
+  }
+}

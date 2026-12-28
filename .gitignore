@@ -1,0 +1,23 @@
+# 单机密钥、接收端配置与浏览器生成的私人烧录包
+device.lua
+access.json
+auth.json
+LuaTools/
+*-PRIVATE*.zip
+.env
+.env.*
+*.pem
+*.crt
+*.key
+*.p12
+*.pfx
+*.soc
+
+# 本机环境和缓存
+.DS_Store
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+~$*
+.~lock.*#

@@ -1,0 +1,18 @@
+﻿Designator,Mid X,Mid Y,Layer,Rotation
+U1,15.5mm,13mm,Top,0
+C5,0.775mm,14.5mm,Top,270
+C6,0.775mm,16.18mm,Top,90
+D3,0.785mm,19.163mm,Top,270
+D4,0.785mm,17.66mm,Top,90
+R8,30.22mm,3.03mm,Top,90
+R9,30.22mm,21.87mm,Top,90
+C8,0.84mm,24.32mm,Top,270
+L1,0.79mm,22.55mm,Top,90
+R10,0.775mm,9.86mm,Top,270
+R12,0.775mm,4.74mm,Top,270
+C17,0.775mm,12.82mm,Top,90
+C18,0.775mm,8.2mm,Top,270
+C19,0.775mm,3.08mm,Top,270
+D5,0.785mm,11.34mm,Top,270
+D6,0.785mm,6.201mm,Top,90
+D7,0.855mm,1.587mm,Top,90

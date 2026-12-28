@@ -1,0 +1,666 @@
+{
+  "rho_20C": 0.01724,
+  "external_mm": 0.035,
+  "internal_mm": 0.0152,
+  "barrel_mm": 0.018,
+  "samples": [
+    {
+      "resolution_um": 60.0,
+      "bat_Z": [
+        [
+          2.6961,
+          2.05274
+        ],
+        [
+          2.05274,
+          3.63995
+        ]
+      ],
+      "gnd_near": 3.62794,
+      "ground_ratio": [
+        1.0,
+        0.68297,
+        0.31703
+      ],
+      "supply": {
+        "7": {
+          "vbat_Z": [
+            [
+              1.24816,
+              0.96019
+            ],
+            [
+              0.96019,
+              2.43668
+            ]
+          ],
+          "cases": [
+            {
+              "q_mOhm": [
+                45,
+                45
+              ],
+              "q_current_at_2A": [
+                1.02269,
+                0.97731
+              ],
+              "vbat_via_ratio": [
+                0.38691,
+                0.61309
+              ],
+              "copper_mOhm": 7.61596,
+              "total_mOhm": 30.12754
+            },
+            {
+              "q_mOhm": [
+                30,
+                30
+              ],
+              "q_current_at_2A": [
+                1.03332,
+                0.96668
+              ],
+              "vbat_via_ratio": [
+                0.38744,
+                0.61256
+              ],
+              "copper_mOhm": 7.60521,
+              "total_mOhm": 22.62187
+            },
+            {
+              "q_mOhm": [
+                30,
+                45
+              ],
+              "q_current_at_2A": [
+                1.21688,
+                0.78312
+              ],
+              "vbat_via_ratio": [
+                0.39664,
+                0.60336
+              ],
+              "copper_mOhm": 7.45537,
+              "total_mOhm": 25.46072
+            },
+            {
+              "q_mOhm": [
+                45,
+                30
+              ],
+              "q_current_at_2A": [
+                0.83711,
+                1.16289
+              ],
+              "vbat_via_ratio": [
+                0.37762,
+                0.62238
+              ],
+              "copper_mOhm": 7.8398,
+              "total_mOhm": 25.86562
+            },
+            {
+              "q_mOhm": [
+                60,
+                60
+              ],
+              "q_current_at_2A": [
+                1.0172,
+                0.9828
+              ],
+              "vbat_via_ratio": [
+                0.38664,
+                0.61336
+              ],
+              "copper_mOhm": 7.62159,
+              "total_mOhm": 37.63046
+            }
+          ]
+        },
+        "8": {
+          "vbat_Z": [
+            [
+              2.36176,
+              2.13379
+            ],
+            [
+              2.13379,
+              3.67143
+            ]
+          ],
+          "cases": [
+            {
+              "q_mOhm": [
+                45,
+                45
+              ],
+              "q_current_at_2A": [
+                1.02397,
+                0.97603
+              ],
+              "vbat_via_ratio": [
+                0.50718,
+                0.49282
+              ],
+              "copper_mOhm": 8.78708,
+              "total_mOhm": 31.30001
+            },
+            {
+              "q_mOhm": [
+                30,
+                30
+              ],
+              "q_current_at_2A": [
+                1.03521,
+                0.96479
+              ],
+              "vbat_via_ratio": [
+                0.50773,
+                0.49227
+              ],
+              "copper_mOhm": 8.77508,
+              "total_mOhm": 23.79368
+            },
+            {
+              "q_mOhm": [
+                30,
+                45
+              ],
+              "q_current_at_2A": [
+                1.21841,
+                0.78159
+              ],
+              "vbat_via_ratio": [
+                0.5167,
+                0.4833
+              ],
+              "copper_mOhm": 8.61508,
+              "total_mOhm": 26.62143
+            },
+            {
+              "q_mOhm": [
+                45,
+                30
+              ],
+              "q_current_at_2A": [
+                0.83864,
+                1.16136
+              ],
+              "vbat_via_ratio": [
+                0.49812,
+                0.50188
+              ],
+              "copper_mOhm": 9.02134,
+              "total_mOhm": 27.04934
+            },
+            {
+              "q_mOhm": [
+                60,
+                60
+              ],
+              "q_current_at_2A": [
+                1.01817,
+                0.98183
+              ],
+              "vbat_via_ratio": [
+                0.5069,
+                0.4931
+              ],
+              "copper_mOhm": 8.79337,
+              "total_mOhm": 38.80328
+            }
+          ]
+        }
+      },
+      "board_mOhm": 31.30001
+    },
+    {
+      "resolution_um": 40.0,
+      "bat_Z": [
+        [
+          2.77624,
+          2.13877
+        ],
+        [
+          2.13877,
+          3.7172
+        ]
+      ],
+      "gnd_near": 3.61845,
+      "ground_ratio": [
+        1.0,
+        0.6945,
+        0.3055
+      ],
+      "supply": {
+        "7": {
+          "vbat_Z": [
+            [
+              1.24336,
+              0.95549
+            ],
+            [
+              0.95549,
+              2.5046
+            ]
+          ],
+          "cases": [
+            {
+              "q_mOhm": [
+                45,
+                45
+              ],
+              "q_current_at_2A": [
+                1.02341,
+                0.97659
+              ],
+              "vbat_via_ratio": [
+                0.38573,
+                0.61427
+              ],
+              "copper_mOhm": 7.70071,
+              "total_mOhm": 30.21304
+            },
+            {
+              "q_mOhm": [
+                30,
+                30
+              ],
+              "q_current_at_2A": [
+                1.03438,
+                0.96562
+              ],
+              "vbat_via_ratio": [
+                0.38628,
+                0.61372
+              ],
+              "copper_mOhm": 7.68928,
+              "total_mOhm": 22.70701
+            },
+            {
+              "q_mOhm": [
+                30,
+                45
+              ],
+              "q_current_at_2A": [
+                1.2176,
+                0.7824
+              ],
+              "vbat_via_ratio": [
+                0.39545,
+                0.60455
+              ],
+              "copper_mOhm": 7.53431,
+              "total_mOhm": 25.54012
+            },
+            {
+              "q_mOhm": [
+                45,
+                30
+              ],
+              "q_current_at_2A": [
+                0.83811,
+                1.16189
+              ],
+              "vbat_via_ratio": [
+                0.37645,
+                0.62355
+              ],
+              "copper_mOhm": 7.93075,
+              "total_mOhm": 25.95798
+            },
+            {
+              "q_mOhm": [
+                60,
+                60
+              ],
+              "q_current_at_2A": [
+                1.01775,
+                0.98225
+              ],
+              "vbat_via_ratio": [
+                0.38544,
+                0.61456
+              ],
+              "copper_mOhm": 7.70671,
+              "total_mOhm": 37.71616
+            }
+          ]
+        },
+        "8": {
+          "vbat_Z": [
+            [
+              2.37185,
+              2.14366
+            ],
+            [
+              2.14366,
+              3.75376
+            ]
+          ],
+          "cases": [
+            {
+              "q_mOhm": [
+                45,
+                45
+              ],
+              "q_current_at_2A": [
+                1.0247,
+                0.9753
+              ],
+              "vbat_via_ratio": [
+                0.50586,
+                0.49414
+              ],
+              "copper_mOhm": 8.88637,
+              "total_mOhm": 31.40009
+            },
+            {
+              "q_mOhm": [
+                30,
+                30
+              ],
+              "q_current_at_2A": [
+                1.03626,
+                0.96374
+              ],
+              "vbat_via_ratio": [
+                0.50642,
+                0.49358
+              ],
+              "copper_mOhm": 8.87365,
+              "total_mOhm": 23.89337
+            },
+            {
+              "q_mOhm": [
+                30,
+                45
+              ],
+              "q_current_at_2A": [
+                1.21913,
+                0.78087
+              ],
+              "vbat_via_ratio": [
+                0.51534,
+                0.48466
+              ],
+              "copper_mOhm": 8.7086,
+              "total_mOhm": 26.71546
+            },
+            {
+              "q_mOhm": [
+                45,
+                30
+              ],
+              "q_current_at_2A": [
+                0.83964,
+                1.16036
+              ],
+              "vbat_via_ratio": [
+                0.49684,
+                0.50316
+              ],
+              "copper_mOhm": 9.12674,
+              "total_mOhm": 27.15621
+            },
+            {
+              "q_mOhm": [
+                60,
+                60
+              ],
+              "q_current_at_2A": [
+                1.01872,
+                0.98128
+              ],
+              "vbat_via_ratio": [
+                0.50557,
+                0.49443
+              ],
+              "copper_mOhm": 8.89304,
+              "total_mOhm": 38.90356
+            }
+          ]
+        }
+      },
+      "board_mOhm": 31.40009
+    },
+    {
+      "resolution_um": 20.0,
+      "bat_Z": [
+        [
+          2.7283,
+          2.10301
+        ],
+        [
+          2.10301,
+          3.62483
+        ]
+      ],
+      "gnd_near": 3.57394,
+      "ground_ratio": [
+        1.0,
+        0.69015,
+        0.30985
+      ],
+      "supply": {
+        "7": {
+          "vbat_Z": [
+            [
+              1.21798,
+              0.94087
+            ],
+            [
+              0.94087,
+              2.42343
+            ]
+          ],
+          "cases": [
+            {
+              "q_mOhm": [
+                45,
+                45
+              ],
+              "q_current_at_2A": [
+                1.02238,
+                0.97762
+              ],
+              "vbat_via_ratio": [
+                0.38621,
+                0.61379
+              ],
+              "copper_mOhm": 7.57148,
+              "total_mOhm": 30.08276
+            },
+            {
+              "q_mOhm": [
+                30,
+                30
+              ],
+              "q_current_at_2A": [
+                1.03289,
+                0.96711
+              ],
+              "vbat_via_ratio": [
+                0.38673,
+                0.61327
+              ],
+              "copper_mOhm": 7.56101,
+              "total_mOhm": 22.57723
+            },
+            {
+              "q_mOhm": [
+                30,
+                45
+              ],
+              "q_current_at_2A": [
+                1.21674,
+                0.78326
+              ],
+              "vbat_via_ratio": [
+                0.39578,
+                0.60422
+              ],
+              "copper_mOhm": 7.41261,
+              "total_mOhm": 25.41786
+            },
+            {
+              "q_mOhm": [
+                45,
+                30
+              ],
+              "q_current_at_2A": [
+                0.83654,
+                1.16346
+              ],
+              "vbat_via_ratio": [
+                0.37705,
+                0.62295
+              ],
+              "copper_mOhm": 7.79241,
+              "total_mOhm": 25.81744
+            },
+            {
+              "q_mOhm": [
+                60,
+                60
+              ],
+              "q_current_at_2A": [
+                1.01696,
+                0.98304
+              ],
+              "vbat_via_ratio": [
+                0.38594,
+                0.61406
+              ],
+              "copper_mOhm": 7.57697,
+              "total_mOhm": 37.5856
+            }
+          ]
+        },
+        "8": {
+          "vbat_Z": [
+            [
+              2.29529,
+              2.0756
+            ],
+            [
+              2.0756,
+              3.61681
+            ]
+          ],
+          "cases": [
+            {
+              "q_mOhm": [
+                45,
+                45
+              ],
+              "q_current_at_2A": [
+                1.02362,
+                0.97638
+              ],
+              "vbat_via_ratio": [
+                0.50597,
+                0.49403
+              ],
+              "copper_mOhm": 8.70391,
+              "total_mOhm": 31.21646
+            },
+            {
+              "q_mOhm": [
+                30,
+                30
+              ],
+              "q_current_at_2A": [
+                1.03471,
+                0.96529
+              ],
+              "vbat_via_ratio": [
+                0.5065,
+                0.4935
+              ],
+              "copper_mOhm": 8.69224,
+              "total_mOhm": 23.71031
+            },
+            {
+              "q_mOhm": [
+                30,
+                45
+              ],
+              "q_current_at_2A": [
+                1.2182,
+                0.7818
+              ],
+              "vbat_via_ratio": [
+                0.51531,
+                0.48469
+              ],
+              "copper_mOhm": 8.53408,
+              "total_mOhm": 26.54029
+            },
+            {
+              "q_mOhm": [
+                45,
+                30
+              ],
+              "q_current_at_2A": [
+                0.83801,
+                1.16199
+              ],
+              "vbat_via_ratio": [
+                0.49706,
+                0.50294
+              ],
+              "copper_mOhm": 8.93484,
+              "total_mOhm": 26.96194
+            },
+            {
+              "q_mOhm": [
+                60,
+                60
+              ],
+              "q_current_at_2A": [
+                1.0179,
+                0.9821
+              ],
+              "vbat_via_ratio": [
+                0.50569,
+                0.49431
+              ],
+              "copper_mOhm": 8.71002,
+              "total_mOhm": 38.71963
+            }
+          ]
+        }
+      },
+      "board_mOhm": 31.21646
+    }
+  ],
+  "leads_mm": 50.95,
+  "limit_2A_mOhm_3v65": 175,
+  "pack_max_mOhm": 143.784,
+  "pack_with_50mV_reserve_mOhm": 118.784,
+  "pack_target_mOhm": 100,
+  "vbat_mV_at_target": 3387.567,
+  "sensitivity": [
+    {
+      "wire_mm2": 0.05,
+      "wire_pair_mOhm": 17.568,
+      "rest_of_pack_with_65mOhm_cell_to_target": 17.432
+    },
+    {
+      "wire_mm2": 0.08,
+      "wire_pair_mOhm": 10.98,
+      "rest_of_pack_with_65mOhm_cell_to_target": 24.02
+    },
+    {
+      "wire_mm2": 0.1,
+      "wire_pair_mOhm": 8.784,
+      "rest_of_pack_with_65mOhm_cell_to_target": 26.216
+    },
+    {
+      "wire_mm2": 0.13,
+      "wire_pair_mOhm": 6.757,
+      "rest_of_pack_with_65mOhm_cell_to_target": 28.243
+    }
+  ]
+}
