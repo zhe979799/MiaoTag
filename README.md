@@ -1,5 +1,15 @@
 # 喵迹 A6 · 双板 USB-C 猫用定位器
 
+## [三维展厅](https://zhe979799.github.io/MiaoTag/)与物料清单
+
+| 版本及交互模型 | 每台板级 BOM | 电池、天线、结构件与服务 |
+| --- | --- | --- |
+| [A5](https://zhe979799.github.io/MiaoTag/a5/) | [主板 48 件](https://github.com/zhe979799/MiaoTag/blob/main/hardware/BOM.csv) | [整机附件](https://github.com/zhe979799/MiaoTag/blob/main/hardware/Accessories.csv) |
+| [A6](https://zhe979799.github.io/MiaoTag/a6/) | [主板 48 件](https://github.com/zhe979799/MiaoTag/blob/feat/a6/hardware/Main/BOM.csv) · [USB 板 6 件](https://github.com/zhe979799/MiaoTag/blob/feat/a6/hardware/USB/BOM.csv) | [整机附件](https://github.com/zhe979799/MiaoTag/blob/feat/a6/hardware/Accessories.csv) |
+| [A7](https://zhe979799.github.io/MiaoTag/a7/) | [核心板 32 件](https://github.com/zhe979799/MiaoTag/blob/feat/a7/hardware/Core/BOM.csv) · [电源板 21 件](https://github.com/zhe979799/MiaoTag/blob/feat/a7/hardware/Power/BOM.csv) | [整机附件](https://github.com/zhe979799/MiaoTag/blob/feat/a7/hardware/Accessories.csv) |
+
+板级件数按 Quantity 合计。A6 整机附件中的 USB 小板预算与小板单独报价不能重复计入。附件目标价与样机参数待实物确认。
+
 **先试 Moon C 弧形。** 如果项圈上可用的连续长度不足 48 mm，Mini 小方形可缩短约 13 mm，代价是向外多突出约 5.8 mm。两款都使用 Air8000A、同一块 215 mAh 电池和普通 5 V USB-C 充电线，取消专用充电座。工程已完成模型及设计文件检查，尚未制作和验证实物。
 
 [打开 3D 对比](Start.html) · [交互剖面](Start.html#section-view) · [外形对照](design/Compare.pdf) · [纸样](design/Scale.pdf) · [桌面试形](case/Trial.md) · [整机原理图与接线](hardware/System.pdf) · [手机蓝牙页](index.html) · [整机预算](design/Budget.xlsx)
