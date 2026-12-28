@@ -72,7 +72,7 @@ function P.run(keys,now,handle,left,discoverable)
             dev=assert(core:ble(event))
             assert(dev:gatt_create(db))
             assert(dev:adv_create({addr_mode=ble.PUBLIC,channel_map=ble.CHNLS_ALL,
-                intv_min=560,intv_max=640,adv_data={{ble.FLAGS,string.char(6)},{ble.COMPLETE_LOCAL_NAME,"MiaoTag-A7"}}}))
+                intv_min=560,intv_max=640,adv_data={{ble.FLAGS,string.char(6)},{ble.COMPLETE_LOCAL_NAME,"MiaoTag-A8"}}}))
         end
         assert(dev:adv_start())
         initialized=true

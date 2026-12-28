@@ -10,10 +10,10 @@ buf=gzip.decompress(base64.b64decode(src['bin']))
 scene=s.scene
 target=s.target
 fast=s.fast
-sc.cycles.samples=4 if fast else 17
-sc.render.resolution_percentage=43 if fast else 100
+sc.cycles.samples=4 if fast else 10
+sc.render.resolution_percentage=43 if fast else 82
 slate=mat('LPI',(.016,.145,.136),.44)
-pine=mat('Basin',(.019,.148,.128),.41,(9,.22,.033))
+pine=mat('Basin',(.09,.061,.16),.41,(9,.22,.033))
 gold=mat('Contacts',(.87,.49,.079),.32)
 foil=mat('Shield',(.62,.68,.665),.31,(15,.17,.027))
 tin=mat('Solder',(.452,.488,.478),.38)
@@ -31,7 +31,7 @@ mist=mat('Moonlight',(.677,.80,.676),.43,(9,.15,.032))
 for material,metallic in ((gold,.69),(tin,.86),(foil,.60),(bronze,.43)):
     material.node_tree.nodes.get('Principled BSDF').inputs['Metallic'].default_value=metallic
 plug={'Plug','Cable','Strain','PlugMetal','PlugLiner'}
-cap=mat('Warm glaze',(.875,.78,.597),.40,(10,.27,.028))
+cap=mat('Warm glaze',(.885,.723,.622),.40,(10,.27,.028))
 inside=mat('Mint enamel',(.49,.685,.581),.42,(7,.23,.035))
 amber=mat('Amber',(.62,.149,.05),.49)
 band=mat('Soft nylon',(.37,.153,.065),.61,(9,.53,.16))
@@ -61,12 +61,12 @@ def texture(ob,nm):
   f.material_index=a;f.use_smooth=False
   for loop in f.loop_indices:
    v=b.vertices[b.loops[loop].vertex_index].co
-   u=(v.x+15.745)/31.;t=(v.y+16.01)/h
+   u=(v.x+15.745)/31.;t=(v.y+15.16)/h
    uv.data[loop].uv=(1-u if bottom else u,1-t if nm=='Core' else t)
 def add(n,dz=0.,alt=False):
  c,off,m=src['parts'][n]
  a=np.frombuffer(buf,dtype='<i2',offset=off,count=m//2).reshape(-1,6)
- v=a[:,:3].astype(float)/480.-np.array([15.745,16.01,0.])
+ v=a[:,:3].astype(float)/480.-np.array([15.745,15.16,0.])
  target_material=mapcols.get(n,gold if n.startswith(('Pin','CoreTin')) else tin if n.startswith(('ReturnTin','BatteryTin','Tab','Joint')) else flax if n.startswith(('C','Film','Rail','Backing','PackBond')) else graphite)
  if alt and n=='Lid':target_material=cap
  if alt and n=='Base':target_material=pine
@@ -102,7 +102,7 @@ def surface_lettering(label,x,y,z,sz,clr,under=False):
  v.body=label;v.align_x='CENTER';v.align_y='CENTER'
  v.size=sz;v.extrude=.002;v.resolution_u=6
  ob=bpy.data.objects.new(label,v)
- bpy.context.collection.objects.link(ob);ob.location=(x-15.745,y-16.01,z)
+ bpy.context.collection.objects.link(ob);ob.location=(x-15.745,y-15.16,z)
  ob.rotation_euler[0]=math.pi if under else 0.
  ob.data.materials.append(clr)
  return ob
@@ -113,8 +113,8 @@ def marks(objs,mode):
   objs.append(surface_lettering('GNSS   /   LTE   /   BLE',15.5,14.80,-2.516,1.02,gray,True))
  if mode in ('Exploded','Open'):
   dz=14. if mode=='Exploded' else 0.
-  objs.append(surface_lettering('215 mAh',15.15,23.,11.539+dz,1.68,dark))
-  objs.append(surface_lettering('1S    /    NTC',15.15,21.38,11.539+dz,.76,dark))
+  objs.append(surface_lettering('210 mAh',15.15,23.,11.249+dz,1.68,dark))
+  objs.append(surface_lettering('1S    /    NTC',15.15,21.38,11.249+dz,.76,dark))
  if mode in ('Exploded','Open','Bare'):
   dz=12.50 if mode=='Exploded' else 0.
   objs.append(surface_lettering('GNSS',8.65,6.18,10.41+dz,1.60,bronze))
@@ -155,8 +155,8 @@ if scene in ['Wear','Profile']:
  wear.on_cat(scene=='Profile',arrange)
 elif scene=='Pair':
  sc.render.resolution_x,sc.render.resolution_y=1900,1100
- arrange('Whole',(-23.,5.7,6.33),rz=-20)
- arrange('Whole',(23.,-4.7,12.7),rx=180,rz=160,alt=True)
+ arrange('Whole',(-23.,5.7,6.13),rz=-20)
+ arrange('Whole',(23.,-4.7,12.35),rx=180,rz=160,alt=True)
  ground(-.025);camera((0,-101,83),(0,0,8.9),111);setup_lights((0,0,10),1.4)
 elif scene=='Boards':
  sc.render.resolution_x,sc.render.resolution_y=1780,1100
@@ -169,20 +169,20 @@ elif scene=='Exploded':
  ground(-.03);camera((8,-120,61),(0,0,29.),76);setup_lights((0,0,26),1.67)
 elif scene=='Inside':
  sc.render.resolution_x,sc.render.resolution_y=1750,1160
- arrange('Open',(-22.7,1.,6.33),rz=-13)
- arrange('Bare',(22.7,-1.,6.33),rz=15)
+ arrange('Open',(-22.7,1.,6.13),rz=-13)
+ arrange('Bare',(22.7,-1.,6.13),rz=15)
  ground(-.025);camera((0,-63,121),(0,0,9.),105);setup_lights((0,0,11),1.1)
 elif scene=='Charging':
  sc.render.resolution_x,sc.render.resolution_y=1560,1000
- arrange('Charging',(0,6.,6.33),rz=-37)
+ arrange('Charging',(0,6.,6.13),rz=-37)
  ground(-.04);camera((7,-111,58),(-1.3,0,9.),81.5);setup_lights((0,0,10),1.)
 elif scene=='Hero':
  sc.render.resolution_x,sc.render.resolution_y=1660,1180
- arrange('Whole',(0,0,6.33),rz=-29)
+ arrange('Whole',(0,0,6.13),rz=-29)
  ground(-.024);camera((9,-103,85),(0,0,8.8),71.8);setup_lights((0,0,8),1.0)
 elif scene=='Belt':
  sc.render.resolution_x,sc.render.resolution_y=1560,1050
- arrange('Belt',(0,0,12.70),rx=180,rz=153)
+ arrange('Belt',(0,0,12.35),rx=180,rz=153)
  ground(-.02);camera((0,-114,75),(0,0,11.),76.0);setup_lights((0,0,10),1.)
 else:raise ValueError(scene)
 save()

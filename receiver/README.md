@@ -1,6 +1,6 @@
 # 可选的单设备 HTTPS 收件箱
 
-仅用蓝牙和本地围栏时可以忽略本目录。这里提供标准 Python WSGI 应用，未启动进程、创建域名或开放任何端口。每个实例只服务一台定位器，保存最近收到的一帧密文。没有轨迹库、下行指令、账户系统或推送服务。
+仅用蓝牙和本地围栏时可以忽略本目录。这里提供标准 Python WSGI 应用，未启动进程、创建域名或开放任何端口。每个实例只服务一台定位器，保存最新上报及最近一条控制密文。没有轨迹库、账户系统或推送服务。
 
 ## 准备
 
@@ -21,8 +21,11 @@ python3 receiver.py /path/to/private/access.json
 
 | 方法 | 认证 | 请求与返回 |
 |---|---|---|
-| POST /v1/latest | Bearer 加 upload 值 | Content-Type 为 text/plain，正文为单行 MT1 的 R 帧，无换行。204 表示已写入。新记录原子替换旧记录 |
+| POST /v1/latest | Bearer 加 upload 值 | Content-Type 为 text/plain，正文为单行 MT1 的 R 帧，无换行。204 表示已写入且无指令。200 携带 command 密文。新记录原子替换旧记录 |
+| PUT /v1/latest | Bearer 加 upload 值 | text/plain，单行 C 帧。202 表示已排队。仅保留最新指令，服务端两小时内重复投递 |
 | GET /v1/latest | Bearer 加 read 值 | 返回含 frame 和 received 的 JSON。received 为服务器收到时的 Unix 秒。无记录返回 404，认证失败 401 |
-| OPTIONS /v1/latest | 无 | 只对配置匹配的来源允许带 Authorization 的 GET 跨域预检 |
+| OPTIONS /v1/latest | 无 | 只对配置匹配的来源允许带 Authorization 的 GET、PUT 跨域预检 |
 
 服务只能检查令牌和外层格式，无法证明有效位置或防止写入令牌持有人用旧帧覆盖新帧。页面会验证消息鉴别码，显示接收时间和定位年龄。远程结果代表最近一次收到的快照，失锁、时钟偏差和重传都会影响其新鲜度。发现凭据泄漏时更新网页、设备和服务端三处的配对资料，并清除旧密文。离线联测见 [验证记录](../validation/README.md)。
+
+反代需允许 PUT，私有目录须允许写 pending.json。单实例串行处理。使用可信 HTTPS 与准确的 UTC 时钟。页面用主密钥生成 C 帧，含 v=1、签发秒 at 和 find 或 auto。固件校验消息和两小时期限，拒绝超前超过 60 秒或不晚于已接受时间的命令，持久保存最近 at。下次 R 帧里的 ack 与签发时间相同表示已接受。finding 表示快照时的限时状态。控制密文过期后不再随响应发送，文件在下一次指令时覆盖。停用时清理私有目录。无主动唤醒能力。

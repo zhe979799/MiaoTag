@@ -1,4 +1,4 @@
-"""为一台 A7 整理 LuaTools 脚本目录。安全配置由随包网页生成，本工具不执行 Lua 或连接网络。"""
+"""为一台 A8 整理 LuaTools 脚本目录。安全配置由随包网页生成，本工具不执行 Lua 或连接网络。"""
 from pathlib import Path
 from urllib.parse import urlsplit
 import argparse
@@ -11,7 +11,7 @@ import ssl
 
 APP = Path(__file__).resolve().parent
 MODULES = ('board.lua', 'main.lua', 'policy.lua', 'wire.lua', 'peripheral.lua',
-           'radio.lua', 'sht40.lua', 'pins_Air8000.json')
+           'radio.lua', 'sht40.lua', 'activity.lua', 'pins_Air8000.json')
 SCHEMA = re.compile(
     r'(?:-- PRIVATE\. Keep this file outside public directories\.\s*)?'
     r'return\s*\{\s*key="([0-9a-fA-F]{32})",\s*endpoint="([^"\s]*)",\s*'
@@ -26,7 +26,7 @@ def configuration(dev):
     src = dev.read_text(encoding='utf-8-sig')
     match = SCHEMA.fullmatch(src)
     if not match:
-        raise ValueError('需要 A7 页面生成的 device.lua 文件。没有执行传入脚本。')
+        raise ValueError('需要 A8 页面生成的 device.lua 文件。没有执行传入脚本。')
     key, endpoint, usb, beep, probe, radio = match.groups()
     if endpoint:
         if len(endpoint) > 250 or not re.fullmatch(
@@ -92,7 +92,7 @@ def main():
         ap.error('目录已存在。不会覆盖，请为本台设备另选新目录。')
     except (ValueError, OSError, ssl.SSLError) as exc:
         ap.error(str(exc))
-    print(f'已生成 A7 {mode}脚本目录。仅将 LuaTools 子目录内所有文件加入工程。')
+    print(f'已生成 A8 {mode}脚本目录。仅将 LuaTools 子目录内所有文件加入工程。')
     print('请严格保密。还需在 LuaTools 选择对应原厂底层。未执行烧录、联网或远程部署。')
 
 

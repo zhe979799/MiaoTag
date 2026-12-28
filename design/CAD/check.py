@@ -1,4 +1,4 @@
-"""用 A7 设计实体复算碰撞、线束、插入轨迹、佩戴限界与板间投影。"""
+"""用 A8 设计实体复算碰撞、线束、插入轨迹、佩戴限界与板间投影。"""
 from make import *
 from math import atan2
 import warnings

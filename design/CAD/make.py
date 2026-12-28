@@ -48,9 +48,9 @@ def generate():
  boardgroup=[C,P,'Post1','Post2','Block','Frame']+list(parts)+[k for k in a if k.startswith(('BatteryTin','CoreTin','ReturnTin','Tab','Joint','Tongue','Pin','Film'))]
  shellnames=['Base','Lid','Frame','Block']
  body={k:v for k,v in a.items() if k not in ('Cable','Strain','Plug','PlugMetal','PlugLiner','Belt')}
- data,scene=new_step('A7-assembly',body)
- electronics,_=new_step('A7-pcb-stack',{k:a[k] for k in boardgroup})
- extra,add=new_step('A7-fit-gauges',{k:a[k] for k in a if k not in body})
+ data,scene=new_step('A8-assembly',body)
+ electronics,_=new_step('A8-pcb-stack',{k:a[k] for k in boardgroup})
+ extra,add=new_step('A8-fit-gauges',{k:a[k] for k in a if k not in body})
  for n in extra:scene.add(add.objects[n].obj,name=n,color=add.objects[n].color)
  mesh('mesh',scene)
  error={}
@@ -63,7 +63,7 @@ def generate():
  pads_csv(D/'Assembly-placement.csv')
  recs={}
  for n in shellnames:
-  recs[n]=publish_stl('A7-'+n,a[n][0],D/'print',n=='Lid')
+  recs[n]=publish_stl('A8-'+n,a[n][0],D/'print',n=='Lid')
  emit(VALID/'Print.json',recs)
  output=[['线束','起点','终点','外径 mm','中心线长 mm','最小弯曲半径 mm','首段长 mm','起点X','起点Y','起点Z','终点X','终点Y','终点Z']]
  sets={}

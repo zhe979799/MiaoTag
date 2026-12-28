@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; object-src 'none'; base-uri 'none'">
 <meta name="referrer" content="no-referrer">
-<title>喵迹 · A7 主板离线烧录包</title>
+<title>喵迹 · A8 主板离线烧录包</title>
 <style>
 {{BASECSS}}
 header,main,footer{max-width:1000px}
@@ -75,7 +75,7 @@ footer{display:flex;justify-content:space-between;gap:20px;margin:18px auto 28px
 </fieldset>
 </section>
 <aside>
-<div class="board"><div><div class="version">A7  /  CORE · 叠板版</div><h2>Air8000A</h2><p>应用版本 {{VERSION}}</p></div><img alt="A7 主板顶面铜皮及焊盘示意" src="data:image/png;base64,{{BOARD}}"></div>
+<div class="board"><div><div class="version">A8  /  CORE · 叠板版</div><h2>Air8000A</h2><p>应用版本 {{VERSION}}</p></div><img alt="A8 主板顶面铜皮及焊盘示意" src="data:image/png;base64,{{BOARD}}"></div>
 <div class="body">
 <h2>Luatools 脚本</h2>
 <dl>
@@ -237,7 +237,7 @@ $('save').onclick=protect(async()=>{
  const cfg=deviceConfig(k,uri,kind==='signal',$('sht').checked);
  const ca=uri?await signingCA():null;
  if(rev!==revision)return;
- download('MiaoTag-A7-'+kind+'-PRIVATE.zip',zip(cfg,ca));
+ download('MiaoTag-A8-'+kind+'-PRIVATE.zip',zip(cfg,ca));
  info(uri?'脚本包已生成。接收端另存 access.json，证书这里只检查了封装格式。':'已生成设备脚本包。请确认已备份密钥。')
 });
 $('access').onclick=protect(async()=>{

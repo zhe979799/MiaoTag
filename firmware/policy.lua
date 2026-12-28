@@ -52,7 +52,7 @@ function M.plan(z,near,moving,mv,failures,deepEco,confirmedMotion)
         s=math.min(confirmedMotion and 300 or 900,90*2^math.min(4,math.max(0,(failures or 1)-1)))
     elseif not moving then s=900
     elseif near then s=600
-    elseif z=="in" and deepEco then s=240 end
+    elseif z=="in" and deepEco then s=300 end
     if mv and mv<M.save then s=math.max(600,s) end
     return s,cell
 end
@@ -89,11 +89,11 @@ function M.advertise(elapsed,moving,woken,low,eco)
     if low then return elapsed%300<15 end
     if elapsed<180 or woken then return true end
     if eco then
-        if moving then return (elapsed-180)%120>=102 end
+        if moving then return (elapsed-180)%120>=108 end
         return (elapsed-180)%420>=408
     end
-    if moving then return (elapsed-180)%90>=65 end
-    return (elapsed-180)%300>=285
+    if moving then return (elapsed-180)%90>=72 end
+    return (elapsed-180)%300>=288
 end
 function M.velocity(knots,course,dz,dt)
     local function round(x) return math.floor(x+0.5) end

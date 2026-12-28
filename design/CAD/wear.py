@@ -266,7 +266,7 @@ def on_cat(side,arrange):
     before=set(sc.objects)
     # 织带内周 240 mm，宽 10 mm，厚 1.0 mm。背壳内切平面与织带外缘相差 0.11 mm。
     radius=240/(2*pi)
-    z=radius+1.0+.11+3.72
+    z=radius+1.0+.11+3.64
     arrange('Whole',(0.,0.,z))
     outline=[]
     for y0,t,a in [(4.69,.19,0),(-4.69,.19,pi/2),(-4.69,-.19,pi),(4.69,-.19,pi*1.5)]:

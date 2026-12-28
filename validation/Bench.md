@@ -24,12 +24,12 @@ t_ms,j1_mv,vbat_mv,current_ma
 
 ```sh
 python3 validation/bench.py pulse.csv --baseline-ms 0 2 --pulse-ms 5 7 --max-gap-ms 0.01
-python3 validation/bench.py day.csv --usable-mah 172
+python3 validation/bench.py day.csv --usable-mah 168
 ```
 
 - 输出为 JSON，可用重定向另存。返回码 0 表示在这份输入上没有触发已实现的筛查条件，1 有提示需要复核，2 数据或参数不合规。未给时间窗时只统计整段波形。未给容量时不推算时长。
 - `used_mah` 对电流做时间积分。`input_mwh` 对 J1 电压乘电流逐点积分，两者都按相邻时间差做梯形累加。区间边界在线性插值后积分，不会把不等间隔样本当作等权。
-- `repeating_profile_h` 将给定的可用电量除以本段时间加权平均电流。只有样本代表今后重复日程时才有意义。172 mAh 来自 215 × 0.80，真实可用量应由本机从满电到定位停止的放电记录确定。不能用单个发射脉冲外推全天。
+- `repeating_profile_h` 将给定的可用电量除以本段时间加权平均电流。只有样本代表今后重复日程时才有意义。168 mAh 来自 210 × 0.80，真实可用量应由本机从满电到定位停止的放电记录确定。不能用单个发射脉冲外推全天。
 - `step.pack_mohm` 为 J1 基线至负载的均压下降量除以电流增量。`step.board_mohm` 用负载时 J1 与 U1 之间的压差减去基线时压差，再除以同一电流增量。`total_mohm` 为两段和。结果受采样时刻、温度、接触和电池动态影响，只对本次脉宽、起点和电流成立。
 - `vbat_min_mv` 与 `vbat_min_t_ms` 用于回看最差点。若超出 3.3–4.3 V 工程窗口，停止转入下阶段并定位原因。检查整包含线目标 100 mΩ 与整条路径 150 mΩ，后者按起点 3.65 V、阶跃 2 A 和 50 mV 附加余量倒算。实测极值优先。线性折算不验证 2 A 实际脉冲能力。
 

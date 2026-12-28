@@ -23,7 +23,7 @@ def bond():
 def model(t=cell_nom,plug=False,band=10,logo=True):
  w=make_leads()
  return stack(t,plug,logo,band)|w|solder(w)|bond()
-def build(objs,tag='MiaoTagA7'):
+def build(objs,tag='MiaoTagA8'):
  assembly=cq.Assembly(name=tag)
  for name,(shape,c) in objs.items():
   rgb=[(i/255.0) for i in ImageColor.getrgb(c)]

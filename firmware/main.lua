@@ -1,6 +1,7 @@
 PROJECT="MiaoTag"
-VERSION="007.000.000"
+VERSION="008.000.000"
 sys=sys or require("sys")
+local activity=require("activity")
 local policy=require("policy")
 local wire=require("wire")
 local board=require("board")
@@ -27,9 +28,19 @@ local extension=conf.sht40==true and require("sht40")
 local kv=fskv and call(fskv.init)
 local fence=kv and call(fskv.get,"mt_fence")
 local home=kv and call(fskv.get,"mt_home")
+local function credentials(v)
+    return type(v)=="table" and wifi.valid(v.id) and type(v.ssid)=="string" and #v.ssid>0
+        and #v.ssid<=32 and not v.ssid:find("%z") and type(v.pass)=="string"
+        and #v.pass>=8 and #v.pass<=63 and not v.pass:find("%z")
+end
+local sta=credentials(home) and home or nil
+if sta then home=sta.id end
+local stationBusy,hold,netRetry,netState=false,false,0,nil
 local eco=kv and call(fskv.get,"mt_eco")==1 or false
 if not wifi.valid(home) then home=nil end
 local sequence
+local findUntil,ack,lastHome=0,kv and call(fskv.get,"mt_cmd8") or nil,nil
+local function seeking() return now()<findUntil end
 local deferred,force,scanAt,skips=false,false,-100,0
 local lastRSSI,lastScan
 local noAP,retryAt=0,0
@@ -53,15 +64,15 @@ local nap=url~="" and kv and call(fskv.get,"mt_nap")==1 or false
 local resting,reported,priorStrong=false,false,false
 local backAt,blockRestUntil=nil,0
 local function setRadio()
-    local off=low or resting or (url=="" and (configErr~=nil or conf.radioOff==true))
+    local off=low or resting or stationBusy or hold or (url=="" and (configErr~=nil or conf.radioOff==true))
     if off~=flight then
         mobile.flymode(0,off)
         flight=off
     end
 end
 local function resumeCell()
-    if not resting then return end
-    resting=false
+    if not resting and not hold then return end
+    resting,hold=false,false
     if not low then backAt=now() end
     setRadio()
 end
@@ -98,19 +109,26 @@ local function plan()
     if miss>0 then zone="lost" end
     local deep=eco and d and d<=fence.r-75 and accel~=nil
     local sec,cell=policy.plan(zone,near(),moving(),low and 0 or mv,miss,deep,accel~=nil and moving())
+    if seeking() and not low and mv and mv>=policy.save then return zone,d,20,true end
     if deferred and not low then sec=(skips+1)*900 end
     local pace=policy.trailDelay(sequence,zone,now())
     return zone,d,pace and math.max(sec,pace) or sec,cell,pace
 end
--- 每 15 分钟复核，标准最多推迟两轮。Wi-Fi 只延时，不更新坐标或时间。
+-- 每 15 分钟复核，标准深处最多推迟三轮。Wi-Fi 只延时，不更新坐标或时间。
+local function limit()
+    local n=policy.deferLimit(fence,pos,eco)
+    if n==5 or (n==2 and fence.r-policy.distance(fence,pos)>=75) then return 3 end
+    return n
+end
 local function canDefer()
-    if not home or force or moving() or low or not mv or mv<policy.save then return false end
+    if lastHome and now()-lastHome>=3595 then return false end
+    if seeking() or not home or force or moving() or low or not mv or mv<policy.save then return false end
     if cloud=="fail" then return false end -- 不能拿重新出现的家庭热点延后失败后的第一次上报
     if not pos or not fixAt or miss>0 or not fence or lastZone~="in" then return false end
-    -- 活动后的 120/240 秒复核和故障恢复不可被临时出现的热点代替。
+    -- 活动后的 120/300 秒复核和故障恢复不可被临时出现的热点代替。
     local age=now()-fixAt
     if age<(skips+1)*900 or age>960+skips*900 then return false end
-    return skips<policy.deferLimit(fence,pos,eco)
+    return skips<limit()
 end
 local function skipAtHome()
     if not canDefer() or now()<retryAt or now()-scanAt<10 or not wifi.available() then return false end
@@ -121,6 +139,7 @@ local function skipAtHome()
     if home~=id then return false end
     lastRSSI,lastScan=seen and seen[id],now()
     if not policy.strongEnough(lastRSSI,skips) then
+        resumeCell()
         -- 扫描未命中只退避 Wi-Fi。卫星定位和越界上报保持原计划。
         if not policy.strongEnough(lastRSSI,0) then
             noAP=math.min(noAP+1,3)
@@ -132,7 +151,7 @@ local function skipAtHome()
     if not canDefer() then return false end
     -- 同一家庭热点至少连续两轮达到 −60 dBm。每 15 分钟复核，不因休眠续期位置。
     local strong=lastRSSI>=-60
-    if nap and not resting and eco and skips>=1 and strong and priorStrong and reported and
+    if not sta and nap and not resting and eco and skips>=1 and strong and priorStrong and reported and
         policy.deferLimit(fence,pos,eco)==5 and now()>=blockRestUntil then
         local level=call(mobile.rsrp)
         if level and level>=-98 and level<=-20 and socket and socket.adapter
@@ -147,7 +166,7 @@ end
 local function snapshot()
     local zone,d,sec,_,pace=plan()
     local radio=call(mobile.rsrp)
-    return {v=1,board=board.id,hw=board.hw,eco=eco,trail=trail,trailReady=url~="",pace=pace,p=pos, age=fixAt and math.max(0,now()-fixAt), zone=zone,d=d,
+    return {v=1,board=board.id,hw=board.hw,ack=ack,finding=seeking() or nil,eco=eco,trail=trail,trailReady=url~="",pace=pace,p=pos, age=fixAt and math.max(0,now()-fixAt), zone=zone,d=d,
         mv=mv, a=accel, sensorFault=sensorFault, motion=accel and moving() or false, f=fence, period=sec,
         rsrp=radio and radio>=-150 and radio<=-20 and radio or nil, net=cloud,
         postponed=deferred, busy=measuring or false, failures=miss, low=low, bell=conf.benchBeep==true}
@@ -190,7 +209,60 @@ local function measure(forced)
     end
     if best and now()-best.t<=3 then return best end
 end
+-- 仅接受两种有时间界限的控制，不执行任意载荷。无可信时钟时保持本地策略。
+local function downlink(body)
+    if not kv or type(body)~="string" or #body>2400 then return end
+    local msg=call(json.decode,body)
+    if type(msg)~="table" or type(msg.command)~="string" then return end
+    local c=call(wire.open,keys,"C",msg.command)
+    if type(c)~="table" or c.v~=1 or (c.op~="find" and c.op~="auto") then return end
+    local at=c.at
+    local utc=os.time()
+    if type(at)~="number" or not math.tointeger(at) or at<1700000000 or at>utc+60
+        or utc-at>=7200 or (ack and at<=ack) then return end
+    if not call(fskv.set,"mt_cmd8",at) or call(fskv.get,"mt_cmd8")~=at then return end
+    ack=at
+    findUntil=c.op=="find" and now()+900 or 0
+    sequence,lastHome=nil,nil
+    due=math.min(due,now()+2)
+end
+local function deliver(adapter)
+    local data=wire.seal(keys,"R",snapshot())
+    local code,_,body=http.request("POST",url,{["Content-Type"]="text/plain",Authorization="Bearer "..keys.upload},
+        data,{timeout=12000,adapter=adapter},ca).wait()
+    if type(code)~="number" or code<200 or code>=300 then return false end
+    if code==200 then downlink(body) end
+    return true
+end
 local function post()
+    local profile=sta
+    local z=plan()
+    if profile and now()>=netRetry and not low and mv>=policy.save and z~="out" and z~="far" and z~="edge" then
+        local seen=wifi.scan()
+        if profile==sta and seen and policy.strongEnough(seen[profile.id],0) then
+            local sent=wifi.transmit(profile,function(adapter)
+                if low or profile~=sta then return false end
+                stationBusy=true
+                setRadio()
+                return deliver(adapter)
+            end)
+            local switched=stationBusy
+            stationBusy=false
+            if sent then
+                hold=profile==sta and not low and not moving() and lastZone=="in" and miss==0
+                netState,netRetry="wifi",0
+                if not hold and not low then backAt=now() end
+                setRadio()
+                return "ok"
+            end
+            if switched and not low then backAt=now() end
+            if sta==profile then netRetry,netState=now()+1800,"fallback" end
+        elseif profile==sta then
+            netRetry,netState=now()+300,"absent"
+        end
+    end
+    resumeCell()
+    setRadio()
     if backAt then
         -- 登网与搜星并行。只对本轮暂离恢复等待，不阻塞定位任务以外的协程。
         local startBack=backAt
@@ -206,10 +278,7 @@ local function post()
         if low or not call(socket.adapter,socket.LWIP_GP) then return "fail" end
     end
     if low or flight then return "fail" end
-    local data=wire.seal(keys,"R",snapshot())
-    local code=http.request("POST",url,{["Content-Type"]="text/plain",Authorization="Bearer "..keys.upload},
-        data,{timeout=12000},ca).wait()
-    return code and code>=200 and code<300 and "ok" or "fail"
+    return deliver(socket.LWIP_GP) and "ok" or "fail"
 end
 local function locate()
     while true do
@@ -221,14 +290,14 @@ local function locate()
             deferred=skipAtHome()
             skips=deferred and skips+1 or 0
             if not deferred then
-                resumeCell()
+                if not hold or moving() or force or now()<netRetry then resumeCell() end
                 reported,priorStrong=false,false
             end
             if low then
                 deferred,skips=false,0
-                due=now()+900
+                due=math.min(now()+900,lastHome and lastHome+3600 or math.huge)
             elseif deferred then
-                due=now()+900
+                due=math.min(now()+900,lastHome and lastHome+3600 or math.huge)
             else
                 local manual=force
                 force=false
@@ -248,22 +317,32 @@ local function locate()
                 end
                 powerCheck()
                 local zone,_,sec,send=plan()
+                if zone~="in" or moving() then resumeCell() end
                 local extended=trail and send and url~="" and not low and mv>=policy.save
                     and best and (zone=="out" or zone=="far")
                 if not extended or manual or (sequence and sequence.zone~=zone) then sequence=nil end
                 local readyAt=now()
                 due=readyAt+sec
+                -- 实际定位继续进行。围栏深处活动不需要每次都发，首次离开、边缘和失锁立即报告。
+                local inside=best and zone=="in" and fence and fence.r-policy.distance(fence,pos)>=75 and accel
+                if not inside then lastHome=nil end
+                if inside and (moving() or not home) and not manual and not seeking() and lastHome and now()-lastHome<3595 then
+                    due=math.min(due,lastHome+3600)
+                    send=false
+                end
                 if send and not low and url~="" then
                     local postedFence=fence
                     local rejoining=backAt~=nil
+                    local old=ack
                     cloud=wifi.execute(post) or "fail"
+                    if cloud=="ok" and inside and not seeking() and old==ack then lastHome=now() else lastHome=nil end
                     reported=best~=nil and cloud=="ok" and not low and not force and postedFence==fence
                     if rejoining and cloud~="ok" and not low then
                         -- 在家登记失败也要提前重试。六小时内不再主动离网。
                         blockRestUntil=now()+21600
                         due=math.min(due,now()+60)
                     end
-                    if extended and cloud=="ok" and trail and not force and postedFence==fence
+                    if extended and not seeking() and cloud=="ok" and trail and not force and postedFence==fence
                         and not low and mv and mv>=policy.save then
                         sequence=sequence or {zone=zone,first=now(),count=0}
                         sequence.count=sequence.count+1
@@ -328,6 +407,7 @@ local function sensor()
     while true do
         if not ready then ready=wifi.execute(setupSensor) end
         local v=ready and wifi.execute(readxyz)
+        activity.observe(now(),v)
         if not v then
             local stationary=not moving()
             local pending=deferred or resting
@@ -350,7 +430,10 @@ local function sensor()
                 moved()
             end
             accel,sensorFault,retry=v,nil,15
-            if sys.waitUntil("MT_MOVE",near() and 1200 or 7000) then moved() sys.wait(350) end
+            -- 只在家庭热点已确认、围栏深处且省电静止时放宽轮询。中断优先。
+            local quiet=eco and deferred and not moving() and not low and not near()
+                and policy.deferLimit(fence,pos,eco)==5
+            if sys.waitUntil("MT_MOVE",near() and 1200 or (quiet and 30000 or 7000)) then moved() sys.wait(350) end
         end
     end
 end
@@ -399,13 +482,19 @@ local function perform(req)
         return
     end
     if req.op=="home" or req.op=="forgetHome" then
-        local id
+        local id,profile
         if req.op=="home" then
             if low then return "battery" end
             if not wifi.available() then return "unsupported" end
             id=type(req.f)=="table" and req.f.id
             if not wifi.valid(id) then return "address" end
             id=id:upper()
+            if req.f.ssid~=nil or req.f.pass~=nil then
+                if not credentials(req.f) then return "credentials" end
+                if not wifi.canJoin() then return "unsupported" end
+                if url=="" then return "endpoint" end
+                profile={id=id,ssid=req.f.ssid,pass=req.f.pass}
+            end
             if now()-scanAt<10 then return "cooldown" end
             scanAt=now()
             local seen=wifi.scan(id)
@@ -413,15 +502,18 @@ local function perform(req)
             if not seen[id] or seen[id]<-67 then return "weak" end
             lastRSSI,lastScan=seen[id],now()
         end
-        if not kv or not call(fskv.set,"mt_home",id or "") or call(fskv.get,"mt_home")~=(id or "") then
+        local stored=kv and call(fskv.set,"mt_home",profile or id or "") and call(fskv.get,"mt_home")
+        if (profile and (not credentials(stored) or stored.id~=id or stored.ssid~=profile.ssid or stored.pass~=profile.pass))
+            or (not profile and stored~=(id or "")) then
             lastRSSI,lastScan=nil,nil
             return "storage"
         end
-        home=id
+        home,sta,netState,netRetry=id,profile,nil,0
         priorStrong=false
         resumeCell()
         noAP,retryAt=0,0
         if not home then lastRSSI,lastScan=nil,nil end
+        lastHome=nil
         if deferred and not measuring then
             deferred,force,due=false,true,now()
             sys.publish("MT_WAKE")
@@ -441,6 +533,7 @@ local function perform(req)
             for k,v in pairs(f) do if saved[k]~=v then return "storage" end end
         elseif policy.valid(saved) then return "storage" end
         fence,lastZone,deferred,force,sequence=f,nil,false,true,nil
+        lastHome=nil
         reported,priorStrong=false,false
         resumeCell()
         if not measuring then due=now() sys.publish("MT_WAKE") end
@@ -480,13 +573,20 @@ sys.taskInit(function()
     blePort.run(keys,now,function(req)
         nearUntil=now()+50
         powerCheck()
+        if req.op=="hours" then return activity.hours(now()) end
+        if req.op=="capture" then
+            return activity.capture(now(),function() return wifi.execute(readxyz) end,
+                function() return accel~=nil and not low and mv and mv>=policy.save end)
+        end
+        if req.op=="samples" then return activity.page(req.f) end
         local err=perform(req)
         local s=snapshot()
         -- 家庭路由标识只发给已认证的 BLE 会话，不放入 4G 上报。
         s.home={available=wifi.available(),id=home,rssi=lastRSSI,retry=math.max(0,retryAt-now()),
             age=lastScan and math.max(0,now()-lastScan),deferred=deferred,skips=skips}
         if extension and not low then s.env=wifi.execute(extension.read,board.expansionBus,now) end
-        s.home.limit=policy.deferLimit(fence,pos,eco)
+        if sta then s.home.sta=netState or "saved";s.home.off=flight end
+        s.home.limit=limit()
         s.nap,s.resting,s.napBlocked=nap,resting,now()<blockRestUntil
         s.nominal=board.nominal_mAh
         s.nextCheck=math.max(0,due-now())
@@ -501,6 +601,10 @@ sys.taskInit(function()
             sys.publish("MT_WAKE")
         end
     end,function(elapsed)
+        if deferred and not moving() and not low and now()>=wakeUntil and elapsed>=180 then
+            local period=resting and 900 or (eco and 600 or 420)
+            return (elapsed-180)%period>=period-12
+        end
         return policy.advertise(elapsed,moving(),now()<wakeUntil,low,eco)
     end)
 end)

@@ -27,7 +27,7 @@ def spacer():
  a,b=[box(*r,spacer_bottom,spacer_top,.47) for r in bridge_mounts()]
  tie=box(22.35,10.48,30.47,13.30,spacer_bottom,spacer_top,.47)
  stop=box(22.35,12.74,30.47,13.30,spacer_top-.41,surf+.19,.23)
- return a.fuse(b,tie,stop).clean()
+ return a.fuse(b,tie,stop).cut(box(23.21,1.45,25.43,9.88,spacer_bottom-.1,spacer_top+.1,.73)).clean()
 def fixture():
  d={'Frame':(spacer(),'#b3c4b2')}
  for i,(x,y,X,Y) in enumerate(bridge_mounts()):
@@ -67,7 +67,7 @@ def shells(logo=True):
   # 充电端两片随盖向下装，避免板边在下落时卡住。
   if side==0:cap=cap.fuse(lug.mirror('XY',(0,0,joint))).clean()
   else:tabs.append(lug)
- baseplate=baseplate.fuse(*ar,*stops,*tabs,bridge(cx-4.),bridge(cx+4.)).clean()
+ baseplate=baseplate.fuse(*ar,*stops,*tabs,bridge(cx-3.2),bridge(cx+3.2)).clean()
  return baseplate,cap
 def belt(w=10.,th=1.,g=.11,inner=240.,span=46.):
  r=inner/(2*pi);o=base-g-r-th
@@ -75,7 +75,7 @@ def belt(w=10.,th=1.,g=.11,inner=240.,span=46.):
  return strip.intersect(box(cx-span/2,0.,cx+span/2,33.,foot-14,base+.1)).clean()
 def case(logo=True,band=10):
  baseplate,cap=shells(logo)
- d={'Base':(baseplate,'#256367'),'Lid':(cap,'#ede6ce')}
+ d={'Base':(baseplate,'#514566'),'Lid':(cap,'#f1decd')}
  if band:d['Belt']=(belt(band),'#ac7452')
  return d
 def stack(t=cell_nom,plug=False,logo=True,band=10):

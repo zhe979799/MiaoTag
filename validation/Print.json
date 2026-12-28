@@ -1,36 +1,36 @@
 {
   "Base": {
-    "volume_cm3": 2.38182,
+    "volume_cm3": 2.15828,
     "extents": [
       35.47,
-      34.26,
-      14.67
+      32.56,
+      14.47
     ],
     "closed": true,
     "datum_mm": [
       -1.99,
       -1.12,
-      -6.33
+      -6.13
     ],
     "inverse_X": false
   },
   "Lid": {
-    "volume_cm3": 1.44045,
+    "volume_cm3": 1.25234,
     "extents": [
       35.47,
-      34.26,
-      6.6
+      32.56,
+      6.25
     ],
     "closed": true,
     "datum_mm": [
       -1.99,
-      -33.14,
-      -12.7
+      -31.44,
+      -12.35
     ],
     "inverse_X": true
   },
   "Frame": {
-    "volume_cm3": 0.32043,
+    "volume_cm3": 0.25106,
     "extents": [
       8.12,
       12.86,

@@ -1,4 +1,4 @@
-"""Run the A7 script under the mock scheduler. Include an authenticated optional I2C1 read."""
+"""Run the A8 script under the mock scheduler. Include an authenticated optional I2C1 read."""
 from test_system import Board, to_python
 import os,json
 def boot(**kw):
@@ -18,11 +18,11 @@ def test_hold():
     b=boot()
     f=b.fake
     first=f.post
-    for n in range(5):
+    for n in range(3):
         f.advance(906000)
         assert f.scans==n+1 and f.post==first and f.count==1 and not f.gps
     f.advance(906000)
-    assert f.post!=first and f.scans==5 and f.count==2 and not f.gps
+    assert f.post!=first and f.scans==3 and f.count==2 and not f.gps
     assert 'u' not in b.unpack(f.post)['p']
     f=boot().fake
     f.advance(1815000)
@@ -33,11 +33,11 @@ def test_hold():
     f.advance(2730000)
     assert f.scans==2 and f.count==2
     f=boot().fake
-    f.advance(4050000)
-    assert f.scans==4 and f.count==1
+    f.advance(3100000)
+    assert f.scans==3 and f.count==1
     f.wake()
     f.advance(13000)
-    assert f.count==2 and not f.gps
+    assert f.sat_starts==2 and f.count==1 and not f.gps
     b=boot()
     f=b.fake
     f.advance(2730000)
@@ -45,18 +45,18 @@ def test_hold():
     f.advance(17000)
     assert f.count==2 and not f.gps
     assert 'a' not in b.unpack(f.post)
-    print('PASS five deferrals require deep margin, verified Wi-Fi and DA221. Motion or absent evidence triggers GNSS')
+    print('PASS three deferrals require deep margin, verified Wi-Fi and DA221. Motion or absent evidence triggers GNSS')
 def test_ceiling():
     b=boot()
     f=b.fake
-    f.advance(4560000)
+    f.advance(3000000)
     # Next discovery window. The last motionless position must retain its original age.
-    f.advance(229000)
+    f.advance(164000)
     assert f.wifi==1
     command=pair(b)
     st=command(1,b'status')
-    assert st['age']>=4700 and st['postponed'] and st['home']['skips']==st['home']['limit']==5
-    assert st['period']==5400 and st['nextCheck']<900 and st['hw']=='A7'
+    assert st['age']>=3000 and st['postponed'] and st['home']['skips']==st['home']['limit']==3
+    assert st['period']==3600 and st['nextCheck']<900 and st['hw']=='A8'
     st=command(2,b'eco',b.table(on=False))
     assert st['eco'] is False and not st['postponed']
     f.advance(12000)

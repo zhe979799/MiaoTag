@@ -83,7 +83,7 @@ def battery(t=cell_nom):
  sheet=box(x+.11,fy+.11,X-.11,fy+cell_y-.11,z-.12,z,.65)
  p={'Pack':(c,'#9eafbb'),'Guard':(sheet,'#c9ceb8')}
  for i,u in enumerate((6.88,22.34)):
-  p['PackBond'+str(i)]=(box(u-2.2,15.40,u+2.2,29.15,cell_top,ceiling,.84),'#e3cd9e')
+  p['PackBond'+str(i)]=(box(u-2.2,15.40,u+2.2,28.56,cell_top,ceiling,.84),'#e3cd9e')
  return p
 def report(a):
  for name,(s,c) in a.items():assert s.isValid() and len(s.Solids())==1,name

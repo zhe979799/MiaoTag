@@ -1,4 +1,4 @@
-"""喵迹 A7 几何工具与装配输出。采用毫米。"""
+"""喵迹 A8 几何工具与装配输出。采用毫米。"""
 from pathlib import Path
 from functools import lru_cache
 from itertools import combinations
@@ -9,7 +9,7 @@ import trimesh
 CASE=Path(__file__).resolve().parent
 D=CASE
 V=cq.Vector
-cx,cy=15.745,16.01
+cx,cy=15.745,15.16
 def bead(body,edges,r):
     return cq.Workplane(obj=body).newObject(edges).fillet(r).val()
 def box(x,y,X,Y,z,Z,r=0):

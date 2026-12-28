@@ -1,4 +1,4 @@
-"""Blender 4.5 in background. Use the actual A7 meshes. No animal fit is implied."""
+"""Blender 4.5 in background. Use the actual A8 meshes. No animal fit is implied."""
 import bpy, math, sys, json, random, os
 from mathutils import Matrix
 from pathlib import Path

@@ -1,40 +1,69 @@
-PASS Prepare.html 104838 bytes, 8 public firmware files
-
-test_power
-PASS power nets, charger divider [3.856, 40.844] {'cold_C': [0.615, 4.454], 'hot_C': [40.138, 43.854], 'samples': 128}
-cold/hot NTC resistance and NTC fault ratios [27490.53, 5124.76] 0.06462 0.99325
-
-test_bench
-PASS synthetic traces only. Nonuniform integration, clipped time windows, split impedance, rail limits, gap, malformed input.
-
-test_checkout
-PASS bench script, 2 BLE cycles without advertising, voltage gates, DA221, missing APIs, GNSS quality and timeout
-
-test_eco
-PASS five deferrals require deep margin, verified Wi-Fi and DA221. Motion or absent evidence triggers GNSS
-PASS deferred foreground timestamp and immediate resume after normal mode is restored
-PASS ADC loss on start or after operation, 3.75 V recovery hysteresis
-PASS packed optional status 807 bytes, frame 1729 of 2049 bytes
-PASS optional SHT40 read, cache, CRC rejection, local-only reporting
-
-test_bluetooth
-PASS duty windows, stale callback, authenticated reconnect and clean close
-PASS no handshake, idle session, late and missing disconnect events
-PASS BLE allocation, GATT, advertising and deinit failures recover without duplicate init
-
-test_system
 PASS  geofence, hysteresis, motion, velocity, retry, battery policy
 PASS  cold indoor budget, no synthetic home fix, motion during short search and retry sleep
 PASS  missing Wi-Fi backs off at 30/60/120 min and recovers without skipping GNSS on scan misses
-PASS  Normal Home Wi-Fi defers twice at most, no stale repost or BSSID leak, weak/error/timeout, voltage, motion during and after scan, edge, outside, GNSS loss
+PASS  Normal Home Wi-Fi defers three times at most, no stale repost or BSSID leak, weak/error/timeout, voltage, motion during and after scan, edge, outside, GNSS loss
 PASS  near-only configuration, missing CA fails closed, BLE duty cycle
 PASS  private inbox, authentication, method, origin, frame validation
+PASS  Browser queues encrypted search via WSGI, Lua verifies and reads
 PASS  Lua encrypted POST → receiver → browser Web Crypto, RMC + GGA + DA221
+PASS activity graph and BLE short capture to CSV
 PASS  BLE opt-in at home, cancellation and disable
 PASS  BLE-only BSSID pairing, weak signal rejection, removal
 PASS  Web Bluetooth mock ↔ actual Lua handlers, fragmentation, replay rejection, storage failure, default mute, bench beep, weak fix, low battery, reconnect
 PASS  incorrect key, modified authentication tag, wrong frame direction
 PASS  offline test suite completed
-
-test_stage
+PASS RAM rollover, sample timing, mg scale, authenticated BLE pages, cooldown and stale ID
+PASS duty windows, stale callback, authenticated reconnect and clean close
+PASS no handshake, idle session, late and missing disconnect events
+PASS BLE allocation, GATT, advertising and deinit failures recover without duplicate init
 PASS browser exports -> matching ZIP & private LuaTools folder -> staged Lua boot. BLE, SIM probe, remote certificate, access tokens, no overwrite.
+PASS three deferrals require deep margin, verified Wi-Fi and DA221. Motion or absent evidence triggers GNSS
+PASS deferred foreground timestamp and immediate resume after normal mode is restored
+PASS ADC loss on start or after operation, 3.75 V recovery hysteresis
+PASS packed optional status 807 bytes, frame 1729 of 2049 bytes
+PASS optional SHT40 read, cache, CRC rejection, local-only reporting
+静止 · 不用 Wi-Fi 96 24 0 77.98 51.71
+静止 · 命中路由器 24 24 72 68.66 58.72
+静止 · 路由器不在 95 95 13 91.97 43.84
+静止 · 扫描超时 95 95 13 93.15 43.29
+日常 · 静止 22 h + 活动 2 h 75 24 66 85.88 46.95
+围栏内持续活动 622 24 0 270.23 14.92
+首小时有解随后失锁 92 92 3 123.36 32.69
+全程室内无卫星解 94 94 0 131.2 30.73
+持续远离 · 快速寻找 2469 2469 0 1031.27 3.91
+省电 · 日常 46 24 66 71.75 56.2
+省电 · 围栏内持续活动 287 24 0 153.13 26.33
+省电 · 略低于 75 米余量 618 618 0 347.41 11.61
+省电 · 达到 75 米余量 287 24 0 153.13 26.33
+省电 · 持续远离 2469 2469 0 1006.32 4.01
+省电 · 家中静止 24 24 72 64.29 62.71
+省电 · 日常无热点 112 24 0 77.61 51.95
+省电 · 日常弱信号 44 24 66 111.85 36.05
+省电 · 日常无热点及弱信号 110 24 0 130.68 30.85
+省电 · 远离且弱信号 1441 1440 0 1641.23 2.46
+PASS 19 × 24 h single-module schedules, nominal constant voltage, assumed currents
+日常，8 秒入网 10.877 h offline 22 rejoins 24 posts 65.59 mAh 61.47 h
+日常，20 秒入网 10.877 h offline 22 rejoins 24 posts 77.2 mAh 52.23 h
+日常，28 秒入网 1.907 h offline 4 rejoins 24 posts 74.26 mAh 54.3 h
+日常，46 秒超时退避 1.842 h offline 4 rejoins 24 posts 77.76 mAh 51.85 h
+日常，待机偏高 10.877 h offline 22 rejoins 24 posts 71.57 mAh 56.34 h
+全天静止，有家庭热点 11.866 h offline 24 rejoins 24 posts 57.59 mAh 70.01 h
+日常，未配置家庭热点 0.0 h offline 0 rejoins 24 posts 77.61 mAh 51.95 h
+日常，弱网不暂关 0.0 h offline 0 rejoins 24 posts 111.85 mAh 36.05 h
+PASS eight opt-in schedules. No shutdown on weak LTE or absent AP, modem rejoin overhead included.
+PASS trail: initial cadence, five successes, 10/60 min, outage, zone change, re-entry, GNSS loss, low battery, BLE-only, saved state
+常规 · 标准快速 402 402 6030.0 2952.2 1.7 130 5 7748.63 168.223 14050 3.9
+常规 · 省电快速 412 411 6175.0 1596.8 1.7 130 5 7128.81 168.032 14390 4.0
+常规 · 标准长时 286 286 4290.0 10170.0 1.7 130 5 13740.6 168.037 50130 13.93
+常规 · 省电长时 318 318 4770.0 5796.0 1.7 130 5 10257.95 168.038 56340 15.65
+常规 · 省电长时 · 上传均失败 412 411 6175.0 1596.8 1.7 130 5 7128.81 168.032 14390 4.0
+弱网 · 标准快速 146 146 5840.0 1890.4 2.6 195.0 10.0 6722.49 168.409 8740 2.43
+弱网 · 省电快速 148 147 5890.0 1044.6 2.6 195.0 10.0 6769.84 168.033 8830 2.45
+弱网 · 标准长时 126 126 5040.0 4896.2 2.6 195.0 10.0 8920.86 168.613 23780 6.61
+弱网 · 省电长时 132 131 5270.0 2664.6 2.6 195.0 10.0 7418.88 168.108 25090 6.97
+弱网 · 省电长时 · 上传均失败 148 147 5890.0 1044.6 2.6 195.0 10.0 6769.84 168.033 8830 2.45
+PASS continuous power integration, 10 scenarios to 168 mAh, at 10 second intervals
+PASS STA pins BSSID, modem off at upload and rest, wake, timeout, HTTP fallback, weak signal and escape
+PASS queued command, authenticated receipt, repeated delivery does not extend 15 min, expiry and auto
+Wi-Fi join + TLS 3 s, scans 90 posts 24 LTE attaches 3 off hours 22.0 mAh/day 48.2 runtime h 83.65
+Wi-Fi join + TLS 12 s, scans 90 posts 24 LTE attaches 3 off hours 22.0 mAh/day 54.51 runtime h 73.96

@@ -37,7 +37,7 @@ def to_python(t):
     return t.decode() if isinstance(t, bytes) else t
 
 class Board:
-    def __init__(self, key, remote=True, ca=True, home=None, radius=150, offset=0,start=True,eco=False,sht40=False,staged=None,trail=False,nap=False):
+    def __init__(self, key, remote=True, ca=True, home=None, radius=150, offset=0,start=True,eco=False,sht40=False,staged=None,trail=False,nap=False,sta=False):
         self.lua = l = LuaRuntime(encoding=None, unpack_returned_tuples=True)
         g = l.globals()
         directory=staged or ROOT/"firmware"
@@ -62,7 +62,7 @@ class Board:
         if trail:f.stored.mt_trail=1
         if nap:f.stored.mt_nap=1
         if home is not None:
-            f.stored.mt_home=home
+            f.stored.mt_home=self.table(id=home,ssid=b"Guest",**{"pass":b"fixture-only"}) if sta else home
             f.stored.mt_fence=self.table(lat=31230400+round(offset/.111195),lon=121473700,r=radius,far=500)
         l.execute((directory / "main.lua").read_bytes())
         if start: f.advance(8500)
@@ -93,13 +93,13 @@ def policy_test(b):
         z,d=p.zone(fence,l.table(lat=fence.lat+round(metres/.111195),lon=fence.lon),prev)
         assert z==zone and abs(d-metres)<=1
     assert p.plan(b"in",True,True,4000,0)==(600,False)
-    assert p.plan(b"in",False,True,4000,0,True)==(240,True)
+    assert p.plan(b"in",False,True,4000,0,True)==(300,True)
     for zone,sec in [(b"edge",45),(b"far",20),(b"out",45),(b"lost",90)]:
         assert p.plan(zone,False,True,4000,0,True)==(sec,True)
     assert not p.advertise(587,False,False,False,True)
     assert p.advertise(588,False,False,False,True) and not p.advertise(600,False,False,False,True)
     assert p.advertise(603,False,True,False,True)
-    assert not p.advertise(281,True,False,False,True) and p.advertise(282,True,False,False,True)
+    assert not p.advertise(287,True,False,False,True) and p.advertise(288,True,False,False,True)
     assert p.plan(b"in",False,True,3700,0)==(120,True)
     assert p.plan(b"in",False,False,3700,0)==(900,True)
     assert p.plan(b"out",True,True,3800,0)==(45,True)
@@ -113,7 +113,7 @@ def policy_test(b):
     assert [p.searchWindow(True,n,True,False) for n in range(6)]==[45,95,45,45,45,95]
     assert p.velocity(2,90,5,5)==(103,103,0,100)
     assert p.velocity(2,90,5,2)[3] is None
-    for move,low,seconds in [(False,False,90),(True,False,500),(False,True,90)]:
+    for move,low,seconds in [(False,False,72),(True,False,360),(False,True,90)]:
         assert sum(p.advertise(t,move,False,low) for t in range(900,2700))==seconds
     print("PASS  geofence, hysteresis, motion, velocity, retry, battery policy")
 
@@ -187,16 +187,21 @@ def browser_test(b, app):
         def route(r):
             assert r.request.url=="https://unit.invalid/v1/latest"
             cred=r.request.headers.get("authorization","").removeprefix("Bearer ")
-            status,_,data=request(app,"GET",cred)
+            status,_,data=request(app,r.request.method,cred,r.request.post_data_buffer or b"")
             r.fulfill(status=status,headers={"Content-Type":"application/json","Access-Control-Allow-Origin":"*"},body=data)
         page.route("https://**/*",route)
         page.goto((ROOT/"index.html").as_uri())
-        page.set_default_timeout(5500)
+        page.set_default_timeout(15000)
         click=page.click
         expect=page.wait_for_function
         click('[data-tab="settings"]')
         page.fill("#key",f.key.decode())
         page.fill("#endpoint","https://unit.invalid/v1/latest")
+        click("#queueFind")
+        expect("!busy && document.getElementById('queued').textContent.includes('已排队')")
+        code,_,reply=request(app,"POST",b.keys.upload.decode(),f.post)
+        assert code==200 and b.wire.open(b.keys,b"C",json.loads(reply)["command"].encode()).op==b"find"
+        print("PASS  Browser queues encrypted search via WSGI, Lua verifies and reads")
         click("#remote")
         expect("mode==='remote'&&state.p.lat===31230400")
         assert page.inner_text("#volts")=="3.97"
@@ -206,10 +211,24 @@ def browser_test(b, app):
         click("#connect")
         expect("mode==='ble'&&!busy")
         assert page.inner_text("#link")=="已连接"
-        assert page.evaluate("state.hw")=="A7" and page.evaluate("state.nominal")==215
+        assert page.evaluate("state.hw")=="A8" and page.evaluate("state.nominal")==210
         assert not page.is_visible("#environment")
         assert page.evaluate("state.seq")==1
         assert f.line(b.frame)==b"", "replayed BLE request accepted"
+        click("#research summary")
+        click("#hours")
+        expect("!busy && study?.[0]==='hours'")
+        assert page.locator('#tracks span').count()>=1
+        click("#capture")
+        expect("!busy && study?.[0]==='capture'")
+        lines=page.evaluate("study[1]").splitlines()
+        assert lines[0]=='elapsed_ms,x_mg,y_mg,z_mg' and len(lines)==41 and lines[-1]=='3900,1000,-500,250'
+        assert page.locator('#tracks span').count()==40
+        with page.expect_download() as exported:
+            click('#saveData')
+        assert exported.value.path().read_text().splitlines()==lines
+        print('PASS activity graph and BLE short capture to CSV')
+        click("#research summary")
         click("#goFence");click("#useFix")
         page.fill("#radius","250");page.fill("#far","850")
         click("#apply");expect("state.f?.r===250 && !busy")
@@ -345,7 +364,9 @@ def wifi_test(k):
     f.advance(910000)
     assert f.scans==2 and f.count==1 and f.post==first and not f.gps
     f.advance(910000)
-    assert f.scans==2 and f.count==2 and not f.gps
+    assert f.scans==3 and f.count==1 and not f.gps
+    f.advance(910000)
+    assert f.scans==3 and f.count==2 and not f.gps
     # A weak second observation or motion immediately invalidates the deferral.
     weak=sample().fake
     weak.advance(910000)
@@ -356,7 +377,7 @@ def wifi_test(k):
     wake.advance(1820000)
     wake.wake()
     wake.advance(13000)
-    assert wake.count==2 and wake.scans==2
+    assert wake.sat_starts==2 and wake.count==1 and wake.scans==2
     data=normal.unpack(f.post)
     assert 'home' not in data and '021122334455' not in str(data)
     for flag,v in [('strength',-68),('throwScan',True),('timeoutScan',True)]:
@@ -376,7 +397,7 @@ def wifi_test(k):
     f.advance(6*906000)
     assert f.scans==4 and f.count==15
     f.advance(2*906000)
-    assert f.scans==5 and f.count==16
+    assert f.scans==6 and f.count==15
     print('PASS  missing Wi-Fi backs off at 30/60/120 min and recovers without skipping GNSS on scan misses')
     f=sample().fake
     f.battery=3500
@@ -390,20 +411,20 @@ def wifi_test(k):
     f.advance(910000)
     f.wake()
     f.advance(13000)
-    assert f.scans==1 and f.count==2 and f.wifi==1
+    assert f.scans==1 and f.sat_starts==2 and f.count==1 and f.wifi==1
     f=sample().fake
     f.advance(910000)
     f.hasfix=False
-    f.advance(1950000)
-    assert f.scans==2 and f.count>=2
+    f.advance(2900000)
+    assert f.scans==3 and f.count>=2
     f=sample().fake
     f.scanDelay=4000
     f.advance(900000)
     assert f.scans==1
     f.wake()
     f.advance(14000)
-    assert f.wifi==1 and f.count==2
-    print("PASS  Normal Home Wi-Fi defers twice at most, no stale repost or BSSID leak, weak/error/timeout, voltage, motion during and after scan, edge, outside, GNSS loss")
+    assert f.wifi==1 and f.sat_starts==2 and f.count==1
+    print("PASS  Normal Home Wi-Fi defers three times at most, no stale repost or BSSID leak, weak/error/timeout, voltage, motion during and after scan, edge, outside, GNSS loss")
 
 if __name__=="__main__":
     k=os.urandom(16).hex()

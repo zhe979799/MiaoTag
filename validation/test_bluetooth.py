@@ -23,7 +23,8 @@ def windows():
     f.advance(28000)
     assert not f.btLive and f.btStop==2 and not f.btBusy
     f.advance(840000)
-    assert f.btOpen==4 and f.btStop==4 and f.wifi==0
+    # 热点首次复核后转为 600 s 周期，额外一轮在 1380 s 结束。
+    assert f.btOpen==3 and f.btStop==3 and f.wifi==0,(f.btOpen,f.btStop,f.wifi)
     print("PASS duty windows, stale callback, authenticated reconnect and clean close")
 def timeouts():
     for delay in (None,50,3100):

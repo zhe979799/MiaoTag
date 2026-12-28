@@ -1,4 +1,4 @@
-"""单台喵迹 A7 的最小密文收件箱。仅显式启动时监听 127.0.0.1。
+"""单台喵迹 A8 的最小密文收件箱。仅显式启动时监听 127.0.0.1。
 使用 python3 receiver.py /私有目录/access.json。生产环境需另设受信任的 HTTPS 反向代理。
 """
 import argparse
@@ -33,7 +33,8 @@ def create_app(config, origin=""):
                 and re.fullmatch(r"[a-zA-Z0-9.:-]+", u.netloc)):
             raise ValueError("跨域来源必须是单一 HTTPS 来源，不能带路径")
     dest = config.with_name("latest.json")
-    if dest == config:
+    queue = config.with_name("pending.json")
+    if config in (dest, queue):
         raise ValueError("请使用 access.json 作为凭据文件名")
 
     def handle(env, start_response):
@@ -50,15 +51,15 @@ def create_app(config, origin=""):
         if origin and env.get("HTTP_ORIGIN") == origin:
             extra.extend([("Access-Control-Allow-Origin", origin),
                           ("Access-Control-Allow-Headers", "Authorization"),
-                          ("Access-Control-Allow-Methods", "GET, OPTIONS")])
+                          ("Access-Control-Allow-Methods", "GET, PUT, OPTIONS")])
         method = env.get("REQUEST_METHOD")
         if method == "OPTIONS":
             return reply("204 No Content")
-        if method not in ("POST", "GET"):
-            extra.append(("Allow", "GET, POST, OPTIONS"))
+        if method not in ("POST", "GET", "PUT"):
+            extra.append(("Allow", "GET, POST, PUT, OPTIONS"))
             return reply("405 Method Not Allowed")
         auth = env.get("HTTP_AUTHORIZATION", "")
-        token = up if method == "POST" else read
+        token = up if method != "GET" else read
         if not auth.isascii() or not hmac.compare_digest(auth, "Bearer " + token):
             extra.append(("WWW-Authenticate", 'Bearer realm="MiaoTag"'))
             return reply("401 Unauthorized")
@@ -83,7 +84,8 @@ def create_app(config, origin=""):
             frame = env["wsgi.input"].read(int(size)).decode("ascii")
         except UnicodeError:
             return reply("400 Bad Request")
-        if len(frame) != int(size) or not valid_frame(frame):
+        control = method == "PUT"
+        if len(frame) != int(size) or not valid_frame(("R"+frame[1:] if frame.startswith("C") else "") if control else frame):
             return reply("400 Bad Request")
         tmp = None
         try:
@@ -92,12 +94,22 @@ def create_app(config, origin=""):
                 json.dump({"frame": frame, "received": int(time.time())}, fd)
                 fd.flush()
                 os.fsync(fd.fileno())
-            os.replace(tmp, dest)
+            os.replace(tmp, queue if control else dest)
         except OSError:
             return reply("500 Internal Server Error")
         finally:
             if tmp:
                 tmp.unlink(missing_ok=True)
+        if control:
+            return reply("202 Accepted", {"queued": True})
+        # 重试不删除指令。设备用持久化的签发时间去重，过期后停止下发。
+        try:
+            q = json.loads(queue.read_text(encoding="utf-8"))
+            if (0 <= time.time()-q["received"] < 7200 and q["frame"].startswith("C")
+                    and valid_frame("R"+q["frame"][1:])):
+                return reply("200 OK", {"command": q["frame"]})
+        except (KeyError, TypeError, ValueError, OSError):
+            pass
         return reply("204 No Content")
 
     return handle

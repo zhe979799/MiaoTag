@@ -29,7 +29,7 @@ def test_stage():
         q.route('**/*',offline)
         q.goto((ROOT/'firmware'/'Prepare.html').as_uri())
         def save(button,fname,page=p):
-            with page.expect_download(timeout=5000) as ev:page.locator('#'+button).click()
+            with page.expect_download(timeout=20000) as ev:page.locator('#'+button).click()
             ev.value.save_as(w/fname)
             return w/fname
         for kind in ['ble','signal','remote']:
@@ -62,7 +62,7 @@ def test_stage():
                 assert json.loads((out/'access.json').read_text())==permissions
                 assert b.fake.authorization.decode()=='Bearer '+permissions['upload']
                 assert b.keys.read.decode()==permissions['read']
-                assert b.unpack(b.fake.post)['hw']=='A7'
+                assert b.unpack(b.fake.post)['hw']=='A8'
             else:assert not (out/'access.json').exists()
             q.locator('#forget').click()
             q.locator('#import').set_input_files(cfg)

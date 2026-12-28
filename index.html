@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f8f8f3">
 <meta name="referrer" content="no-referrer">
-<title>喵迹 · A7</title>
+<title>喵迹 · A8</title>
 <style>
 :root{--paper:#f8f8f3;--ink:#173e38;--muted:#627971;--line:#dce6df;--hot:#fc733d;--soft:#e8f1e9;--teal:#176856;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;color-scheme:light}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 "PingFang SC","Microsoft Yahei","Noto Sans CJK SC",sans-serif;-webkit-font-smoothing:antialiased}
@@ -52,7 +52,7 @@ nav button{flex:1;min-width:0;max-width:180px;min-height:48px}nav button[aria-cu
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 <header>
-<div class="brand"><svg viewBox="0 0 50 48" aria-hidden="true"><path fill="#fb7139" d="M3 27 4 6Q4 0 10 4L20 10Q25 8 30 10L40 4Q46 0 46 6L47 27C47 39 34 45 25 45S3 39 3 27Z"/><path d="M15 23v4m20-4v4M22 29q3 4 6 0" fill="none" stroke="#183c33" stroke-width="3.5" stroke-linecap="round"/></svg>喵迹<small>A7</small></div>
+<div class="brand"><svg viewBox="0 0 50 48" aria-hidden="true"><path fill="#fb7139" d="M3 27 4 6Q4 0 10 4L20 10Q25 8 30 10L40 4Q46 0 46 6L47 27C47 39 34 45 25 45S3 39 3 27Z"/><path d="M15 23v4m20-4v4M22 29q3 4 6 0" fill="none" stroke="#183c33" stroke-width="3.5" stroke-linecap="round"/></svg>喵迹<small>A8</small></div>
 <nav aria-label="主导航"><button data-tab="home" aria-current="page" data-icon="pin">定位</button><button data-tab="fence" data-icon="fence">围栏</button><button data-tab="settings" data-icon="settings">设备</button></nav>
 <div class="tools"><button id="demo" data-icon="play">体验演示</button><button class="icon" id="help" aria-label="使用说明" data-icon="help"></button></div>
 </header>
@@ -102,6 +102,12 @@ nav button{flex:1;min-width:0;max-width:180px;min-height:48px}nav button[aria-cu
 <div class="sub" id="environment" hidden></div>
 <hr><div class="between"><b>三轴加速度</b><small id="motion">待采样</small></div>
 <div class="triple" id="accel"></div>
+<details id="research"><summary>猫咪活动记录 · 导出 CSV</summary>
+<p class="sub">按开机小时统计，保留最近 24 个小时段，断电清空。柱高表示相邻采样变化超过 185 mg 的比例。采样间隔随状态变化，不能换算成睡眠时长。</p>
+<div id="tracks" style="display:flex;gap:3px;align-items:end;height:64px;border-bottom:1px solid #aabdb7"></div>
+<p class="sub" id="progress" role="status">连接 A8 后读取。数据仅通过蓝牙传输。</p>
+<div class="between"><button class="light mini" id="hours">读取小时统计</button><button class="light mini" id="capture">采集约 4 秒</button><button class="mini" id="saveData" disabled>导出</button></div>
+<p class="sub">短录共 40 帧，目标 10 Hz，含重力。请按实际毫秒间隔分析。每次短录相隔至少 30 秒。</p></details>
 <details><summary>三维速度与定位质量</summary><div class="triple" id="vel"></div><div class="sub" id="quality"></div><div class="sub">东、北分量由地速与航向计算，垂直分量为高度差估算。</div></details>
 <hr><div class="between"><div><b id="fenceLabel">安全围栏</b><div class="sub" id="fenceText">连接后读取设备设置</div></div><button class="light mini" id="goFence" data-icon="fence">设置</button></div>
 </section></div>
@@ -118,12 +124,15 @@ nav button{flex:1;min-width:0;max-width:180px;min-height:48px}nav button[aria-cu
 <div class="between"><h2>家庭 Wi-Fi</h2><span class="tag" id="homeTag">未连接</span></div>
 <p class="sub" id="homeInfo" role="status"></p>
 <label class="field"><span>2.4 GHz 路由器 BSSID</span><input id="homeId" maxlength="17" placeholder="A0:B1:C2:D3:E4:F5" autocomplete="off" spellcheck="false"></label>
-<p class="sub">从路由器管理页查无线接入点的 MAC 地址。无需密码，设备只扫描。每台可保存一个。</p>
+<p class="sub">留空下方两项则只扫描。填写后在下次远程上报时尝试连接，获取 IP 后关闭 4G，失败回切。保存会覆盖上次配置，密码保存在设备闪存中，建议使用独立访客网络。</p>
+<label class="field">Wi-Fi 名称（可选）<input id="ssidName" autocomplete="off" maxlength="32"></label>
+<label class="field">Wi-Fi 密码<input type="password" id="ssidPass" autocomplete="new-password" maxlength="63"></label>
+<p class="sub" id="routeInfo"></p>
 <div class="actions"><button class="primary" id="learnHome">验证并记住</button><button class="ghost danger" id="dropHome">移除</button></div>
 </section>
 <section class="card" id="ecoPanel" hidden>
 <div class="between"><h2>续航模式</h2><span class="tag" id="ecoTag">标准</span></div>
-<p class="sub">围栏内距边界至少 75 米时，省电模式将离线活动间隔延至 4 分钟。持续静止且每 15 分钟复查家庭热点都很强时，最多约 90 分钟重定位一次。移动会提前复查。可能延迟发现越界。</p>
+<p class="sub">围栏内距边界至少 75 米时，省电模式将离线活动间隔延至 5 分钟。持续静止且每 15 分钟复查家庭热点都很强时，最多约 60 分钟重定位一次。移动会提前复查。可能延迟发现越界。</p>
 <p class="sub" id="ecoAdv"></p>
 <button id="toggleEco" class="light wide">开启省电</button>
 <div id="napChoice" hidden style="margin-top:17px;border-top:1px solid var(--line);padding-top:14px">
@@ -139,7 +148,7 @@ nav button{flex:1;min-width:0;max-width:180px;min-height:48px}nav button[aria-cu
 <button id="toggleTrail" class="light wide">开启长时追踪</button>
 </section>
 <section class="card"><h2>上报策略</h2>
-<div class="step"><b>家庭省电</b><span>围栏内静止且信号强<br><span id="homePeriod">最长约 45 分钟重定位</span></span></div>
+<div class="step"><b>家庭省电</b><span>围栏内静止且信号强<br><span id="homePeriod">围栏深处约每小时上报</span></span></div>
 <div class="step"><b>围栏内</b><span>蓝牙已连接且活动 10 分钟<br><span id="inPeriod">离线活动 2 分钟</span> · 静止 15 分钟</span></div>
 <div class="step"><b id="outRange">越界</b><span id="outTime">4G · 45 秒</span></div>
 <div class="step"><b id="farRange">远离</b><span id="farTime">4G · 20 秒</span></div>
@@ -157,17 +166,19 @@ nav button{flex:1;min-width:0;max-width:180px;min-height:48px}nav button[aria-cu
 <div class="actions"><button class="ghost" id="access">下载接收端配置</button></div>
 <p class="sub" id="packHint" hidden>在电脑上也可以用<a href="firmware/Prepare.html" target="_blank" rel="noopener">离线打包工具</a>整理 Luatools 脚本。请将设备密钥留在本机。</p></details>
 </section>
-<section class="card"><h2>4G 远程查看</h2><p class="sub">可选。填写与设备一致的自托管 HTTPS 地址。只读取最近一条加密上报。</p>
+<section class="card"><h2>远程查看与寻找</h2><p class="sub">可选。填写与设备一致的自托管 HTTPS 地址。可查看最新上报或下发限时指令。</p>
 <label class="field"><span>上报与读取地址</span><input type="url" id="endpoint" placeholder="https://你的域名/v1/latest" autocomplete="off"></label>
+<div class="actions"><button class="light mini" id="queueFind">远程寻找 15 分钟</button><button class="light mini" id="queueAuto">恢复自动</button></div>
+<p id="queued" class="sub" role="status">设备下次上报时取指令，家中通常约 1 小时。两小时过期。附近请用蓝牙直接定位。</p>
 <div class="actions"><button class="primary" id="remote" data-icon="signal">获取最新上报</button></div>
 <p class="sub" id="compat"></p>
 </section></div>
 </main>
-<footer><span>喵迹 · A7 &nbsp; / &nbsp; 坐标图离线绘制</span><button id="guide">连接与隐私说明 ↗</button></footer>
+<footer><span>喵迹 · A8 &nbsp; / &nbsp; 坐标图离线绘制</span><button id="guide">连接与隐私说明 ↗</button></footer>
 <div id="toast" role="status" hidden></div>
 <dialog id="info"><div class="between"><h2>使用喵迹</h2><button id="closeInfo" class="icon" aria-label="关闭">✕</button></div>
 <h3>附近连接</h3><p>用支持 Web Bluetooth 的 Android Chrome 打开 HTTPS 页面，开启蓝牙并允许附近设备权限。iPhone Safari 通常无法直接连接，可用演示或远程读取。</p>
-<p>正常电压下，开机后前 3 分钟持续广播。标准模式静止时每 5 分钟约 15 秒，活动时每 90 秒约 25 秒。省电模式分别为每 7 分钟约 12 秒、每 2 分钟约 18 秒。重新移动可唤醒广播。低电量时每 5 分钟约 15 秒。选择 MiaoTag-A7，充电时主机关机。保持页面在前台以自动刷新。</p>
+<p>正常电压下，开机后前 3 分钟持续广播。标准模式静止时每 5 分钟约 12 秒，活动时每 90 秒约 18 秒。省电模式分别为每 7 分钟约 12 秒、每 2 分钟约 12 秒。家庭热点延后定位时按标准或省电模式每 7 或 10 分钟广播约 12 秒。家庭暂关 4G 期间每 15 分钟广播约 12 秒。重新移动可唤醒广播。低电量时每 5 分钟约 15 秒。选择 MiaoTag-A8，充电时主机关机。保持页面在前台以自动刷新。</p>
 <h3>位置和隐私</h3><p>卫星定位需要开阔天空。失锁时显示上次位置。点击高德地图才会把所选坐标传给高德，坐标图本身不加载地图瓦片。使用手机位置前请核实坐标系。</p>
 <p>4G 需要可用的数据卡、HTTPS 接收端和对应 CA。上报与近场数据均使用每台设备的独立密钥。别把密钥、配置文件或固件放到网站公开目录。</p>
 <h3>短鸣</h3><p>先在远离宠物处测试音量。单次 160 毫秒，至少间隔 12 秒。充电时定位器关机。请先取下定位器，保持接口干燥。USB-C 仅作 5 V 充电。</p></dialog>
@@ -332,6 +343,9 @@ function renderHome(){
  $('learnHome').disabled=!enabled||busy||!!state?.low;
  $('dropHome').disabled=!local||!h?.id||busy;
  $('homeId').disabled=!enabled||busy;
+ for(const k of ['ssidName','ssidPass'])$(k).disabled=demo||!enabled||busy||!state?.trailReady;
+ text('routeInfo',h?.sta?({wifi:'上次通过 Wi-Fi 上报',saved:'等待下次远程上报',fallback:'连接或上传失败，已请求蜂窝回退',absent:'未见强热点，使用蜂窝'}[h.sta]+(h.off?' · 已请求关闭 4G':'')):'需配置 HTTPS 远传才能使用 Wi-Fi 上报。');
+
  const saved=h?.id?.match(/../g)?.join(':');
  text('homeInfo',!local?'用蓝牙连接后，在家中验证。':!enabled?'当前设备未提供 Wi-Fi 扫描。':
   (saved?'已存 '+saved+(Number.isFinite(h.rssi)?' · 上次 '+h.rssi+' dBm':'')+'。':'')+
@@ -341,6 +355,9 @@ function renderHome(){
   (!state.f?'设置围栏后才能省电。':'静止且距围栏边界至少 35 米时生效。'));
 }
 function render(){
+ for(const id of ['capture','hours'])$(id).disabled=!canWrite()||demo||state?.hw!=='A8';
+
+ for(const k of ['queueFind','queueAuto'])$(k).disabled=demo||busy||mode==='ble';
  renderHome();
  const eco=state?.eco===true;
  $('ecoPanel').hidden=typeof state?.eco!=='boolean';
@@ -365,13 +382,13 @@ function render(){
  text('ecoTag',eco?'省电':'标准');
  $('toggleEco').disabled=!canWrite()||busy;
  text('toggleEco',eco?'恢复标准':'开启省电');
- text('ecoAdv',eco?'静止时每 7 分钟开蓝牙约 12 秒，活动时每 2 分钟约 18 秒。轻移可唤醒。':'省电会缩短蓝牙广播时间。若需要频繁查看位置，建议使用标准模式。');
- text('homePeriod',eco?'最长约 90 分钟重定位':'最长约 45 分钟重定位');
- text('inPeriod',eco?'离线活动 2 或 4 分钟':'离线活动 2 分钟');
+ text('ecoAdv',eco?'静止时每 7 分钟开蓝牙约 12 秒，活动时每 2 分钟约 12 秒。热点延后期间每 10 分钟约 12 秒，家庭暂关 4G 时每 15 分钟约 12 秒，轻移可唤醒。':'省电会缩短蓝牙广播时间。若需要频繁查看位置，建议使用标准模式。');
+ text('homePeriod','围栏深处约每小时上报');
+ text('inPeriod',eco?'离线活动 2 或 5 分钟':'离线活动 2 分钟');
  const s=state||{},p=s.p,f=s.f,editing=form(),r=+$('radius').value,far=+$('far').value;
  $('banner').hidden=!demo;label('demo',demo?'退出演示':'体验演示');
  document.querySelectorAll('[data-scene]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.scene===scene));
- text('deviceTitle',demo?'演示定位器':mode==='ble'?(s.hw==='A7'?'A7 叠板版 · '+s.board:(s.board||'MiaoTag-A7')):'我的定位器');
+ text('deviceTitle',demo?'演示定位器':mode==='ble'?(s.hw==='A8'?'A8 叠板版 · '+s.board:(s.board||'MiaoTag-A8')):'我的定位器');
  text('link',demo?'演示中':mode==='ble'?'已连接':mode==='remote'?'远程记录':mode==='stale'?'已断开':mode==='connecting'?'连接中':'未连接');
  label('connect',demo?'退出演示':mode==='ble'?'断开蓝牙':mode==='connecting'?'正在连接…':'连接蓝牙');
  label('pair',mode==='ble'?'断开蓝牙':'连接蓝牙');
@@ -485,7 +502,7 @@ function release(){
  busy=false;mode=state?'stale':'off'
 }
 function forgetState(){
- $('homeId').value='';
+ $('homeId').value='';$('ssidName').value='';$('ssidPass').value='';
  release();state=null;received=0;mode='off';demo=false;scene=0;zoom=1;
  text('log','');resetDraft();render()
 }
@@ -528,6 +545,47 @@ async function ask(c,op,f){
  if(s.seq!==seq||s.nonce!==nonce)throw Error('本次响应已过期，请重新连接');
  return s
 }
+let study;
+function showStudy(kind,rows){
+ const raw=kind==='capture';
+ if(!Array.isArray(rows)||!rows.length||rows.some(r=>!Array.isArray(r)||r.length!==(raw?4:6)||!r.every(Number.isSafeInteger)))throw Error('没有有效样本');
+ if(raw&&(rows.length!==40||rows.some((r,i)=>i&&r[0]<=rows[i-1][0])))throw Error('采样时序异常，请重新短录');
+ const graph=$('tracks');graph.replaceChildren();
+ for(const row of rows){
+  const fraction=raw?Math.abs(Math.hypot(...row.slice(1))-1000)/1000:row[2]?row[3]/row[2]:0;
+  const bar=document.createElement('span');
+  bar.style.cssText='flex:1;background:#28796b;border-radius:3px 3px 0 0;height:'+Math.max(2,Math.min(100,fraction*100))+'%';
+  bar.title=raw?row[0]+' ms · '+row.slice(1).join(', ')+' mg':'开机第 '+(row[0]+1)+' 小时 · '+row[3]+'/'+row[2];
+  graph.append(bar);
+ }
+ const fields=raw?'elapsed_ms,x_mg,y_mg,z_mg':'uptime_hour,samples,pairs,changed,peak_L1_mg,errors';
+ study=[kind,[fields,...rows.map(r=>r.join(','))].join('\r\n')];
+ $('saveData').disabled=false;
+ text('progress',raw?'40 帧 · '+rows[39][0]+' ms · 柱高为合加速度与 1 g 的偏差':'已读取 '+rows.length+' 个小时段，最右为当前小时');
+}
+$('saveData').onclick=()=>{if(study)download('MiaoTag-A8-'+study[0]+'-'+Date.now()+'.csv',study[1])};
+async function collect(kind){
+ if(!canWrite()||demo||state?.hw!=='A8')return;
+ const c=link;busy=true;render();study=null;$('saveData').disabled=true;$('tracks').replaceChildren();
+ text('progress',kind==='hours'?'正在读取…':'正在采集，保持蓝牙连接…');
+ try{
+  const x=await ask(c,kind);
+  if(x.err){text('progress',x.err==='cooldown'?'请在上次开始 30 秒后重试':'请检查电量与传感器');return}
+  if(kind==='hours'){showStudy(kind,x.rows);return}
+  const rows=[];
+  await new Promise(r=>setTimeout(r,4300));
+  for(const page of [1,2]){
+   guard(c);
+   let y=await ask(c,'samples',{id:x.id,page});
+   if(y.err==='pending'){await new Promise(r=>setTimeout(r,1000));guard(c);y=await ask(c,'samples',{id:x.id,page})}
+   if(y.err||y.id!==x.id){text('progress','采集未完成，请检查传感器和电量');return}
+   rows.push(...y.rows);
+  }
+  showStudy(kind,rows)
+ }catch(e){if(c===link){text('progress','读取失败');stopWith(e)}}
+ finally{if(c===link){busy=false;render()}}
+}
+for(const id of ['capture','hours'])$(id).onclick=()=>collect(id);
 function applyState(s,source,time=Date.now()){
  state=s;mode=source;received=time;
  if(!draftChanged)resetDraft();
@@ -570,7 +628,7 @@ function toggleConnect(){
  connect().catch(e=>{if(link===c)stopWith(e)})
 }
 $('connect').onclick=$('pair').onclick=toggleConnect;
-const errors={homeSetup:'请先开启省电并设置围栏和家庭热点',endpoint:'请先配置设备的 4G 接收地址',muted:'设备保持静音，蜂鸣器仅供台架测试',scan:'扫描失败，已保留原设置',address:'请核对 2.4 GHz 的 BSSID',weak:'未找到该接入点或信号偏弱，靠近路由器再试',unsupported:'固件没有 Wi-Fi 扫描功能',storage:'设备保存失败',range:'围栏范围不正确',battery:'电压过低，请先充电',pwm:'蜂鸣器不可用',cooldown:'操作太频繁，请稍后再试',unknown:'设备不支持此指令'};
+const errors={credentials:"请检查 Wi-Fi 名称和密码",homeSetup:'请先开启省电并设置围栏和家庭热点',endpoint:'请先配置设备的 4G 接收地址',muted:'设备保持静音，蜂鸣器仅供台架测试',scan:'扫描失败，已保留原设置',address:'请核对 2.4 GHz 的 BSSID',weak:'未找到该接入点或信号偏弱，靠近路由器再试',unsupported:'固件没有 Wi-Fi 扫描功能',storage:'设备保存失败',range:'围栏范围不正确',battery:'电压过低，请先充电',pwm:'蜂鸣器不可用',cooldown:'操作太频繁，请稍后再试',unknown:'设备不支持此指令'};
 async function command(op,f,auto=false){
  if(!canWrite())return;
  if(demo){demoCommand(op,f);return}
@@ -599,13 +657,35 @@ $('fix').onclick=()=>command('fix');$('beep').onclick=()=>command('beep');$('ref
 $('learnHome').onclick=()=>{
  const id=$('homeId').value.trim().replace(/[:-]/g,'').toUpperCase();
  if(!/^[0-9A-F]{12}$/.test(id)||id==='000000000000'||parseInt(id.slice(0,2),16)%2)return toast(errors.address);
- command('home',{id})
+ const ssid=$('ssidName').value,pass=$('ssidPass').value;
+ if(!demo&&(ssid||pass)){
+  if(!ssid||utf.encode(ssid).length>32||utf.encode(pass).length<8||utf.encode(pass).length>63)return toast('名称限 1–32 字节，密码需 8–63 字节');
+  $('ssidPass').value='';
+  command('home',{id,ssid,pass})
+ }else command('home',{id})
 };
 $('dropHome').onclick=()=>{if(demo||confirm('从设备中移除家庭 Wi-Fi？'))command('forgetHome')};
 $('apply').onclick=()=>{const f=form();if(f)command('set',f)};
 $('clear').onclick=()=>{if(demo||confirm('移除定位器内的围栏？设备将停止按距离判断越界。'))command('clear')};
 setInterval(()=>{if(mode==='ble'&&!document.hidden&&!busy)command('status',null,true)},15000);
 window.addEventListener('pagehide',()=>{if(link){release();render()}mask()});
+let ticket;
+async function enqueue(op){
+ if(busy||mode==='ble'||demo)return;
+ const k=keyText(),url=endpoint();
+ busy=true;mask();render();
+ try{
+  const keys=await derive(k),at=Math.floor(Date.now()/1000);
+  if(ticket?.at>=at)throw Error('请间隔一秒再下发');
+  const r=await fetch(url,{method:'PUT',cache:'no-store',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(12000),
+    headers:{Authorization:'Bearer '+keys.upload,'Content-Type':'text/plain'},body:await seal(keys,'C',{v:1,at,op})});
+  if(r.status!==202)throw Error('云端拒绝指令，检查接收端版本和权限');
+  ticket={at,op};
+  text('queued',(op==='find'?'寻找 15 分钟':'恢复自动')+' · 已排队，尚未执行。请稍后获取最新上报确认。')
+ }finally{busy=false;render()}
+}
+$('queueFind').onclick=protect(()=>enqueue('find'));
+$('queueAuto').onclick=protect(()=>enqueue('auto'));
 $('remote').onclick=protect(async()=>{
  if(busy||mode==='ble'||demo)return;
  const k=keyText(),url=endpoint(),ver=generation;
@@ -621,6 +701,8 @@ $('remote').onclick=protect(async()=>{
   if(ver!==generation)return;
   if(state&&received>msg.received*1000){toast('没有更新的上报记录');return}
   applyState(s,'remote',msg.received*1000);
+  const confirmed=ticket&&s.ack===ticket.at;
+  text('queued',ticket&&!confirmed?(Date.now()/1000-ticket.at>7200?'超时未确认':'等待设备回执'):(confirmed?'设备已确认 · ':'上次上报 · ')+(s.finding?'寻找中':'自动模式'));
   text('log','接收时间 '+new Date(received).toLocaleString('zh-CN'));goto('home')
  }catch(e){if(e instanceof TypeError||e.name==='AbortError')throw Error('无法读取，请核对网络、HTTPS 地址与来源设置');throw e}
  finally{clearTimeout(timer);busy=false;render()}
@@ -638,7 +720,7 @@ function demoCommand(op,f){
  if(op==='eco'||op==='trail'||op==='nap'){applyState({...state,[op]:f.on},'demo');toast('仅变更了演示模式');return}
  if(op==='home'||op==='forgetHome'){
   if(op==='home'&&f.id!=='021122334455')return toast(errors.weak);
-  $('homeId').value='';
+  $('homeId').value='';$('ssidName').value='';$('ssidPass').value='';
   const h={available:true,id:f?.id,rssi:f?-48:null,deferred:false};
   applyState({...state,home:h},'demo');toast(f?'已记住演示路由器':'已清除演示路由器');return
  }

@@ -1,4 +1,4 @@
-"""喵迹 A7。单位 mm。X 沿带，Y 从充电边向后，Z 从猫颈向外。"""
+"""喵迹 A8。单位 mm。X 沿带，Y 从充电边向后，Z 从猫颈向外。"""
 from base import *
 import numpy as np
 from math import sqrt,pi,sin,cos,hypot
@@ -20,21 +20,21 @@ links=[(px,11.),(px,9.40)]
 for j,(x,y) in enumerate(links,1):
  assert max(math.dist(pinpos(b,r,j),(x,y)) for b,r in ((C,'J7'),(P,'J8')))<.003
 # 外壁、内壁、包络
-wall=.86
-L=-1.99;R=33.48;F=-1.12;B=33.14;rim=3.48
-base=-3.72;top=12.70
+wall=.80
+L=-1.99;R=33.48;F=-1.12;B=31.44;rim=3.48
+base=-3.64;top=12.35
 floor=base+wall;ceiling=top-wall
-strap_h=1.68
+strap_h=1.56
 strap_w=13.20
 foot=base-strap_h-.93
-mid=16.01
+mid=15.16
 fy=13.58
-cell_x=29.14;cell_y=17.8;cell_nom=7.72;limit=8.22
+cell_x=28.9;cell_y=16.1;cell_nom=7.40;limit=7.90
 pack_c=15.5
-cell_top=11.52
+cell_top=11.23
 GN=(3.65,1.18,13.65,11.18)
 # LTE 位于后壁。2.4 GHz 贴在右壁。天线尺寸为带背胶的采购限界，不是辐射图案。
-lte_R=2.70;lte_left=-.25;lte_right=31.70;lte_back=32.03;lte_z=-1.63
+lte_R=2.70;lte_left=-.25;lte_right=31.70;lte_back=30.33;lte_z=-1.63
 radio_x=32.17;radio_y=4.75;radio_z=-1.63
 # SMT 外接包络 (X, Y, Z)，含焊料高度余量。未指定的 0402 按统一包络。
 DIM={'U1':(22.4,22.4,2.50),'J6':(10.50,12.55,1.50),'U2':(6.10,5.00,1.85),'D1':(5.3,2.85,2.15),

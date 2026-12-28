@@ -15,39 +15,39 @@
     "inverse_X": false
   },
   "Cell": {
-    "volume_cm3": 4.09161,
+    "volume_cm3": 3.52294,
     "extents": [
-      29.14,
-      17.8,
-      8.16
+      28.9,
+      16.1,
+      7.84
     ],
     "closed": true,
     "datum_mm": [
-      0.93,
+      1.05,
       13.58,
-      3.68
+      3.71
     ],
     "inverse_X": false,
     "collisions": {},
     "frame_gap_mm": 0.28,
-    "buzzer_gap_mm": 0.78
+    "buzzer_gap_mm": 0.81
   },
   "Limit": {
-    "volume_cm3": 4.35077,
+    "volume_cm3": 3.7554,
     "extents": [
-      29.14,
-      17.8,
-      8.66
+      28.9,
+      16.1,
+      8.34
     ],
     "closed": true,
     "datum_mm": [
-      0.93,
+      1.05,
       13.58,
-      3.18
+      3.21
     ],
     "inverse_X": false,
     "collisions": {},
     "frame_gap_mm": 0.28,
-    "buzzer_gap_mm": 0.28
+    "buzzer_gap_mm": 0.31
   }
 }

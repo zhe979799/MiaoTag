@@ -1,4 +1,4 @@
-"""把无密钥的 A7 应用层脚本和设备页中共用的校验函数内联到离线向导。"""
+"""把无密钥的 A8 应用层脚本和设备页中共用的校验函数内联到离线向导。"""
 from pathlib import Path
 import base64, json, re, sys, zlib
 from stage import MODULES, SCHEMA

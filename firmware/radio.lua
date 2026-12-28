@@ -3,6 +3,7 @@ local R={}
 local bleOn,scanning,powered,ready=false,false,false,false
 -- WORK_MODE 1 不适合配置 GPIO 或运行 Wi-Fi。切回 0 时副芯可能重启。
 -- 所有有交集的任务共享一次常规模式，最后一个释放后才让主控休眠。
+local station=false
 local users,awake,pending=0,false,false
 function R.acquire(forRF)
     if not awake then
@@ -34,7 +35,7 @@ function R.execute(fn,...)
     if ok then return v end
 end
 local function sync()
-    local need=bleOn or scanning
+    local need=bleOn or scanning or station
     if need~=powered then
         if need then R.acquire(true) end
         pm.power(pm.WIFI,need and 1 or 0)
@@ -74,11 +75,34 @@ local function read()
     return seen
 end
 function R.scan()
-    if scanning or not R.available() then return nil end
+    if scanning or station or not R.available() then return nil end
     scanning=true
     local ok,seen=pcall(read)
     scanning=false
     sync()
     if ok then return seen end
+end
+function R.canJoin()
+    return R.available() and type(wlan.connect)=="function" and type(wlan.disconnect)=="function"
+        and socket and socket.LWIP_STA~=nil and type(socket.adapter)=="function"
+end
+-- 只在上报时打开 STA。连接、请求异常与超时共用清理路径。
+function R.transmit(saved,send)
+    if station or scanning or not R.canJoin() then return false end
+    station=true
+    local ok,sent=pcall(function()
+        sync()
+        if wlan.init and wlan.init()==false then return false end
+        if wlan.connect(saved.ssid,saved.pass,0,(string.fromHex(saved.id)))==false then return false end
+        for _=1,32 do
+            if socket.adapter(socket.LWIP_STA) then return send(socket.LWIP_STA) end
+            sys.wait(250)
+        end
+        return false
+    end)
+    pcall(wlan.disconnect)
+    station=false
+    sync()
+    return ok and sent==true
 end
 return R

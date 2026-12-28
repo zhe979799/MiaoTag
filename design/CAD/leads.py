@@ -43,7 +43,7 @@ def strands():
   ref=f'J{i}';x,y=pinpos(C,ref,2)
   s=Strand(f'RF{i}',[x,y,-.46 if i==5 else -.51],{3:'#e5ab67',4:'#308d8b',5:'#879ea5'}[i])
   if i==3:
-   s.line(26.24-y).shift([28.51,31.870,1.475])
+   s.line(26.14-y).shift([28.51,30.170,.05])
   if i==4:
    s.line(1.62).shift([31.58,13.44,-1.36]).shift([31.765,20.22,2.15])
   if i==5:

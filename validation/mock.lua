@@ -61,6 +61,7 @@ end
 sys.run=nop
 log={warn=nop}
 mcu={ticks2=function(mode)
+    if mode==1 then return ms//1000000,ms%1000000 end
     assert(mode==2)
     local sec=ms//1000+(F.epoch_s or 0)
     return sec//1000000,sec%1000000
@@ -183,7 +184,7 @@ function methods:gatt_create(db)
     return true
 end
 function methods:adv_create(d)
-    assert(d.adv_data[2][2]=="MiaoTag-A7")
+    assert(d.adv_data[2][2]=="MiaoTag-A8")
     return true
 end
 function methods:adv_start()

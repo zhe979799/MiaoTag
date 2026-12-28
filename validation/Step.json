@@ -3,30 +3,30 @@
     "Base": {
       "extents_mm": [
         35.47,
-        34.26,
-        14.67
+        32.56,
+        14.47
       ],
       "center_bounds_mm": [
         15.745,
-        16.01,
-        1.005
+        15.16,
+        1.105
       ],
-      "volume_mm3": 2381.820262,
-      "readback_delta_mm3": 1.827e-05
+      "volume_mm3": 2158.282996,
+      "readback_delta_mm3": 5.43e-06
     },
     "Lid": {
       "extents_mm": [
         35.47,
-        34.26,
-        6.6
+        32.56,
+        6.25
       ],
       "center_bounds_mm": [
         15.745,
-        16.01,
-        9.4
+        15.16,
+        9.225
       ],
-      "volume_mm3": 1440.446205,
-      "readback_delta_mm3": 3.904e-05
+      "volume_mm3": 1252.336193,
+      "readback_delta_mm3": 4.077e-05
     },
     "Frame": {
       "extents_mm": [
@@ -39,7 +39,7 @@
         6.87,
         3.435
       ],
-      "volume_mm3": 320.432938,
+      "volume_mm3": 251.05575,
       "readback_delta_mm3": 0.0
     },
     "Film00": {
@@ -1254,7 +1254,7 @@
       ],
       "center_bounds_mm": [
         15.725,
-        30.318075,
+        28.618075,
         2.47
       ],
       "volume_mm3": 96.5632,
@@ -1262,72 +1262,72 @@
     },
     "Pack": {
       "extents_mm": [
-        29.14,
-        17.8,
-        7.72
+        28.9,
+        16.1,
+        7.4
       ],
       "center_bounds_mm": [
         15.5,
-        22.48,
-        7.66
+        21.63,
+        7.53
       ],
-      "volume_mm3": 3992.310578,
-      "readback_delta_mm3": 4.57e-06
+      "volume_mm3": 3431.65768,
+      "readback_delta_mm3": 4.39e-06
     },
     "Guard": {
       "extents_mm": [
-        28.92,
-        17.58,
+        28.68,
+        15.88,
         0.12
       ],
       "center_bounds_mm": [
         15.5,
-        22.48,
-        3.74
+        21.63,
+        3.77
       ],
-      "volume_mm3": 60.966111,
+      "volume_mm3": 54.609087,
       "readback_delta_mm3": 0.0
     },
     "PackBond0": {
       "extents_mm": [
         4.4,
-        13.75,
+        13.16,
         0.32
       ],
       "center_bounds_mm": [
         6.88,
-        22.275,
-        11.68
+        21.98,
+        11.39
       ],
-      "volume_mm3": 19.166178,
+      "volume_mm3": 18.335458,
       "readback_delta_mm3": 0.0
     },
     "PackBond1": {
       "extents_mm": [
         4.4,
-        13.75,
+        13.16,
         0.32
       ],
       "center_bounds_mm": [
         22.34,
-        22.275,
-        11.68
+        21.98,
+        11.39
       ],
-      "volume_mm3": 19.166178,
+      "volume_mm3": 18.335458,
       "readback_delta_mm3": 0.0
     },
     "RF3": {
       "extents_mm": [
         1.599,
-        9.69,
-        2.795
+        7.99,
+        1.37
       ],
       "center_bounds_mm": [
         28.90445,
-        27.0249,
-        0.4825
+        26.1749,
+        -0.23
       ],
-      "volume_mm3": 5.264202,
+      "volume_mm3": 4.196236,
       "readback_delta_mm3": 0.0
     },
     "RF4": {
@@ -1529,15 +1529,15 @@
     "LteBond": {
       "extents_mm": [
         25.21,
-        0.09,
+        0.15,
         7.6
       ],
       "center_bounds_mm": [
         15.725,
-        32.235,
+        30.565,
         2.47
       ],
-      "volume_mm3": 17.233202,
+      "volume_mm3": 28.728962,
       "readback_delta_mm3": 0.0
     }
   },
@@ -1551,8 +1551,8 @@
       ],
       "center_bounds_mm": [
         15.745,
-        16.01,
-        -8.180437
+        15.16,
+        -8.100437
       ],
       "volume_mm3": 492.59886,
       "readback_delta_mm3": 0.0

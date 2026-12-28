@@ -82,9 +82,9 @@ def interface():
         assert_near(float(p['上针板 X']),8.5+float(q['u_mm']))
         assert_near(float(p['上针板 Y']),8+float(q['v_mm']))
     env=read('validation/Envelope.json')
-    assert env['with_bridges_mm']==[35.47,34.26,19.03] and not env['collisions']
-    assert env['outer_shell_mm']==[35.47,34.26,16.42]
-    assert env['band_fit']['240']['protrusion_over_inner_radius_for_1mm_tape']==19.684
+    assert env['with_bridges_mm']==[35.47,32.56,18.48] and not env['collisions']
+    assert env['outer_shell_mm']==[35.47,32.56,15.99]
+    assert env['band_fit']['240']['protrusion_over_inner_radius_for_1mm_tape']==19.271
     motion=read('validation/Motion.json')
     assert {k:len(v)for k,v in motion.items()}=={'USB':27,'Insert':17,'Close':12}
     assert not any(r['conflicts_mm3'] for seq in motion.values()for r in seq)
@@ -93,7 +93,7 @@ def interface():
     assert not step['collisions'] and max(step['cpl_delta_mm'].values())<.001
     trial=read('validation/Trial.json')
     assert all(q['closed'] and not q.get('collisions') for q in trial.values())
-    assert trial['Limit']['buzzer_gap_mm']==.28
+    assert trial['Limit']['buzzer_gap_mm']==.31
     assert all(x['closed']for x in read('validation/Print.json').values())
     print('PASS two mirrored board links, 10 jig probes, STEP & fit reports including 56 motion samples')
 
@@ -109,8 +109,8 @@ def costs(parts):
     assert_near(w['选型']['H20'].value,145.64924)
     assert_near(w['试制']['H7'].value,450.883)
     assert_near(w['压降']['G10'].value,read('design/Voltage.json')['samples'][-1]['board_mOhm'])
-    assert_near(w['质量']['D21'].value,19.55852)
-    for n,v in [(12,39.737),(17,51.93446),(25,22.818),(16,3.929)]:
+    assert_near(w['质量']['D21'].value,19.07269)
+    for n,v in [(12,46.94779),(17,56.19747),(25,30.85318),(16,3.90975)]:
         assert_near(w['续航']['L'+str(n)].value,v)
     print('PASS 11 pricing & power worksheets, part and accessory totals, voltage model, runtime and weight examples')
 
