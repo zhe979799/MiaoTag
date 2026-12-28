@@ -7,6 +7,7 @@
 | [A5](https://zhe979799.github.io/MiaoTag/a5/) | [主板 48 件](https://github.com/zhe979799/MiaoTag/blob/main/hardware/BOM.csv) | [整机附件](https://github.com/zhe979799/MiaoTag/blob/main/hardware/Accessories.csv) |
 | [A6](https://zhe979799.github.io/MiaoTag/a6/) | [主板 48 件](https://github.com/zhe979799/MiaoTag/blob/feat/a6/hardware/Main/BOM.csv) · [USB 板 6 件](https://github.com/zhe979799/MiaoTag/blob/feat/a6/hardware/USB/BOM.csv) | [整机附件](https://github.com/zhe979799/MiaoTag/blob/feat/a6/hardware/Accessories.csv) |
 | [A7](https://zhe979799.github.io/MiaoTag/a7/) | [核心板 32 件](https://github.com/zhe979799/MiaoTag/blob/feat/a7/hardware/Core/BOM.csv) · [电源板 21 件](https://github.com/zhe979799/MiaoTag/blob/feat/a7/hardware/Power/BOM.csv) | [整机附件](https://github.com/zhe979799/MiaoTag/blob/feat/a7/hardware/Accessories.csv) |
+| [A8](https://zhe979799.github.io/MiaoTag/a8/) | [核心板 32 件](https://github.com/zhe979799/MiaoTag/blob/feat/a8/hardware/Core/BOM.csv) · [电源板 21 件](https://github.com/zhe979799/MiaoTag/blob/feat/a8/hardware/Power/BOM.csv) | [整机附件](https://github.com/zhe979799/MiaoTag/blob/feat/a8/hardware/Accessories.csv) |
 
 板级件数按 Quantity 合计。A6 整机附件中的 USB 小板预算与小板单独报价不能重复计入。附件目标价与样机参数待实物确认。
 

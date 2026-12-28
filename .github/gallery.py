@@ -1,4 +1,4 @@
-"""Build the Pages artifact from three sibling checkouts a5, a6 and a7."""
+"""Build the Pages artifact from four sibling checkouts a5 through a8."""
 from pathlib import Path
 import re
 import shutil
@@ -8,20 +8,21 @@ out.mkdir()
 assets = {
     "a5": "Inside Wear Compare Studio",
     "a6": "Exploded Mini-Exploded Internal Mini-Internal Mini-Pair Mini-Wear Mini-OnCat Mini-Profile Wired",
+    "a8": "Boards Exploded Hero Inside Charging Belt Wear Profile Pair",
     "a7": "Boards Exploded Hero Inside Charging Belt Wear Profile Pair",
 }
-titles = {"a5":"Moon 全弧形", "a6":"Moon C 与 Mini", "a7":"双板叠放"}
-covers = ["Studio", "Mini-Pair", "Hero"]
+titles = {"a5":"Moon 全弧形", "a6":"Moon C 与 Mini", "a7":"双板叠放", "a8":"轻量叠板 · 活动记录"}
+covers = ["Studio", "Mini-Pair", "Hero", "Hero"]
 style = """<style>
-#versions{display:flex;align-items:center;gap:4px;max-width:1180px;margin:auto;padding:14px 0;font:600 15px system-ui}
+#versions{display:flex;align-items:center;gap:4px;max-width:1180px;margin:auto;padding:14px 0;flex-wrap:wrap;font:600 15px system-ui}
 #versions a{color:#185c51;text-decoration:none;border:0;padding:8px 14px;border-radius:24px}
 #versions a:first-child{margin-right:auto;letter-spacing:-.5px;font-size:19px}
 #versions a:hover{background:#daebe4}
 #versions a[aria-current]{background:#185c51;color:white}
-@media(max-width:560px){#versions a{padding:7px 10px}}
+@media(max-width:560px){#versions a{padding:7px 8px}}
 </style>"""
 cards = ""
-for (name, images), cover in zip(assets.items(), covers):
+for (name, images), cover in sorted(zip(assets.items(), covers), reverse=True):
     src = Path(name)
     dest = out/name
     (dest/"visuals").mkdir(parents=True)
@@ -45,12 +46,12 @@ for (name, images), cover in zip(assets.items(), covers):
         s = s[:s.index('function calculate(){')]+s[s.index('function sections(mesh){'):]
         s = s.replace("$('cutLink').hidden=false;", "")
         s = re.sub(r'<a [^>]*href="(?:case|design)/[^"]+">.*?</a>', '', s)
-    if name=="a7":
+    if name in ("a7","a8"):
         s = s[:s.index('<div class="section" id="files">')]+s[s.index('<p class="end small">'):]
         s = s.replace('<a href="design/Scale.pdf">改看装配图与纸样</a>', '请使用支持解压的现代浏览器')
     assert not re.search(r'\.(?:step|stl|pdf|xlsx|csv|eprj3|lua)\b',s,re.I)
     for url in re.findall(r'(?:href|src)="([^"]+)"',s):
-        assert url.startswith(('#','../index.html','../a5/','../a6/','../a7/')) or (url.startswith('visuals/') and (dest/url).is_file()),url
+        assert url.startswith(('#','../index.html','../a5/','../a6/','../a7/','../a8/')) or (url.startswith('visuals/') and (dest/url).is_file()),url
     (dest/"index.html").write_text(s)
     cards += f'<a href="{name}/index.html"><img src="{name}/visuals/{cover}.png" alt=""><div>{name.upper()} <span>↗</span><h2>{titles[name]}</h2></div></a>'
 (out/"index.html").write_text("""<!doctype html><html lang="zh-CN"><meta charset="utf-8">
@@ -60,7 +61,7 @@ body{background:#f5f6f2;color:#163e39;margin:0 auto;width:90%;max-width:1170px;f
 header{padding:5vh 0;border-bottom:1px solid #d8e0da;font-weight:700;font-size:21px}
 h1{font-size:clamp(31px,5vw,58px);margin:7vh 0 10px;letter-spacing:-.04em}
 p,footer{color:#596d69;margin:0 0 5vh;line-height:1.7}
-main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:20px;margin-bottom:4vh}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,238px),1fr));gap:20px;margin-bottom:4vh}
 a{background:white;border:1px solid #dee6e2;overflow:hidden;border-radius:22px;color:#187464;text-decoration:none;font-weight:650}
 a:hover{border-color:#187464}img{display:block;width:100%;aspect-ratio:1.43;object-fit:cover}
 div{padding:22px}span{float:right;font-size:23px}h2{color:#163e39;margin:5px 0 0;font-size:23px}footer{font-size:14px}

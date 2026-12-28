@@ -6,7 +6,7 @@ on:
   workflow_run:
     workflows: ['MiaoTag viewer updated']
     types: [completed]
-    branches: [feat/a6, feat/a7]
+    branches: [feat/a6, feat/a7, feat/a8]
   workflow_dispatch:
 permissions: {}
 concurrency:
@@ -33,6 +33,11 @@ jobs:
         with:
           ref: feat/a7
           path: a7
+          persist-credentials: false
+      - uses: actions/checkout@v7.0.1
+        with:
+          ref: feat/a8
+          path: a8
           persist-credentials: false
       - run: python3 a5/.github/gallery.py
       - uses: actions/upload-pages-artifact@v5.0.1
