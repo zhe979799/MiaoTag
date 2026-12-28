@@ -1,0 +1,46 @@
+{
+  "Core": {
+    "usable_mm2": 795.7999,
+    "dielectric_mm": 0.69959982,
+    "dielectric_g": 1.02997,
+    "copper": {
+      "GTL": {
+        "copper_area_mm2": 580.5402,
+        "foil_mm": 0.035027
+      },
+      "G1": {
+        "copper_area_mm2": 743.8804,
+        "foil_mm": 0.015199
+      },
+      "G2": {
+        "copper_area_mm2": 725.9527,
+        "foil_mm": 0.015199
+      },
+      "GBL": {
+        "copper_area_mm2": 697.1916,
+        "foil_mm": 0.035001
+      }
+    },
+    "plated_wall_mm": 0.02,
+    "barrel_mm3": 1.24658,
+    "copper_g": 0.61218
+  },
+  "Power": {
+    "usable_mm2": 384.4977,
+    "dielectric_mm": 0.73000108,
+    "dielectric_g": 0.51926,
+    "copper": {
+      "GTL": {
+        "copper_area_mm2": 331.619,
+        "foil_mm": 0.035027
+      },
+      "GBL": {
+        "copper_area_mm2": 287.8124,
+        "foil_mm": 0.035001
+      }
+    },
+    "plated_wall_mm": 0.02,
+    "barrel_mm3": 0.72898,
+    "copper_g": 0.20087
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "fab_layers_mm": {
+    "1": 0.0350266,
+    "361": 0.73000108,
+    "2": 0.035001199999999996
+  },
+  "placed": 21,
+  "references": 23,
+  "pads": 64,
+  "holes": 33,
+  "slots": 4,
+  "unique_mpn": 15,
+  "npu": 0,
+  "nets": {
+    "TEMP": 4,
+    "VCHG": 10,
+    "PROG": 2,
+    "CHG_N": 2,
+    "GND": 22,
+    "": 1,
+    "BAT": 6,
+    "VBAT": 3,
+    "NTC": 2,
+    "VBUS": 4,
+    "LED_A": 2,
+    "CC1": 3,
+    "CC2": 3
+  }
+}

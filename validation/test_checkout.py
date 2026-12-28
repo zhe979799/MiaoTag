@@ -16,7 +16,7 @@ def trial(command='',status='FAIL'):
     lua.execute((check/'main.lua').read_bytes())
     f=lua.globals().fake
     f.advance(105000)
-    assert lines[-1]=='A5CHECK END '+status,lines
+    assert lines[-1]=='A7CHECK END '+status,lines
     assert f.fly and not f.gps and not f.wifi and f.btStarts==0 and not f.count and not f.scans and not f.beeps
     assert f.btBusy==0 and not f.io_err and not list(f.stored.keys())
     summary='\n'.join(lines)

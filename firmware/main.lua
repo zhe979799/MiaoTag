@@ -1,5 +1,5 @@
 PROJECT="MiaoTag"
-VERSION="005.000.004"
+VERSION="007.000.000"
 sys=sys or require("sys")
 local policy=require("policy")
 local wire=require("wire")

@@ -1,8 +1,10 @@
-# A5 Moon · Air8000A 程序、烧录与联调
+# 喵迹 A7 · Air8000A 程序、烧录与联调
 
-固件入口是 [main.lua](main.lua)，版本 005.000.004。控制页是 [index.html](../index.html)。先在网页尝试“演示”，挂接实物时切回“设备”。交付的 Lua 应用、引脚复用文件和私有配置整理工具已通过主机模拟。尚需对应的合宙底层、匹配的无线协处理器版本、单机密钥以及实板验证。
+> 核心板和电源板分开制作。应用版本 007.000.000，设备广播名称为 MiaoTag-A7。USB-C 只负责 5 V 充电，插线会切断定位负载。通过核心板 TP1 至 TP6 烧录，安装天线前先核对探针和同轴出线能否共存。
 
-A5 的 BZ1 默认静音。仅在与动物隔离的台架上测声时，把本机 device.lua 的 benchBeep 改为 true 后重新烧录。每次 160 ms，12 秒内不重复。网页没有远程解锁开关。测试结束恢复 false，实测声压及意外触发前不用于佩戴。
+固件入口是 [main.lua](main.lua)，版本 007.000.000。控制页是 [index.html](../index.html)。先在网页尝试“演示”，挂接实物时切回“设备”。交付的 Lua 应用、引脚复用文件和私有配置整理工具已通过主机模拟。尚需对应的合宙底层、匹配的无线协处理器版本、单机密钥以及实板验证。
+
+A7 的 BZ1 默认静音。仅在与动物隔离的台架上测声时，把本机 device.lua 的 benchBeep 改为 true 后重新烧录。每次 160 ms，12 秒内不重复。网页没有远程解锁开关。测试结束恢复 false，实测声压及意外触发前不用于佩戴。
 
 可先运行[独立首板程序](../fixture/README.md)检查底层接口、电源采样、三轴、两轮蓝牙注册和 GNSS。自检和正式应用有各自的 main.lua，烧录时二选一。自检不能用于追踪。
 
@@ -37,21 +39,21 @@ A5 的 BZ1 默认静音。仅在与动物隔离的台架上测声时，把本机
 在本包顶层运行，使用 Python 3.10 以上。先用网页下载 device.lua，第二个参数必须是工程外尚不存在的私有目录。脚本不执行下载的 Lua，也不会启动服务器。示例二选一。
 
 ```sh
-python3 firmware/stage.py "$HOME/Downloads/device.lua" "$HOME/Moon-A5-near"
-python3 firmware/stage.py "$HOME/Downloads/device.lua" "$HOME/Moon-A5-remote" --ca "$HOME/Downloads/server_ca.crt"
+python3 firmware/stage.py "$HOME/Downloads/device.lua" "$HOME/MiaoTag-A7-near"
+python3 firmware/stage.py "$HOME/Downloads/device.lua" "$HOME/MiaoTag-A7-remote" --ca "$HOME/Downloads/server_ca.crt"
 ```
 
 仅选取新目录下 **LuaTools** 子目录中的文件烧录。远程版会在同级另存与网页导出结果一致的 access.json，不能加入板端或静态站点。证书检查只验证 PEM 解析，连接目标、有效期和域名仍要实测。替换密钥需重新烧录并同步私有接收端。若手动将声音选项改为 true，目录整理脚本仅接受显式传入 `--bench-beep` 的台架配置。脚本不会自动写入设备。
 
 ## 3　烧录
 
-可使用[针床夹具](../fixture/README.md)。[接线 PDF](../fixture/Setup.pdf)给出 TP1–TP10、针板尺寸、对中和压缩量。基础下载用 6 针，采用 J1 独立供电，夹具未实测。
+下载位置见[调试夹具说明](../fixture/README.md)和[探针表](../fixture/Pins.csv)。TP5 已移动，禁止直接复用旧针床。先在绝缘基座上确认探针不会碰触模块和跨板端子。
 
-1. 按[接线表](../hardware/README.md)完成板级自检。接好三根天线，断电时装卡。调试时 J2 悬空，主电源经 J1 输入。TP5 接 USB 地，TP2 接 VBUS 检测，TP3 接 D+，TP4 接 D−。用短线夹具，避免反接。
+1. 参照[接线表](../hardware/README.md)单独验证核心板。接天线、断电装卡。通过 J7.1 和 J7.2 加限流的电池模拟电源。若已叠板，改从电源板 J1 接保护包，J201 必须拔线。不可双路同时供电。TP5 接 USB 地，TP2 做 VBUS 检测，TP3 接 D+，TP4 接 D−。
 2. 需要强制下载时，按原厂 USB_BOOT 时序将 TP1 临时接本机 TP6，上电或复位进入下载模式后释放。不要将 5 V 送到 BOOT、VBAT 或调试串口。PWRKEY 已由 R7 下拉。
 3. 在 Luatools 选择底层固件，加入 **main.lua、board.lua、policy.lua、wire.lua、peripheral.lua、radio.lua、sht40.lua、pins_Air8000.json、自己生成的 device.lua**。远程版再加入 server_ca.crt。文件名保持原样，全部放到脚本区根目录。不要把 validation 目录、access.json 或网页烧进设备。
 4. 先在工作台测试。普通配置在应用启动后关闭 USB 以减小功耗。若需要在台架上用 USB 调试，将自己生成的 device.lua 中 usbOff 改为 false，测功耗前复原。低电压阈值根据实际模组压降重新验证。
-5. 取下下载夹具并正常上电。蓝牙选择 MiaoTag-A5，输入同一把密钥。Android Chrome 建议通过受信任的 HTTPS 页面访问，localhost 只对运行服务器的本机有效，手机访问电脑的普通 HTTP 局域网地址通常无法使用蓝牙。浏览器必须支持 [Web Bluetooth](https://developer.mozilla.org/en-US/docs/Web/API/Web_Bluetooth_API)，用户需手动选设备。iPhone Safari 通常无法直接连接。页面仅在前台每 15 秒刷新一次。
+5. 取下下载夹具并正常上电。蓝牙选择 MiaoTag-A7，输入同一把密钥。Android Chrome 建议通过受信任的 HTTPS 页面访问，localhost 只对运行服务器的本机有效，手机访问电脑的普通 HTTP 局域网地址通常无法使用蓝牙。浏览器必须支持 [Web Bluetooth](https://developer.mozilla.org/en-US/docs/Web/API/Web_Bluetooth_API)，用户需手动选设备。iPhone Safari 通常无法直接连接。页面仅在前台每 15 秒刷新一次。
 
 ## 4　家庭 Wi-Fi 与省电
 
@@ -114,7 +116,7 @@ python3 firmware/stage.py "$HOME/Downloads/device.lua" "$HOME/Moon-A5-remote" --
 
 | 现象 | 先检查 |
 |---|---|
-| 不开机或不断重启 | J2 是否上电、J1 极性、Q1、Q2、R7、VBAT 瞬态、卡和天线 |
+| 不开机或不断重启 | J201 是否接着充电线、J1 极性、Q1、Q2、R7、VBAT 瞬态、卡和天线 |
 | 浏览器未显示设备 | 安全上下文、手机蓝牙与附近权限、广播时间窗、Wi-Fi 协处理器版本、J4。由静止转活动可打开约 25 秒窗口 |
 | 连接后超时 | 密钥与烧录文件是否相同、手机是否已被另一连接占用、通知分片丢失。重新连接会建立新会话 |
 | 位置迟迟不更新 | 检查低压标记、J5 馈电、C8、L1、天空遮挡和天线方向。单独运行[厂家 GNSS 文档](https://docs.openluat.com/osapi/core/libgnss/)的示例可区分模组问题 |

@@ -1,0 +1,24 @@
+A7_Core.esch2 True {'error': 0, 'warning': 0, 'info': 1, 'byCode': {'REF_UNVERIFIABLE': 1}}
+A7_Core.epcb2 True {'error': 0, 'warning': 0, 'info': 1, 'byCode': {'REF_UNVERIFIABLE': 1}}
+opened MiaoTag-A7-Core.eprj3
+board info [{'pcb': {'itemType': 'PCB', 'uuid': '902e107850014f84', 'name': 'A7_Core', 'parentProjectUuid': '46b5962117adbde273350ddedf2c2d7e32704650b53db59f8615c26b4f3c3e5f', 'parentBoardName': 'A7 Core'}, 'uuid': '2f2a66b61c0aab61', 'name': 'A7 Core', 'zIndex': 1, 'schematic': {'itemType': 'Schematic', 'uuid': '09b33b5cf86243d7', 'page': [{'itemType': 'Schematic Page', 'uuid': '695673183c63ee16', 'name': 'A7_Core', 'parentSchematicUuid
+pcb
+True
+pcb 50284 {'version': '2.0.0', 'projectId': '46b5962117adbde273350ddedf2c2d7e32704650b53db59f8615c26b4f3c3e5f', 'components':
+pins 6402 [['U1', [['1', 'BOOT', 185, 858.3], ['2', 'USB_5V', 185, 815], ['3', 'USB_DP', 185, 771.7], ['4', 'USB_DM', 185, 72
+sch
+initial consistency retry
+{'ok': True, 'timeout': False, 'startTime': 1798438859597, 'endTime': 1798438870491}
+sch 58236 {'version': '2.0.0', 'projectId': '46b5962117adbde273350ddedf2c2d7e32704650b53db59f8615c26b4f3c3e5f', 'components':
+erc 2 []
+svg
+pcb
+True
+pcb 50284 {'version': '2.0.0', 'projectId': '46b5962117adbde273350ddedf2c2d7e32704650b53db59f8615c26b4f3c3e5f', 'components':
+pins 6402 [['U1', [['1', 'BOOT', 185, 858.3], ['2', 'USB_5V', 185, 815], ['3', 'USB_DP', 185, 771.7], ['4', 'USB_DM', 185, 72
+drc
+drc 2 []
+rat 43 {'items': [], 'hasMore': False, 'total': 0}
+gerber
+aux
+Closed only A7 Core headless session

@@ -183,7 +183,7 @@ function methods:gatt_create(db)
     return true
 end
 function methods:adv_create(d)
-    assert(d.adv_data[2][2]=="MiaoTag-A5")
+    assert(d.adv_data[2][2]=="MiaoTag-A7")
     return true
 end
 function methods:adv_start()

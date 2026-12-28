@@ -1,11 +1,11 @@
-"""A5 主板烧录夹具。由单板 Pads.csv、CPL.csv 和 PCB 名义边界生成。
+"""A7 核心板烧录夹具。由单板 Pads.csv、CPL.csv 和 PCB 名义边界生成。
 上针板用绝缘片材精钻。下托可打印，导柱孔后加工。用铜面基准定位，板边需加垫片微调。
 """
 from pathlib import Path
 import math,json,csv,sys
 D=Path(__file__).resolve().parent
-sys.path.insert(0,str(D.parent/'case'))
-import model as m,base
+sys.path.insert(0,str(D.parent/'design/CAD'))
+import assembly as m,base
 import ezdxf
 import cadquery as cq
 from base import box,pin
@@ -27,13 +27,13 @@ bumpers=[(-1.95,4.,-.4,7.8),(-1.95,16.1,-.4,19.15),(16.32,-1.97,19.22,-.4),
          (31.4,10.12,33.,15.86),(20.04,26.4,23.7,27.95)]
 nets=['BOOT','USB_5V','USB_DP','USB_DM','GND','VDD_EXT','DBG_TX','DBG_RX','RESET_N','PWRKEY']
 def labels():
-    source={r['Designator']:r for r in m.csvdata('Pads.csv') if r['Designator'].startswith('TP')}
+    source={r['Designator']:r for r in m.csvdata('Core','Pads.csv') if r['Designator'].startswith('TP')}
     points={}
     for i,net in enumerate(nets,1):
         key='TP'+str(i)
         r=source[key]
         assert r['Net']==net and r['Layer']=='Top'
-        points[key]=tuple(m.att(key))
+        points[key]=m.pads['Core'][key,'1']
     return points
 def seat_blank(z,Z):return box(U,V,31-U,26-V,z,Z,3.)
 def drill(z,Z):
@@ -51,7 +51,7 @@ def tray():
     blocks+=[box(*p,floor-.1,.48,.31) for p in bumpers]
     a=a.fuse(*blocks).clean()
     return a.cut(*drill(base_z-.1,seat+.1),
-        box(1.91,22.01,11.17,35.,base_z-.2,0.,1.02)).clean()
+        box(-9.,13.88,3.85,17.72,base_z-.2,0.,.79)).clean()
 def drilled_template():
     # 所有坐标保持和 PCB 一致，文件中仅有上板的闭合加工边界和圆孔。
     file=ezdxf.new('R2010',units=ezdxf.units.MM)
@@ -79,61 +79,71 @@ def probe(x,y,z):
     body=pin(x,y,.296,seat-.09,top+.86)
     rear=pin(x,y,.285,top+.83,11.9)
     return tip.fuse(body,rear).clean()
-def parts(z):
-    p={k:(q[0],q[1]) for k,q in m.components().items() if k!='GNSS' and k!='Pack'}
-    board={'PCB':(m.pcb_blank() if z==.8 else box(0,0,31,26,0,z,1.75),'#135952')}
-    for k,(u,v,w,h,t,bottom) in m.componentdata().items():
-        if bottom>0:bottom=z
-        board[k]=(box(u-w/2,v-h/2,u+w/2,v+h/2,bottom,bottom+t),p[k][1])
-    data={**board,'Plate':(bridge(),'#CBDED7'),'Nest':(tray(),'#246158')}
-    for i,(x,y) in enumerate(guides):data['Post'+str(i+1)]=(pin(x,y,1.50,base_z,base_z+18),'#B3B4AE')
-    for k,(x,y) in labels().items():data[k]=(probe(x,y,z),'#D7A458')
+def parts(z,wires=False):
+    # 夹具坐标系为核心板顶视，和将其翻面放入整机的坐标不同。
+    comp=m.components()
+    def face(s):return s.rotate((0,0,0),(1,0,0),180).translate((0,26,z))
+    raw=box(0,0,31,26,0,z,1.75)
+    holes=[pin(*m.pads[m.C]['J7',k],.350,-.1,z+.1) for k in ['1','2']]
+    b={'Core':(face(comp[m.C][0]) if z==.8 else raw.cut(*holes),'#135952')}
+    for k,(board,x,y,h,w,l,t) in m.parts.items():
+        if board!=m.C:continue
+        item,c=comp[k]
+        b[k]=(face(item).translate((0,0,.8-z if h>=.8 else 0.)),c)
+    data={**b,'Plate':(bridge(),'#CBDED7'),'Nest':(tray(),'#246158')}
+    for i,(x,y) in enumerate(guides):data['Guide'+str(i+1)]=(pin(x,y,1.50,base_z,base_z+18),'#B3B4AE')
+    for k,(x,y) in labels().items():
+        if not wires or int(k[2:])<=6:data[k]=(probe(x,y,z),'#D7A458')
+    if wires:
+        for i in [3,4,5]:
+            x,y=m.pads['Core']['J'+str(i),'2']
+            a=m.Strand('RF'+str(i),[x,y,z+.51],'#a55938')
+            a.vec=-m.YX
+            if i==3:a.line(15.)
+            elif i==4:a.line(1.64).turn(m.XZ,4.15,math.pi/2).line(11.)
+            else:
+                a.line(1.70).shift([x,y-5.84,z+1.53]).turn(-m.XZ,4.15,math.pi/2).line(10.)
+            assert min(a.bends,default=5.)>=4.1
+            data[a.name]=(a.geom(),a.color)
+        for i in (1,2):
+            x,y=m.pads['Core']['J7',str(i)]
+            stem=pin(x,y,.20,-.79,z+.34)
+            sleeve=pin(x,y,.425,-13,-.74)
+            data[f'Test{i}']=(stem.fuse(sleeve).clean(),'#c45236' if i==1 else '#52605B')
     return data
-def temporary(i,z):
-    """夹具同轴样线，板坐标原点与成品相同。先跨过屏蔽焊盘再转弯。"""
-    x,y=m.att('J'+str(i),'2')
-    h=z+.47
-    if i==3:
-        path=[[(x,y,h),(x,y+1.46,h)],
-              [(x,y+5.5,h),(32.,12.50,z+1.45),(36.5,12.50,z+1.45),(41.5,12.50,z+1.45)]]
-    elif i==4:
-        path=[[(x,y,h),(x,y+1.46,h)],
-              [(x,y+5.46,h),(x,33.,z+1.50),(x,36.,z+1.50)]]
-    elif i==5:
-        path=[[(x,y,h),(x,y-1.46,h+.255*1.46)],
-              [(x,y-5.06,h+.255*5.06),(-1.,14.15,z+1.88),(-5.,14.15,z+1.88),(-10.,14.15,z+1.88)]]
-    else:
-        raise KeyError(i)
-    return m.conductor(path,.81)
-def wired(z):
-    """夹具台架用短线。NTC 线表示理线空间，测试电源不可模拟充电状态。"""
-    data=parts(z)
-    for n,col in enumerate(('#C65138','#2B3836','#D7A458'),1):
-        x,y=m.att('J1',str(n))
-        data['Lead'+str(n)]=(pin(x,y,.39,-10.,0.),col)
-    for n,col in enumerate(('#DC8045','#5B9BCA','#F3ECDF'),3):
-        data['Coax'+str(n)]=(temporary(n,z)[0],col)
-    return data
-def export_wired():
-    base.D=D
-    data=wired(.8)
-    assert not m.interference(data)
-    base.export_scene('Wired',data)
+def checks():
+    distances=[]
+    for z in [.70,.80,.90]:
+        for wired in [False,True]:
+            items=parts(z,wired)
+            conflicts=base.interference(items)
+            print('check',z,wired,len(items),conflicts,flush=True)
+            assert not conflicts
+            stroke=reach-seat+z
+            assert .79999<=stroke<=1.0001
+            if z==.80 and wired:
+                a=m.build(items,'A7Fixture')
+                a.export(str(D/'Jig-fit.step'))
+                back=cq.Assembly.load(str(D/'Jig-fit.step'))
+                assert len(back.toCompound().Solids())==len(items)
+            distances.append(dict(thickness=z,wired=wired,compression=round(stroke,3),collisions=conflicts))
+    return distances
 def release():
-    base.D=D
-    items=parts(.8)
-    overlaps=m.interference(items)
-    print('intersections',overlaps,flush=True)
-    assert not overlaps,overlaps
-    plate=items['Plate'][0]
-    d=items['Nest'][0]
-    for name,sh in [('Nest',d),('Plate',plate)]:
-        assert sh.isValid() and len(sh.Solids())==1
-        sh.exportStep(str(D/(name+'.step')))
-    # 不将 0.6 mm 密孔交给普通打印机成型。打孔以 DXF 为准。
-    base.publish_stl('Nest',d)
-    base.export_scene('Jig',items)
-    export_wired()
+    a=checks()
+    b=tray();cap=bridge()
+    assert cap.isValid() and len(cap.Solids())==1
+    cap.exportStep(str(D/'Plate.step'))
+    nest=base.publish_stl('Nest',b,D)
     drilled_template()
-    print('PASS machining kit',len(items),'solids')
+    doc=ezdxf.readfile(D/'Plate.dxf')
+    assert doc.units==ezdxf.units.MM and not doc.audit().errors
+    holes=[e for e in doc.modelspace() if e.dxftype()=='CIRCLE' and e.dxf.layer=='TP']
+    assert len(holes)==10
+    for h,(x,y) in zip(holes,labels().values(),strict=True):
+        assert math.dist((x,y),(h.dxf.center.x,h.dxf.center.y))<.001 and abs(h.dxf.radius-.30)<.0001
+    pitch=min(math.dist(p,q) for p,q in m.combinations(labels().values(),2))
+    assert pitch>1.09
+    result=dict(nest=nest,checks=a,min_pitch_mm=round(pitch,4),min_web_mm=round(pitch-dia,4))
+    (D.parent/'validation/Jig.json').write_text(json.dumps(result,indent=2)+'\n')
+    print('PASS guide plate, support heights and holes')
 if __name__=='__main__':release()

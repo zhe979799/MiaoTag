@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f8f8f3">
 <meta name="referrer" content="no-referrer">
-<title>喵迹 · Moon A5</title>
+<title>喵迹 · A7</title>
 <style>
 :root{--paper:#f8f8f3;--ink:#173e38;--muted:#627971;--line:#dce6df;--hot:#fc733d;--soft:#e8f1e9;--teal:#176856;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;color-scheme:light}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 "PingFang SC","Microsoft Yahei","Noto Sans CJK SC",sans-serif;-webkit-font-smoothing:antialiased}
@@ -52,7 +52,7 @@ nav button{flex:1;min-width:0;max-width:180px;min-height:48px}nav button[aria-cu
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 <header>
-<div class="brand"><svg viewBox="0 0 50 48" aria-hidden="true"><path fill="#fb7139" d="M3 27 4 6Q4 0 10 4L20 10Q25 8 30 10L40 4Q46 0 46 6L47 27C47 39 34 45 25 45S3 39 3 27Z"/><path d="M15 23v4m20-4v4M22 29q3 4 6 0" fill="none" stroke="#183c33" stroke-width="3.5" stroke-linecap="round"/></svg>喵迹<small>Moon A5</small></div>
+<div class="brand"><svg viewBox="0 0 50 48" aria-hidden="true"><path fill="#fb7139" d="M3 27 4 6Q4 0 10 4L20 10Q25 8 30 10L40 4Q46 0 46 6L47 27C47 39 34 45 25 45S3 39 3 27Z"/><path d="M15 23v4m20-4v4M22 29q3 4 6 0" fill="none" stroke="#183c33" stroke-width="3.5" stroke-linecap="round"/></svg>喵迹<small>A7</small></div>
 <nav aria-label="主导航"><button data-tab="home" aria-current="page" data-icon="pin">定位</button><button data-tab="fence" data-icon="fence">围栏</button><button data-tab="settings" data-icon="settings">设备</button></nav>
 <div class="tools"><button id="demo" data-icon="play">体验演示</button><button class="icon" id="help" aria-label="使用说明" data-icon="help"></button></div>
 </header>
@@ -163,14 +163,14 @@ nav button{flex:1;min-width:0;max-width:180px;min-height:48px}nav button[aria-cu
 <p class="sub" id="compat"></p>
 </section></div>
 </main>
-<footer><span>喵迹 · A5 &nbsp; / &nbsp; 坐标图离线绘制</span><button id="guide">连接与隐私说明 ↗</button></footer>
+<footer><span>喵迹 · A7 &nbsp; / &nbsp; 坐标图离线绘制</span><button id="guide">连接与隐私说明 ↗</button></footer>
 <div id="toast" role="status" hidden></div>
 <dialog id="info"><div class="between"><h2>使用喵迹</h2><button id="closeInfo" class="icon" aria-label="关闭">✕</button></div>
 <h3>附近连接</h3><p>用支持 Web Bluetooth 的 Android Chrome 打开 HTTPS 页面，开启蓝牙并允许附近设备权限。iPhone Safari 通常无法直接连接，可用演示或远程读取。</p>
-<p>正常电压下，开机后前 3 分钟持续广播。标准模式静止时每 5 分钟约 15 秒，活动时每 90 秒约 25 秒。省电模式分别为每 7 分钟约 12 秒、每 2 分钟约 18 秒。重新移动可唤醒广播。低电量时每 5 分钟约 15 秒。按主控方案选中 MiaoTag-A5、MiaoTag-C3 或 MiaoTag-C6。保持页面在前台以自动刷新。</p>
+<p>正常电压下，开机后前 3 分钟持续广播。标准模式静止时每 5 分钟约 15 秒，活动时每 90 秒约 25 秒。省电模式分别为每 7 分钟约 12 秒、每 2 分钟约 18 秒。重新移动可唤醒广播。低电量时每 5 分钟约 15 秒。选择 MiaoTag-A7，充电时主机关机。保持页面在前台以自动刷新。</p>
 <h3>位置和隐私</h3><p>卫星定位需要开阔天空。失锁时显示上次位置。点击高德地图才会把所选坐标传给高德，坐标图本身不加载地图瓦片。使用手机位置前请核实坐标系。</p>
 <p>4G 需要可用的数据卡、HTTPS 接收端和对应 CA。上报与近场数据均使用每台设备的独立密钥。别把密钥、配置文件或固件放到网站公开目录。</p>
-<h3>短鸣</h3><p>先在远离宠物处测试音量。单次 160 毫秒，至少间隔 12 秒。充电时定位器关机。</p></dialog>
+<h3>短鸣</h3><p>先在远离宠物处测试音量。单次 160 毫秒，至少间隔 12 秒。充电时定位器关机。请先取下定位器，保持接口干燥。USB-C 仅作 5 V 充电。</p></dialog>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
@@ -371,7 +371,7 @@ function render(){
  const s=state||{},p=s.p,f=s.f,editing=form(),r=+$('radius').value,far=+$('far').value;
  $('banner').hidden=!demo;label('demo',demo?'退出演示':'体验演示');
  document.querySelectorAll('[data-scene]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.scene===scene));
- text('deviceTitle',demo?'演示定位器':mode==='ble'?(s.hw==='A5'?'Moon A5 · '+s.board:(s.board||'MiaoTag-A5')):'我的定位器');
+ text('deviceTitle',demo?'演示定位器':mode==='ble'?(s.hw==='A7'?'A7 叠板版 · '+s.board:(s.board||'MiaoTag-A7')):'我的定位器');
  text('link',demo?'演示中':mode==='ble'?'已连接':mode==='remote'?'远程记录':mode==='stale'?'已断开':mode==='connecting'?'连接中':'未连接');
  label('connect',demo?'退出演示':mode==='ble'?'断开蓝牙':mode==='connecting'?'正在连接…':'连接蓝牙');
  label('pair',mode==='ble'?'断开蓝牙':'连接蓝牙');

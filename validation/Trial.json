@@ -1,0 +1,53 @@
+{
+  "Stack": {
+    "volume_cm3": 3.72241,
+    "extents": [
+      31.0,
+      27.18,
+      12.89
+    ],
+    "closed": true,
+    "datum_mm": [
+      -0.0,
+      -1.18,
+      -2.5
+    ],
+    "inverse_X": false
+  },
+  "Cell": {
+    "volume_cm3": 4.09161,
+    "extents": [
+      29.14,
+      17.8,
+      8.16
+    ],
+    "closed": true,
+    "datum_mm": [
+      0.93,
+      13.58,
+      3.68
+    ],
+    "inverse_X": false,
+    "collisions": {},
+    "frame_gap_mm": 0.28,
+    "buzzer_gap_mm": 0.78
+  },
+  "Limit": {
+    "volume_cm3": 4.35077,
+    "extents": [
+      29.14,
+      17.8,
+      8.66
+    ],
+    "closed": true,
+    "datum_mm": [
+      0.93,
+      13.58,
+      3.18
+    ],
+    "inverse_X": false,
+    "collisions": {},
+    "frame_gap_mm": 0.28,
+    "buzzer_gap_mm": 0.28
+  }
+}

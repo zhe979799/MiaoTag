@@ -1,4 +1,4 @@
-"""Run the A5 script under the mock scheduler. Include an authenticated optional I2C1 read."""
+"""Run the A7 script under the mock scheduler. Include an authenticated optional I2C1 read."""
 from test_system import Board, to_python
 import os,json
 def boot(**kw):
@@ -56,7 +56,7 @@ def test_ceiling():
     command=pair(b)
     st=command(1,b'status')
     assert st['age']>=4700 and st['postponed'] and st['home']['skips']==st['home']['limit']==5
-    assert st['period']==5400 and st['nextCheck']<900 and st['hw']=='A5'
+    assert st['period']==5400 and st['nextCheck']<900 and st['hw']=='A7'
     st=command(2,b'eco',b.table(on=False))
     assert st['eco'] is False and not st['postponed']
     f.advance(12000)

@@ -1,4 +1,4 @@
-﻿scene,gnss,uploads,scans,sat_sec,radio_sec,scan_eq_sec,idle_mA,tx_mA,tx_s,awake_s,mAh,A5_h
+﻿scene,gnss,uploads,scans,sat_sec,radio_sec,scan_eq_sec,idle_mA,tx_mA,tx_s,awake_s,mAh,A7_h
 静止 · 不用 Wi-Fi,95,95,0,1425.0,4485.6,0.0,1.7,130,5,6212.96,93.65,44.08
 静止 · 命中路由器,32,32,64,480.0,4726.0,256.0,1.7,130,5,5566.94,76.55,53.93
 静止 · 路由器不在,95,95,13,1425.0,4537.6,52.0,1.7,130,5,6266.55,95.04,43.43

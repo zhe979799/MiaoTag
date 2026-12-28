@@ -1,0 +1,57 @@
+{
+  "nest": {
+    "volume_cm3": 7.75186,
+    "extents": [
+      48.0,
+      42.0,
+      11.0
+    ],
+    "closed": true,
+    "datum_mm": [
+      -8.5,
+      -8.0,
+      -6.8
+    ],
+    "inverse_X": false
+  },
+  "checks": [
+    {
+      "thickness": 0.7,
+      "wired": false,
+      "compression": 0.8,
+      "collisions": {}
+    },
+    {
+      "thickness": 0.7,
+      "wired": true,
+      "compression": 0.8,
+      "collisions": {}
+    },
+    {
+      "thickness": 0.8,
+      "wired": false,
+      "compression": 0.9,
+      "collisions": {}
+    },
+    {
+      "thickness": 0.8,
+      "wired": true,
+      "compression": 0.9,
+      "collisions": {}
+    },
+    {
+      "thickness": 0.9,
+      "wired": false,
+      "compression": 1.0,
+      "collisions": {}
+    },
+    {
+      "thickness": 0.9,
+      "wired": true,
+      "compression": 1.0,
+      "collisions": {}
+    }
+  ],
+  "min_pitch_mm": 1.0998,
+  "min_web_mm": 0.4998
+}

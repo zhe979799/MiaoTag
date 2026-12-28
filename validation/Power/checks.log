@@ -1,0 +1,23 @@
+A7_Power.esch2 True {'error': 0, 'warning': 0, 'info': 1, 'byCode': {'REF_UNVERIFIABLE': 1}}
+A7_Power.epcb2 True {'error': 0, 'warning': 0, 'info': 1, 'byCode': {'REF_UNVERIFIABLE': 1}}
+opened MiaoTag-A7-Power.eprj3
+board info [{'pcb': {'itemType': 'PCB', 'uuid': '29868980beba3f05', 'name': 'A7_Power', 'parentProjectUuid': '56c6bca20016c1c30268443a48642d3252d22a5b3d5c0d9d37040b7306e9d0e9', 'parentBoardName': 'A7 Power'}, 'uuid': '18155c0059ddd0c3', 'name': 'A7 Power', 'zIndex': 1, 'schematic': {'itemType': 'Schematic', 'uuid': '4931eadff802c5c4', 'page': [{'itemType': 'Schematic Page', 'uuid': '948ff27e8db6285c', 'name': 'A7_Power', 'parentSchematic
+pcb
+True
+pcb 19644 {'version': '2.0.0', 'projectId': '56c6bca20016c1c30268443a48642d3252d22a5b3d5c0d9d37040b7306e9d0e9', 'components':
+pins 2060 [['U2', [['1', 'TEMP', 661.4, 314.4], ['8', 'VCHG', 448.8, 314.4], ['2', 'PROG', 661.4, 264.4], ['7', 'CHG_N', 448.
+sch
+{'ok': True, 'timeout': False, 'startTime': 1798438694764, 'endTime': 1798438698990}
+sch 21935 {'version': '2.0.0', 'projectId': '56c6bca20016c1c30268443a48642d3252d22a5b3d5c0d9d37040b7306e9d0e9', 'components':
+erc 2 []
+svg
+pcb
+True
+pcb 19644 {'version': '2.0.0', 'projectId': '56c6bca20016c1c30268443a48642d3252d22a5b3d5c0d9d37040b7306e9d0e9', 'components':
+pins 2060 [['U2', [['1', 'TEMP', 661.4, 314.4], ['8', 'VCHG', 448.8, 314.4], ['2', 'PROG', 661.4, 264.4], ['7', 'CHG_N', 448.
+drc
+drc 2 []
+rat 43 {'items': [], 'hasMore': False, 'total': 0}
+gerber
+aux
+Closed only A7 Power headless session

@@ -206,7 +206,7 @@ def browser_test(b, app):
         click("#connect")
         expect("mode==='ble'&&!busy")
         assert page.inner_text("#link")=="已连接"
-        assert page.evaluate("state.hw")=="A5" and page.evaluate("state.nominal")==215
+        assert page.evaluate("state.hw")=="A7" and page.evaluate("state.nominal")==215
         assert not page.is_visible("#environment")
         assert page.evaluate("state.seq")==1
         assert f.line(b.frame)==b"", "replayed BLE request accepted"

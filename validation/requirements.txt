@@ -14,3 +14,4 @@ PyMuPDF==2.2
 shapely==2.2.0
 pyserial==3.5
 ezdxf==1.4.5
+networkx==3.7

@@ -1,0 +1,40 @@
+PASS Prepare.html 104838 bytes, 8 public firmware files
+
+test_power
+PASS power nets, charger divider [3.856, 40.844] {'cold_C': [0.615, 4.454], 'hot_C': [40.138, 43.854], 'samples': 128}
+cold/hot NTC resistance and NTC fault ratios [27490.53, 5124.76] 0.06462 0.99325
+
+test_bench
+PASS synthetic traces only. Nonuniform integration, clipped time windows, split impedance, rail limits, gap, malformed input.
+
+test_checkout
+PASS bench script, 2 BLE cycles without advertising, voltage gates, DA221, missing APIs, GNSS quality and timeout
+
+test_eco
+PASS five deferrals require deep margin, verified Wi-Fi and DA221. Motion or absent evidence triggers GNSS
+PASS deferred foreground timestamp and immediate resume after normal mode is restored
+PASS ADC loss on start or after operation, 3.75 V recovery hysteresis
+PASS packed optional status 807 bytes, frame 1729 of 2049 bytes
+PASS optional SHT40 read, cache, CRC rejection, local-only reporting
+
+test_bluetooth
+PASS duty windows, stale callback, authenticated reconnect and clean close
+PASS no handshake, idle session, late and missing disconnect events
+PASS BLE allocation, GATT, advertising and deinit failures recover without duplicate init
+
+test_system
+PASS  geofence, hysteresis, motion, velocity, retry, battery policy
+PASS  cold indoor budget, no synthetic home fix, motion during short search and retry sleep
+PASS  missing Wi-Fi backs off at 30/60/120 min and recovers without skipping GNSS on scan misses
+PASS  Normal Home Wi-Fi defers twice at most, no stale repost or BSSID leak, weak/error/timeout, voltage, motion during and after scan, edge, outside, GNSS loss
+PASS  near-only configuration, missing CA fails closed, BLE duty cycle
+PASS  private inbox, authentication, method, origin, frame validation
+PASS  Lua encrypted POST → receiver → browser Web Crypto, RMC + GGA + DA221
+PASS  BLE opt-in at home, cancellation and disable
+PASS  BLE-only BSSID pairing, weak signal rejection, removal
+PASS  Web Bluetooth mock ↔ actual Lua handlers, fragmentation, replay rejection, storage failure, default mute, bench beep, weak fix, low battery, reconnect
+PASS  incorrect key, modified authentication tag, wrong frame direction
+PASS  offline test suite completed
+
+test_stage
+PASS browser exports -> matching ZIP & private LuaTools folder -> staged Lua boot. BLE, SIM probe, remote certificate, access tokens, no overwrite.

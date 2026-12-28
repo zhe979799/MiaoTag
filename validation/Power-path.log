@@ -1,0 +1,4 @@
+3 37.85061 {'q_mOhm': [45, 45], 'q_A_at_2A': [1.01662, 0.98338], 'total_mOhm': 37.85061}
+2 37.90362 {'q_mOhm': [45, 45], 'q_A_at_2A': [1.01571, 0.98429], 'total_mOhm': 37.90362}
+1 37.66932 {'q_mOhm': [45, 45], 'q_A_at_2A': [1.01545, 0.98455], 'total_mOhm': 37.66932}
+PASS two boards, two copper links, 3 grid resolutions, U1.7 and U1.8, discrete network controls 3374.661 mV

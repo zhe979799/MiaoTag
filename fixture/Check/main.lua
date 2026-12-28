@@ -1,11 +1,11 @@
--- A5 工装首检，独立程序。拔出 SIM、限流供电、天线接妥后再开机。保留调试 USB。
+-- A7 工装首检，独立程序。拔出 SIM、限流供电、天线接妥后再开机。保留调试 USB。
 PROJECT="MiaoTag_Check"
-VERSION="005.000.004"
+VERSION="007.000.000"
 sys=sys or require("sys")
 local fault,waiting,active=0,0,false
 local function report(code,item,value)
     if code=="FAIL" then fault=fault+1 elseif code=="CHECK" then waiting=waiting+1 end
-    log.info("A5CHECK",code,item,value or "-")
+    log.info("A7CHECK",code,item,value or "-")
 end
 local function api()
     local missing=0
@@ -138,7 +138,7 @@ local function run()
     gnss()
 end
 sys.taskInit(function()
-    log.info("A5CHECK","START",VERSION)
+    log.info("A7CHECK","START",VERSION)
     local ok=pcall(run)
     if active then
         if pm.GPS then pcall(pm.power,pm.GPS,false) end
@@ -146,6 +146,6 @@ sys.taskInit(function()
     end
     if active then pcall(uart.close,2) end
     if not ok then report("FAIL","RUNTIME") end
-    log.info("A5CHECK","END",fault>0 and "FAIL" or waiting>0 and "CHECK" or "PASS")
+    log.info("A7CHECK","END",fault>0 and "FAIL" or waiting>0 and "CHECK" or "PASS")
 end)
 sys.run()

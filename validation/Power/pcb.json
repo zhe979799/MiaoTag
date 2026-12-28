@@ -1,0 +1,1200 @@
+{
+ "version": "2.0.0",
+ "projectId": "56c6bca20016c1c30268443a48642d3252d22a5b3d5c0d9d37040b7306e9d0e9",
+ "components": {
+  "mtU2": {
+   "props": {
+    "Footprint": "a9ded674c516b0aa",
+    "Designator": "U2",
+    "Value": "TP4056-4.2",
+    "Name": "TP4056-4.2",
+    "Add into BOM": "yes",
+    "Manufacturer Part": "TP4056-42-ESOP8",
+    "LCSC Reference": "C16581",
+    "Manufacturer": "TOPPOWER",
+    "Unique ID": "mtU2",
+    "Reuse Block": "",
+    "Group ID": "",
+    "Channel ID": "$1I8",
+    "DeviceName": "TP4056_ESOP8_TP4056-4.2",
+    "FootprintName": "MT_ESOP8",
+    "Device": "e3973a080b7c6b72",
+    "PCB Layer": "BottomLayer",
+    "Convert to PCB": "yes"
+   },
+   "footprintAttrKeys": [
+    "Footprint",
+    "Designator"
+   ],
+   "pinInfoMap": {
+    "1": {
+     "name": "",
+     "number": "1",
+     "net": "TEMP",
+     "pinClass": "",
+     "pinDifferentialPairClass": ""
+    },
+    "2": {
+     "name": "",
+     "number": "2",
+     "net": "PROG",
+     "pinClass": "",
+     "pinDifferentialPairClass": ""
+    },
+    "3": {
+     "name": "",
+     "number": "3",
+     "net": "GND",
+     "pinClass": "",
+     "pinDifferentialPairClass": ""
+    },
+    "4": {
+     "name": "",
+     "number": "4",
+     "net": "VCHG",
+     "pinClass": "",
+     "pinDifferentialPairClass": ""
+    },
+    "5": {
+     "name": "",
+     "number": "5",
+     "net": "BAT",
+     "pinClass": "",
+     "pinDifferentialPairClass": ""
+    },
+    "6": {
+     "name": "",
+     "number": "6",
+     "net": "",
+     "pinClass": "",
+     "pinDifferentialPairClass": ""
+    },
+    "7": {
+     "name": "",
+     "number": "7",
+     "net": "CHG_N",
+     "pinClass": "",
+     "pinDifferentialPairClass": ""
+    },
+    "8": {
+     "name": "",
+     "number": "8",
+     "net": "VCHG",
+     "pinClass": "",
+     "pinDifferentialPairClass": ""
+    },
+    "9": {
+     "name": "",
+     "number": "9",
+     "net": "GND",
+     "pinClass": "",
+     "pinDifferentialPairClass": ""
+    }
+   },
+   "altLibs": {}
+  },
+  "mtQ1": {
+   "props": {
+    "Footprint": "f74dc14b6c889189",
+    "Designator": "Q1",
+    "Value": "DMP2035U-7",
+    "Name": "DMP2035U-7",
+    "Add into BOM": "yes",
+    "Manufacturer Part": "DMP2035U-7",
+    "LCSC Reference": "C110499",
+    "Manufacturer": "DIODES",
+    "Unique ID": "mtQ1",
+    "Reuse Block": "",
+    "Group ID": "",
+    "Channel ID": "$1I20",
+    "DeviceName": "PMOS_SOT23_DMP2035U-7",
+    "FootprintName": "MT_SOT23",
+    "Device": "d899abbb4e999ab1",
+    "PCB Layer": "BottomLayer",
+    "Convert to PCB": "yes"
+   },
+   "footprintAttrKeys": [
+    "Footprint",
+    "Designator"
+   ],
+   "pinInfoMap": {
+    "1": {
+     "name": "",
+     "number": "1",
+     "net": "VCHG",
+     "pinClass": "",
+     "pinDifferentialPairClass": ""
+    },
+    "2": {
+     "name": "",
+     "number": "2",
+     "net": "BAT",
+     "pinClass": "",
+     "pinDifferentialPairClass": ""
+    },
+    "3": {
+     "name": "",
+     "number": "3",
+     "net": "VBAT",
+     "pinClass": "",
+     "pinDifferentialPairClass": ""
+    }
+   },
+   "altLibs": {}
+  },
+  "mtQ2": {
+   "props": {
+    "Footprint": "f74dc14b6c889189",
+    "Designator": "Q2",
+    "Value": "DMP2035U-7",
+    "Name": "DMP2035U-7",
+    "Add into BOM": "yes",
+    "Manufacturer Part": "DMP2035U-7",
+    "LCSC Reference": "C110499",
+    "Manufacturer": "DIODES",
+    "Unique ID": "mtQ2",
+    "Reuse Block": "",
+    "Group ID": "",
+    "Channel ID": "$1I21",
+    "DeviceName": "PMOS_SOT23_DMP2035U-7",
+    "FootprintName": "MT_SOT23",
+    "Device": "d899abbb4e999ab1",
+    "PCB Layer": "BottomLayer",
+    "Convert to PCB": "yes"
+   },
+   "footprintAttrKeys": [
+    "Footprint",
+    "Designator"
+   ],
+   "pinInfoMap": {
+    "1": {
+     "name": "",
+     "number": "1",
+     "net": "VCHG",
+     "pinClass": "",
+     "pinDifferentialPairClass": ""
+    },
+    "2": {
+     "name": "",
+     "number": "2",
+     "net": "BAT",
+     "pinClass": "",
+     "pinDifferentialPairClass": ""
+    },
+    "3": {
+     "name": "",
+     "number": "3",
+     "net": "VBAT",
+     "pinClass": "",
+     "pinDifferentialPairClass": ""
+    }
+   },
+   "altLibs": {}
+  },
+  "mtJ1": {
+   "props": {
+    "Footprint": "e3cc479cb7b9d94a",
+    "Designator": "J1",
+    "Value": "LiPo + NTC",
+    "Name": "LiPo + NTC",
+    "Add into BOM": "no",
+    "Manufacturer Part": "LiPo + NTC",
+    "Unique ID": "mtJ1",
+    "Reuse Block": "",
+    "Group ID": "",
+    "Channel ID": "$1I19",
+    "DeviceName": "Battery_PACK_LiPo_p_NTC",
+    "FootprintName": "MT_PACK",
+    "Device": "c51e1d0e985e9995",
+    "PCB Layer": "BottomLayer",
+    "Convert to PCB": "yes"
+   },
+   "footprintAttrKeys": [
+    "Footprint",
+    "Designator"
+   ],
+   "pinInfoMap": {
+    "1": {
+     "name": "",
+     "number": "1",
+     "net": "BAT",
+     "pinClass": "",
+     "pinDifferentialPairClass": ""
+    },
+    "2": {
+     "name": "",
+     "number": "2",
+     "net": "GND",
+     "pinClass": "",
+     "pinDifferentialPairClass": ""
+    },
+    "3": {
+     "name": "",
+     "number": "3",
+     "net": "NTC",
+     "pinClass": "",
+     "pinDifferentialPairClass": ""
+    }
+   },
+   "altLibs": {}
+  },
+  "mtD1": {
+   "props": {
+    "Footprint": "e31e9f71d847fb03",
+    "Designator": "D1",
+    "Value": "SS14",
+    "Name": "SS14",
+    "Add into BOM": "yes",
+    "Manufacturer Part": "SS14 SMA",
+    "LCSC Reference": "C2920036",
+    "Manufacturer": "Yint",
+    "Unique ID": "mtD1",
+    "Reuse Block": "",
+    "Group ID": "",
+    "Channel ID": "$1I6",
+    "DeviceName": "D_SMA_SS14",
+    "FootprintName": "MT_SMA",
+    "Device": "f1c469105cadb97a",
+    "PCB Layer": "TopLayer",
+    "Convert to PCB": "yes"
+   },
+   "footprintAttrKeys": [
+    "Footprint",
+    "Designator"
+   ],
+   "pinInfoMap": {
+    "1": {
+     "name": "",
+     "number": "1",
+     "net": "VCHG",
+     "pinClass": "",
+     "pinDifferentialPairClass": ""
+    },
+    "2": {
+     "name": "",
+     "number": "2",
+     "net": "VBUS",
+     "pinClass": "",
+     "pinDifferentialPairClass": ""
+    }
+   },
+   "altLibs": {}
+  },
+  "mtD2": {
+   "props": {
+    "Footprint": "227e199fb8e2caf1",
+    "Designator": "D2",
+    "Value": "PESD5V0S1BB",
+    "Name": "PESD5V0S1BB",
+    "Add into BOM": "yes",
+    "Manufacturer Part": "PESD5V0S1BB",
+    "LCSC Reference": "C2936981",
+    "Manufacturer": "TECH PUBLIC",
+    "Unique ID": "mtD2",
+    "Reuse Block": "",
+    "Group ID": "",
+    "Channel ID": "$1I7",
+    "DeviceName": "TVS_SOD523_PESD5V0S1BB",
+    "FootprintName": "MT_SOD523",
+    "Device": "8a82b1de8ab06d34",
+    "PCB Layer": "TopLayer",
+    "Convert to PCB": "yes"
+   },
+   "footprintAttrKeys": [
+    "Footprint",
+    "Designator"
+   ],
+   "pinInfoMap": {
+    "1": {
+     "name": "",
+     "number": "1",
+     "net": "VBUS",
+     "pinClass": "",
+     "pinDifferentialPairClass": ""
+    },
+    "2": {
+     "name": "",
+     "number": "2",
+     "net": "GND",
+     "pinClass": "",
+     "pinDifferentialPairClass": ""
+    }
+   },
+   "altLibs": {}
+  },
+  "mtLED1": {
+   "props": {
+    "Footprint": "6f0f3640398ffaca",
+    "Designator": "LED1",
+    "Value": "RED",
+    "Name": "RED",
+    "Add into BOM": "yes",
+    "Manufacturer Part": "KT-0603R",
+    "LCSC Reference": "C2286",
+    "Manufacturer": "KENTO",
+    "Unique ID": "mtLED1",
+    "Reuse Block": "",
+    "Group ID": "",
+    "Channel ID": "$1I18",
+    "DeviceName": "LED_LED0603_RED",
+    "FootprintName": "MT_LED0603",
+    "Device": "dfd6cc831850f6f5",
+    "PCB Layer": "BottomLayer",
+    "Convert to PCB": "yes"
+   },
+   "footprintAttrKeys": [
+    "Footprint",
+    "Designator"
+   ],
+   "pinInfoMap": {
+    "1": {
+     "name": "",
+     "number": "1",
+     "net": "CHG_N",
+     "pinClass": "",
+     "pinDifferentialPairClass": ""
+    },
+    "2": {
+     "name": "",
+     "number": "2",
+     "net": "LED_A",
+     "pinClass": "",
+     "pinDifferentialPairClass": ""
+    }
+   },
+   "altLibs": {}
+  },
+  "mtR1": {
+   "props": {
+    "Footprint": "4b86cf1140948387",
+    "Designator": "R1",
+    "Value": "10k",
+    "Name": "10k",
+    "Add into BOM": "yes",
+    "Manufacturer Part": "0402WGF1002TCE",
+    "LCSC Reference": "C25744",
+    "Manufacturer": "UNI-ROYAL",
+    "Unique ID": "mtR1",
+    "Reuse Block": "",
+    "Group ID": "",
+    "Channel ID": "$1I13",
+    "DeviceName": "R_R0402_10k",
+    "FootprintName": "MT_R0402",
+    "Device": "b02c3eb6b472fbb0",
+    "PCB Layer": "BottomLayer",
+    "Convert to PCB": "yes"
+   },
+   "footprintAttrKeys": [
+    "Footprint",
+    "Designator"
+   ],
+   "pinInfoMap": {
+    "1": {
+     "name": "",
+     "number": "1",
+     "net": "PROG",
+     "pinClass": "",
+     "pinDifferentialPairClass": ""
+    },
+    "2": {
+     "name": "",
+     "number": "2",
+     "net": "GND",
+     "pinClass": "",
+     "pinDifferentialPairClass": ""
+    }
+   },
+   "altLibs": {}
+  },
+  "mtR2": {
+   "props": {
+    "Footprint": "4b86cf1140948387",
+    "Designator": "R2",
+    "Value": "6.8k",
+    "Name": "6.8k",
+    "Add into BOM": "yes",
+    "Manufacturer Part": "0402WGF6801TCE",
+    "LCSC Reference": "C25917",
+    "Manufacturer": "UNI-ROYAL",
+    "Unique ID": "mtR2",
+    "Reuse Block": "",
+    "Group ID": "",
+    "Channel ID": "$1I14",
+    "DeviceName": "R_R0402_6.8k",
+    "FootprintName": "MT_R0402",
+    "Device": "6e5f2fd27cdac27e",
+    "PCB Layer": "BottomLayer",
+    "Convert to PCB": "yes"
+   },
+   "footprintAttrKeys": [
+    "Footprint",
+    "Designator"
+   ],
+   "pinInfoMap": {
+    "1": {
+     "name": "",
+     "number": "1",
+     "net": "VCHG",
+     "pinClass": "",
+     "pinDifferentialPairClass": ""
+    },
+    "2": {
+     "name": "",
+     "number": "2",
+     "net": "TEMP",
+     "pinClass": "",
+     "pinDifferentialPairClass": ""
+    }
+   },
+   "altLibs": {}
+  },
+  "mtR3": {
+   "props": {
+    "Footprint": "4b86cf1140948387",
+    "Designator": "R3",
+    "Value": "1M",
+    "Name": "1M",
+    "Add into BOM": "yes",
+    "Manufacturer Part": "0402WGF1004TCE",
+    "LCSC Reference": "C26083",
+    "Manufacturer": "UNI-ROYAL",
+    "Unique ID": "mtR3",
+    "Reuse Block": "",
+    "Group ID": "",
+    "Channel ID": "$1I15",
+    "DeviceName": "R_R0402_1M",
+    "FootprintName": "MT_R0402",
+    "Device": "1f6e94efb92220e6",
+    "PCB Layer": "BottomLayer",
+    "Convert to PCB": "yes"
+   },
+   "footprintAttrKeys": [
+    "Footprint",
+    "Designator"
+   ],
+   "pinInfoMap": {
+    "1": {
+     "name": "",
+     "number": "1",
+     "net": "TEMP",
+     "pinClass": "",
+     "pinDifferentialPairClass": ""
+    },
+    "2": {
+     "name": "",
+     "number": "2",
+     "net": "GND",
+     "pinClass": "",
+     "pinDifferentialPairClass": ""
+    }
+   },
+   "altLibs": {}
+  },
+  "mtR4": {
+   "props": {
+    "Footprint": "4b86cf1140948387",
+    "Designator": "R4",
+    "Value": "470R",
+    "Name": "470R",
+    "Add into BOM": "yes",
+    "Manufacturer Part": "0402WGF4700TCE",
+    "LCSC Reference": "C25117",
+    "Manufacturer": "UNI-ROYAL",
+    "Unique ID": "mtR4",
+    "Reuse Block": "",
+    "Group ID": "",
+    "Channel ID": "$1I16",
+    "DeviceName": "R_R0402_470R",
+    "FootprintName": "MT_R0402",
+    "Device": "8c238d1ff4f92ffd",
+    "PCB Layer": "BottomLayer",
+    "Convert to PCB": "yes"
+   },
+   "footprintAttrKeys": [
+    "Footprint",
+    "Designator"
+   ],
+   "pinInfoMap": {
+    "1": {
+     "name": "",
+     "number": "1",
+     "net": "TEMP",
+     "pinClass": "",
+     "pinDifferentialPairClass": ""
+    },
+    "2": {
+     "name": "",
+     "number": "2",
+     "net": "NTC",
+     "pinClass": "",
+     "pinDifferentialPairClass": ""
+    }
+   },
+   "altLibs": {}
+  },
+  "mtR5": {
+   "props": {
+    "Footprint": "4b86cf1140948387",
+    "Designator": "R5",
+    "Value": "10k",
+    "Name": "10k",
+    "Add into BOM": "yes",
+    "Manufacturer Part": "0402WGF1002TCE",
+    "LCSC Reference": "C25744",
+    "Manufacturer": "UNI-ROYAL",
+    "Unique ID": "mtR5",
+    "Reuse Block": "",
+    "Group ID": "",
+    "Channel ID": "$1I22",
+    "DeviceName": "R_R0402_10k",
+    "FootprintName": "MT_R0402",
+    "Device": "b02c3eb6b472fbb0",
+    "PCB Layer": "BottomLayer",
+    "Convert to PCB": "yes"
+   },
+   "footprintAttrKeys": [
+    "Footprint",
+    "Designator"
+   ],
+   "pinInfoMap": {
+    "1": {
+     "name": "",
+     "number": "1",
+     "net": "GND",
+     "pinClass": "",
+     "pinDifferentialPairClass": ""
+    },
+    "2": {
+     "name": "",
+     "number": "2",
+     "net": "VCHG",
+     "pinClass": "",
+     "pinDifferentialPairClass": ""
+    }
+   },
+   "altLibs": {}
+  },
+  "mtR6": {
+   "props": {
+    "Footprint": "4b86cf1140948387",
+    "Designator": "R6",
+    "Value": "2.7k",
+    "Name": "2.7k",
+    "Add into BOM": "yes",
+    "Manufacturer Part": "0402WGF2701TCE",
+    "LCSC Reference": "C25885",
+    "Manufacturer": "UNI-ROYAL",
+    "Unique ID": "mtR6",
+    "Reuse Block": "",
+    "Group ID": "",
+    "Channel ID": "$1I17",
+    "DeviceName": "R_R0402_2.7k",
+    "FootprintName": "MT_R0402",
+    "Device": "313e2f902a93d053",
+    "PCB Layer": "BottomLayer",
+    "Convert to PCB": "yes"
+   },
+   "footprintAttrKeys": [
+    "Footprint",
+    "Designator"
+   ],
+   "pinInfoMap": {
+    "1": {
+     "name": "",
+     "number": "1",
+     "net": "LED_A",
+     "pinClass": "",
+     "pinDifferentialPairClass": ""
+    },
+    "2": {
+     "name": "",
+     "number": "2",
+     "net": "VCHG",
+     "pinClass": "",
+     "pinDifferentialPairClass": ""
+    }
+   },
+   "altLibs": {}
+  },
+  "mtC1": {
+   "props": {
+    "Footprint": "5100c916b931283d",
+    "Designator": "C1",
+    "Value": "10u/10V",
+    "Name": "10u/10V",
+    "Add into BOM": "yes",
+    "Manufacturer Part": "CL21A106KPFNNNE",
+    "LCSC Reference": "C17024",
+    "Manufacturer": "Samsung",
+    "Unique ID": "mtC1",
+    "Reuse Block": "",
+    "Group ID": "",
+    "Channel ID": "$1I9",
+    "DeviceName": "C_C0805_10u-10V",
+    "FootprintName": "MT_C0805",
+    "Device": "060e2df677b15533",
+    "PCB Layer": "BottomLayer",
+    "Convert to PCB": "yes"
+   },
+   "footprintAttrKeys": [
+    "Footprint",
+    "Designator"
+   ],
+   "pinInfoMap": {
+    "1": {
+     "name": "",
+     "number": "1",
+     "net": "VCHG",
+     "pinClass": "",
+     "pinDifferentialPairClass": ""
+    },
+    "2": {
+     "name": "",
+     "number": "2",
+     "net": "GND",
+     "pinClass": "",
+     "pinDifferentialPairClass": ""
+    }
+   },
+   "altLibs": {}
+  },
+  "mtC2": {
+   "props": {
+    "Footprint": "5100c916b931283d",
+    "Designator": "C2",
+    "Value": "10u/10V",
+    "Name": "10u/10V",
+    "Add into BOM": "yes",
+    "Manufacturer Part": "CL21A106KPFNNNE",
+    "LCSC Reference": "C17024",
+    "Manufacturer": "Samsung",
+    "Unique ID": "mtC2",
+    "Reuse Block": "",
+    "Group ID": "",
+    "Channel ID": "$1I11",
+    "DeviceName": "C_C0805_10u-10V",
+    "FootprintName": "MT_C0805",
+    "Device": "060e2df677b15533",
+    "PCB Layer": "BottomLayer",
+    "Convert to PCB": "yes"
+   },
+   "footprintAttrKeys": [
+    "Footprint",
+    "Designator"
+   ],
+   "pinInfoMap": {
+    "1": {
+     "name": "",
+     "number": "1",
+     "net": "BAT",
+     "pinClass": "",
+     "pinDifferentialPairClass": ""
+    },
+    "2": {
+     "name": "",
+     "number": "2",
+     "net": "GND",
+     "pinClass": "",
+     "pinDifferentialPairClass": ""
+    }
+   },
+   "altLibs": {}
+  },
+  "mtC22": {
+   "props": {
+    "Footprint": "530631f6181d423b",
+    "Designator": "C22",
+    "Value": "100n",
+    "Name": "100n",
+    "Add into BOM": "yes",
+    "Manufacturer Part": "CL05B104KO5NNNC",
+    "LCSC Reference": "C1525",
+    "Manufacturer": "Samsung",
+    "Unique ID": "mtC22",
+    "Reuse Block": "",
+    "Group ID": "",
+    "Channel ID": "$1I10",
+    "DeviceName": "C_C0402_100n",
+    "FootprintName": "MT_C0402",
+    "Device": "cb73e7fd5f545876",
+    "PCB Layer": "BottomLayer",
+    "Convert to PCB": "yes"
+   },
+   "footprintAttrKeys": [
+    "Footprint",
+    "Designator"
+   ],
+   "pinInfoMap": {
+    "1": {
+     "name": "",
+     "number": "1",
+     "net": "VCHG",
+     "pinClass": "",
+     "pinDifferentialPairClass": ""
+    },
+    "2": {
+     "name": "",
+     "number": "2",
+     "net": "GND",
+     "pinClass": "",
+     "pinDifferentialPairClass": ""
+    }
+   },
+   "altLibs": {}
+  },
+  "mtC23": {
+   "props": {
+    "Footprint": "530631f6181d423b",
+    "Designator": "C23",
+    "Value": "100n",
+    "Name": "100n",
+    "Add into BOM": "yes",
+    "Manufacturer Part": "CL05B104KO5NNNC",
+    "LCSC Reference": "C1525",
+    "Manufacturer": "Samsung",
+    "Unique ID": "mtC23",
+    "Reuse Block": "",
+    "Group ID": "",
+    "Channel ID": "$1I12",
+    "DeviceName": "C_C0402_100n",
+    "FootprintName": "MT_C0402",
+    "Device": "cb73e7fd5f545876",
+    "PCB Layer": "BottomLayer",
+    "Convert to PCB": "yes"
+   },
+   "footprintAttrKeys": [
+    "Footprint",
+    "Designator"
+   ],
+   "pinInfoMap": {
+    "1": {
+     "name": "",
+     "number": "1",
+     "net": "BAT",
+     "pinClass": "",
+     "pinDifferentialPairClass": ""
+    },
+    "2": {
+     "name": "",
+     "number": "2",
+     "net": "GND",
+     "pinClass": "",
+     "pinDifferentialPairClass": ""
+    }
+   },
+   "altLibs": {}
+  },
+  "mtJ8": {
+   "props": {
+    "Footprint": "f5f5ee580a704aae",
+    "Designator": "J8",
+    "Value": "VBAT OUT",
+    "Name": "VBAT OUT",
+    "Add into BOM": "no",
+    "Manufacturer Part": "Cu 0.40 mm / 1.60 pitch",
+    "Unique ID": "mtJ8",
+    "Reuse Block": "",
+    "Group ID": "",
+    "Channel ID": "$1I23",
+    "DeviceName": "BoardLink_LINK_VBAT_OUT",
+    "FootprintName": "MT_LINK",
+    "Device": "38f4885e8fb5a13c",
+    "PCB Layer": "TopLayer",
+    "Convert to PCB": "yes"
+   },
+   "footprintAttrKeys": [
+    "Footprint",
+    "Designator"
+   ],
+   "pinInfoMap": {
+    "1": {
+     "name": "",
+     "number": "1",
+     "net": "VBAT",
+     "pinClass": "",
+     "pinDifferentialPairClass": ""
+    },
+    "2": {
+     "name": "",
+     "number": "2",
+     "net": "GND",
+     "pinClass": "",
+     "pinDifferentialPairClass": ""
+    }
+   },
+   "altLibs": {}
+  },
+  "mtJ201": {
+   "props": {
+    "Footprint": "5c3ac5b3f2bde9cb",
+    "Designator": "J201",
+    "Value": "USB-C 6P",
+    "Name": "USB-C 6P",
+    "Add into BOM": "yes",
+    "Manufacturer Part": "MLD-TYPE-C-6P-L6.5",
+    "LCSC Reference": "C52750851",
+    "Manufacturer": "Minlenda",
+    "Unique ID": "mtJ201",
+    "Reuse Block": "",
+    "Group ID": "",
+    "Channel ID": "$1I1",
+    "DeviceName": "USB6_USB6_USB-C_6P",
+    "FootprintName": "MT_USB6",
+    "Device": "e03ffd3d5a56a602",
+    "PCB Layer": "TopLayer",
+    "Convert to PCB": "yes"
+   },
+   "footprintAttrKeys": [
+    "Footprint",
+    "Designator"
+   ],
+   "pinInfoMap": {
+    "A1": {
+     "name": "",
+     "number": "A1",
+     "net": "GND",
+     "pinClass": "",
+     "pinDifferentialPairClass": ""
+    },
+    "B9": {
+     "name": "",
+     "number": "B9",
+     "net": "VBUS",
+     "pinClass": "",
+     "pinDifferentialPairClass": ""
+    },
+    "A5": {
+     "name": "",
+     "number": "A5",
+     "net": "CC1",
+     "pinClass": "",
+     "pinDifferentialPairClass": ""
+    },
+    "B5": {
+     "name": "",
+     "number": "B5",
+     "net": "CC2",
+     "pinClass": "",
+     "pinDifferentialPairClass": ""
+    },
+    "B4": {
+     "name": "",
+     "number": "B4",
+     "net": "VBUS",
+     "pinClass": "",
+     "pinDifferentialPairClass": ""
+    },
+    "A12": {
+     "name": "",
+     "number": "A12",
+     "net": "GND",
+     "pinClass": "",
+     "pinDifferentialPairClass": ""
+    },
+    "S1": {
+     "name": "",
+     "number": "S1",
+     "net": "GND",
+     "pinClass": "",
+     "pinDifferentialPairClass": ""
+    },
+    "S2": {
+     "name": "",
+     "number": "S2",
+     "net": "GND",
+     "pinClass": "",
+     "pinDifferentialPairClass": ""
+    },
+    "S3": {
+     "name": "",
+     "number": "S3",
+     "net": "GND",
+     "pinClass": "",
+     "pinDifferentialPairClass": ""
+    },
+    "S4": {
+     "name": "",
+     "number": "S4",
+     "net": "GND",
+     "pinClass": "",
+     "pinDifferentialPairClass": ""
+    }
+   },
+   "altLibs": {}
+  },
+  "mtR201": {
+   "props": {
+    "Footprint": "4b86cf1140948387",
+    "Designator": "R201",
+    "Value": "5.1k 1%",
+    "Name": "5.1k 1%",
+    "Add into BOM": "yes",
+    "Manufacturer Part": "0402WGF5101TCE",
+    "LCSC Reference": "C25905",
+    "Manufacturer": "UNI-ROYAL",
+    "Unique ID": "mtR201",
+    "Reuse Block": "",
+    "Group ID": "",
+    "Channel ID": "$1I3",
+    "DeviceName": "R_R0402_5.1k_1%",
+    "FootprintName": "MT_R0402",
+    "Device": "c9c58568b12c43a0",
+    "PCB Layer": "TopLayer",
+    "Convert to PCB": "yes"
+   },
+   "footprintAttrKeys": [
+    "Footprint",
+    "Designator"
+   ],
+   "pinInfoMap": {
+    "1": {
+     "name": "",
+     "number": "1",
+     "net": "CC1",
+     "pinClass": "",
+     "pinDifferentialPairClass": ""
+    },
+    "2": {
+     "name": "",
+     "number": "2",
+     "net": "GND",
+     "pinClass": "",
+     "pinDifferentialPairClass": ""
+    }
+   },
+   "altLibs": {}
+  },
+  "mtD201": {
+   "props": {
+    "Footprint": "167326f23d37010a",
+    "Designator": "D201",
+    "Value": "ESD5V",
+    "Name": "ESD5V",
+    "Add into BOM": "yes",
+    "Manufacturer Part": "LESD8LS5.0CT5G",
+    "LCSC Reference": "C172424",
+    "Manufacturer": "LRC",
+    "Unique ID": "mtD201",
+    "Reuse Block": "",
+    "Group ID": "",
+    "Channel ID": "$1I2",
+    "DeviceName": "TVS_SOD882_ESD5V",
+    "FootprintName": "MT_SOD882",
+    "Device": "2d9746b2f972bde4",
+    "PCB Layer": "TopLayer",
+    "Convert to PCB": "yes"
+   },
+   "footprintAttrKeys": [
+    "Footprint",
+    "Designator"
+   ],
+   "pinInfoMap": {
+    "1": {
+     "name": "",
+     "number": "1",
+     "net": "CC1",
+     "pinClass": "",
+     "pinDifferentialPairClass": ""
+    },
+    "2": {
+     "name": "",
+     "number": "2",
+     "net": "GND",
+     "pinClass": "",
+     "pinDifferentialPairClass": ""
+    }
+   },
+   "altLibs": {}
+  },
+  "mtR202": {
+   "props": {
+    "Footprint": "4b86cf1140948387",
+    "Designator": "R202",
+    "Value": "5.1k 1%",
+    "Name": "5.1k 1%",
+    "Add into BOM": "yes",
+    "Manufacturer Part": "0402WGF5101TCE",
+    "LCSC Reference": "C25905",
+    "Manufacturer": "UNI-ROYAL",
+    "Unique ID": "mtR202",
+    "Reuse Block": "",
+    "Group ID": "",
+    "Channel ID": "$1I5",
+    "DeviceName": "R_R0402_5.1k_1%",
+    "FootprintName": "MT_R0402",
+    "Device": "c9c58568b12c43a0",
+    "PCB Layer": "TopLayer",
+    "Convert to PCB": "yes"
+   },
+   "footprintAttrKeys": [
+    "Footprint",
+    "Designator"
+   ],
+   "pinInfoMap": {
+    "1": {
+     "name": "",
+     "number": "1",
+     "net": "CC2",
+     "pinClass": "",
+     "pinDifferentialPairClass": ""
+    },
+    "2": {
+     "name": "",
+     "number": "2",
+     "net": "GND",
+     "pinClass": "",
+     "pinDifferentialPairClass": ""
+    }
+   },
+   "altLibs": {}
+  },
+  "mtD202": {
+   "props": {
+    "Footprint": "167326f23d37010a",
+    "Designator": "D202",
+    "Value": "ESD5V",
+    "Name": "ESD5V",
+    "Add into BOM": "yes",
+    "Manufacturer Part": "LESD8LS5.0CT5G",
+    "LCSC Reference": "C172424",
+    "Manufacturer": "LRC",
+    "Unique ID": "mtD202",
+    "Reuse Block": "",
+    "Group ID": "",
+    "Channel ID": "$1I4",
+    "DeviceName": "TVS_SOD882_ESD5V",
+    "FootprintName": "MT_SOD882",
+    "Device": "2d9746b2f972bde4",
+    "PCB Layer": "TopLayer",
+    "Convert to PCB": "yes"
+   },
+   "footprintAttrKeys": [
+    "Footprint",
+    "Designator"
+   ],
+   "pinInfoMap": {
+    "1": {
+     "name": "",
+     "number": "1",
+     "net": "CC2",
+     "pinClass": "",
+     "pinDifferentialPairClass": ""
+    },
+    "2": {
+     "name": "",
+     "number": "2",
+     "net": "GND",
+     "pinClass": "",
+     "pinDifferentialPairClass": ""
+    }
+   },
+   "altLibs": {}
+  }
+ },
+ "designRule": {
+  "trackPhysics": {
+   "copperThickness1oz": {
+    "name": "copperThickness1oz",
+    "isDefault": true,
+    "unit": "mm",
+    "strokeValue": {
+     "1": {
+      "default": 0.254,
+      "min": 0.127,
+      "max": 2.54
+     }
+    }
+   },
+   "copperThickness2oz": {
+    "name": "copperThickness2oz",
+    "isDefault": false,
+    "unit": "mm",
+    "strokeValue": {
+     "1": {
+      "default": 0.254,
+      "min": 0.20299934,
+      "max": 2.54
+     }
+    }
+   }
+  },
+  "netRule": {
+   "BAT": {
+    "net": "BAT",
+    "ruleMap": {
+     "TrackPhysics": ""
+    }
+   },
+   "CC1": {
+    "net": "CC1",
+    "ruleMap": {
+     "TrackPhysics": ""
+    }
+   },
+   "CC2": {
+    "net": "CC2",
+    "ruleMap": {
+     "TrackPhysics": ""
+    }
+   },
+   "CHG_N": {
+    "net": "CHG_N",
+    "ruleMap": {
+     "TrackPhysics": ""
+    }
+   },
+   "GND": {
+    "net": "GND",
+    "ruleMap": {
+     "TrackPhysics": ""
+    }
+   },
+   "LED_A": {
+    "net": "LED_A",
+    "ruleMap": {
+     "TrackPhysics": ""
+    }
+   },
+   "NTC": {
+    "net": "NTC",
+    "ruleMap": {
+     "TrackPhysics": ""
+    }
+   },
+   "PROG": {
+    "net": "PROG",
+    "ruleMap": {
+     "TrackPhysics": ""
+    }
+   },
+   "TEMP": {
+    "net": "TEMP",
+    "ruleMap": {
+     "TrackPhysics": ""
+    }
+   },
+   "VBAT": {
+    "net": "VBAT",
+    "ruleMap": {
+     "TrackPhysics": ""
+    }
+   },
+   "VBUS": {
+    "net": "VBUS",
+    "ruleMap": {
+     "TrackPhysics": ""
+    }
+   },
+   "VCHG": {
+    "net": "VCHG",
+    "ruleMap": {
+     "TrackPhysics": ""
+    }
+   }
+  }
+ },
+ "netClass": {},
+ "equalLengthNetGroup": {},
+ "differentialPair": {},
+ "differentialPairGroups": {}
+}

@@ -1,0 +1,3 @@
+PASS Core 208 IPC pads, 96 copper groups, 172 isolated paste openings, 80 round PTH, 0 PTH slots, 2 NPTH
+Centered probe edge margins mm {'TP1': 0.209, 'TP2': 0.209, 'TP3': 0.207, 'TP4': 0.213, 'TP5': 0.25, 'TP6': 0.299, 'TP7': 0.297, 'TP8': 0.295, 'TP9': 0.296, 'TP10': 0.299}
+PASS Power 64 IPC pads, 13 copper groups, 55 isolated paste openings, 33 round PTH, 4 PTH slots, 0 NPTH

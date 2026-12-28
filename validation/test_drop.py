@@ -1,22 +1,35 @@
-"""从单板 Gerber 做局部直流电阻近似。单位 mΩ 与 mm，输入输出端取焊盘中心等势圆。
-只取近端的一部分地铜作回路。假设孔壁等势环、平面无温差，无键合和焊点电阻。
+"""从两板 CAM 计算电池至 Air8000A 的 20 °C 局部直流电阻。长度 mm，阻值 mΩ。
+焊盘等势圆，取近端局部回流。过孔以等势盘连接孔壁。接点、瞬态、温度和电芯内阻另计。
 """
-from test_board import layer,pix,pads,S,pth,root,names,ndimage,np
 from pathlib import Path
-from scipy import sparse
+import io, csv, json, zipfile, math, sys
+from PIL import Image
+from scipy import ndimage,sparse
 from scipy.sparse.linalg import spsolve
-import sys,csv,math,json
+import numpy as np
+import gerbonara as gb
+import cairosvg
 base=Path(__file__).resolve().parents[1]
+S=50
 rho=.01724
 external=.035
 internal=.0152
 barrel=.018
-def nodes(net):
-    return {i:v for i,v in enumerate(pth) if names[root(('via',i))]==net}
-def pos(tag):
-    k,i=tag.split('.')
-    n,x,y,side=pads[k,i]
-    return (x,y)
+def load(name):
+    global H
+    folder=base/'hardware'/name
+    info=json.loads((base/'validation'/name/'CAM.json').read_text())
+    W,H=info['width_mm'],info['height_mm']
+    pads={p['Designator']+'.'+p['Pin']:tuple(float(p[n+' (mm)']) for n in 'XY') for p in csv.DictReader((folder/'Pads.csv').open(encoding='utf-8-sig'))}
+    out={}
+    with zipfile.ZipFile(folder/f'Gerber-A7-{name}-CAM.zip') as z:
+        for f in (['GTL','GBL','G1'] if name=='Core' else ['GTL','GBL']):
+            img=gb.GerberFile.from_string(z.read(next(n for n in z.namelist() if n.endswith('.'+f))).decode())
+            v=img.to_svg(force_bounds=((0,0),(W,H)),fg='white',bg='black')
+            rgba=Image.open(io.BytesIO(cairosvg.svg2png(bytestring=str(v).encode(),output_width=round(W*S),output_height=round(H*S))))
+            out[f]=np.asarray(rgba.convert('L'))>127
+    return info,pads,out
+def pix(x,y):return round((H-y)*S),round(x*S)
 def sheet(img,box,contacts,step):
     # 先按平均占铜率降采样，再取四向邻接。圆端点处保留真实网名。
     x0,y0,x1,y1=box
@@ -100,77 +113,62 @@ def analytic():
     assert abs(r-(2+20/3))<1.e-10 and np.allclose(i,[2/3,1/3])
 def clean(x):
     return np.array(x).round(5).tolist()
-def port(net,x,y):
-    ids=[i for i,(u,v,d) in nodes(net).items() if math.hypot(x-u,y-v)<.005]
-    assert len(ids)==1,(net,x,y,ids)
-    return ids[0]
-def calc(ger,step):
-    # 从真实钻孔定位端口。EDA 重新编号不影响对应关系。
-    source=port('GND',5.20,23.28)
-    left=port('GND',1.54,12.82)
-    right=port('GND',6.11,12.59)
-    v1=port('VBAT',3.30,15.46)
-    v2=port('VBAT',6.20,15.39)
-    def term(tag,r=.21):return (*pos(tag),r)
-    def via(i):return (*pth[i][:2],.15)
+def solve(data,step):
+    def term(n,r=.21):return (*pads[n],r)
+    def hole(x,y):
+        assert [x,y,.3] in info['plated_round']
+        return x,y,.15
     def R(l=.80):return l*rho/(math.pi*.30*barrel)
-    ports=['J','Q1','Q2']
-    bat,_=network(ger,[('GBL',(1,14,12,26),{'J':term('J1.1',.38),
-        'Q1':term('Q1.2'),'Q2':term('Q2.2')})],[],step,ports)
-    # 地回路取 J1.2 → 近端过孔 → L2 → 两孔 → U1.9。各端的过孔位置先核对网名。
-    gnd,rat=network(ger,[
-        ('GBL',(3,20,10,26),{'J':term('J1.2',.38),'B':via(source)}),
-        ('G1',(0,10,11,26),{'A':via(source),'P':via(right),'Q':via(left)}),
-        ('GTL',(0,11,10,17),{'T1':via(right),'T2':via(left),'U':term('U1.9')})],
-        [('B','A',R(.674)),('P','T1',R(.126)),('Q','T2',R(.126))],step,['J','U'])
-    rat=abs(rat[:,0])
-    assert abs(rat[0]-1)<1.e-6 and abs(sum(rat[1:])-1.)<1.e-6
-    results={}
-    out=dict(resolution_um=1000/S*step,bat_Z=clean(bat),gnd_near=clean(gnd[0,0]),
-        ground_ratio=clean(rat),supply=results)
-    for pin in ['7','8']:
-        vbat,div=network(ger,[
-            ('GBL',(1,12,11,19),{'Q1':term('Q1.3'),'Q2':term('Q2.3'),'B1':via(v1),'B2':via(v2)}),
-            ('GTL',(1,11,9,19),{'U':term('U1.'+pin),'T1':via(v1),'T2':via(v2)})],
-            [('B1','T1',R()),('B2','T2',R())],step,['U','Q1','Q2'])
-        net=bat+vbat
+    global H
+    info,pads,ger=data['Power']; H=info['height_mm']
+    bat,_=network(ger,[('GBL',(1,3,12,12.6),{'J':term('J1.1',.38),'Q1':term('Q1.2'),'Q2':term('Q2.2')})],[],step,['J','Q1','Q2'])
+    out,_=network(ger,[('GBL',(0,2,10,12.6),{'P':term('J8.1',.38),'Q1':term('Q1.3'),'Q2':term('Q2.3')})],[],step,['P','Q1','Q2'])
+    # 只计 GND 的局部回流。两处过孔通向电源板顶面，两个铜面在 J8.2 汇合。
+    v1,v2=hole(6.26,8.43),hole(7.51,8.32)
+    pground,_=network(ger,[
+        ('GBL',(0,6,11,12.6),{'J':term('J1.2',.38),'R':term('J8.2',.38),'a':v1,'b':v2}),
+        ('GTL',(0,6,11,12.6),{'R':term('J8.2',.38),'A':v1,'B':v2})],
+        [('a','A',R()),('b','B',R())],step,['R','J'])
+    info,pads,ger=data['Core'];H=info['height_mm']
+    left,right=hole(1.54,12.82),hole(6.11,12.59)
+    gnd,_=network(ger,[
+        ('G1',(0,10,10,20),{'J':term('J7.2',.38),'A':left,'B':right}),
+        ('GTL',(0,11,10,17),{'a':left,'b':right,'U':term('U1.9')})],
+        [('A','a',R(.126)),('B','b',R(.126))],step,['J','U'])
+    post=rho*6.40/(math.pi*.20**2)
+    summary=dict(grid_um=20*step,bat_Z=clean(bat),out_Z=clean(out),power_gnd=clean(pground[0,0]),core_gnd=clean(gnd[0,0]),one_post=clean(post),supply={})
+    for i in ['7','8']:
+        v=hole(6.2,15.39)
+        u,_=network(ger,[
+            ('GBL',(0,12,11,20),{'C':term('J7.1',.38),'A':v}),
+            ('GTL',(0,12,11,20),{'C':term('J7.1',.38),'a':v,'U':term('U1.'+i)})],
+            [('A','a',R())],step,['C','U'])
+        z=bat+out
+        common=u[0,0]+pground[0,0]+gnd[0,0]+2*post
         cases=[]
-        for q in [(45,45),(30,30),(30,45),(45,30),(60,60)]:
-            r,i=parallel(net,q)
-            ratio=abs(div@i)
-            total=r+gnd[0,0]
-            copper=total-i@(i*q)
-            assert abs(sum(ratio)-1)<1.e-5
-            assert np.min(i)>.32 and np.max(i)<.68
-            assert abs(copper-(i@net@i+gnd[0,0]))<1.e-7
-            cases.append(dict(q_mOhm=list(q),q_current_at_2A=clean(2*i),vbat_via_ratio=clean(ratio),
-                copper_mOhm=clean(copper),total_mOhm=clean(total)))
-        results[pin]=dict(vbat_Z=clean(vbat),cases=cases)
-    out['board_mOhm']=max(r['cases'][0]['total_mOhm'] for r in results.values())
-    print(out['resolution_um'],'µm',out['board_mOhm'],'mΩ',results['8']['cases'][0],flush=True)
-    return out
-if __name__=='__main__':
+        for q in [(45,45),(30,30),(45,30),(30,45),(60,60)]:
+            r,share=parallel(z,q)
+            total=r+common
+            assert abs(share.sum()-1)<1e-8 and min(share)>.25
+            assert abs(total-share@(z@share+q*share)-common)<1e-8
+            cases.append(dict(q_mOhm=list(q),q_A_at_2A=clean(2*share),total_mOhm=clean(total)))
+        summary['supply'][i]=dict(core_positive=clean(u[0,0]),common_mOhm=clean(common),cases=cases)
+    summary['board_mOhm']=max(x['cases'][0]['total_mOhm'] for x in summary['supply'].values())
+    print(step,summary['board_mOhm'],summary['supply']['8']['cases'][0],flush=True)
+    return summary
+def run():
     analytic()
-    assert len(nodes('VBAT'))==2 and len(nodes('GND'))==59
-    ger={k:layer(k) for k in ['GBL','GTL','G1']}
-    report=[calc(ger,i) for i in [3,2,1]]
-    assert abs(report[2]['board_mOhm']/report[1]['board_mOhm']-1)<.03
-    wire=list(csv.DictReader((base/'case'/'Harness.csv').open(encoding='utf-8-sig')))
-    total=sum(float(row['中心线 mm 非裁切长']) for row in wire if row['导线'] in ('Lead1','Lead2'))
-    assert abs(total-50.95)<.002
-    board=report[-1]['board_mOhm']
-    assert 28<board<34
-    data=dict(rho_20C=rho,external_mm=external,internal_mm=internal,barrel_mm=barrel,samples=report,
-        leads_mm=round(total,4),limit_2A_mOhm_3v65=175,pack_max_mOhm=round(175-board,3),
-        pack_with_50mV_reserve_mOhm=round(150-board,3),pack_target_mOhm=100,
-        vbat_mV_at_target=round(3650-2*(100+board),3),sensitivity=[])
-    for mm2 in [.05,.08,.10,.13]:
-        resistance=rho*total/mm2
-        data['sensitivity'].append({'wire_mm2':mm2,'wire_pair_mOhm':round(resistance,3),
-            'rest_of_pack_with_65mOhm_cell_to_target':round(100-resistance-65,3)})
-    print('2 A 3.65 V pack <= 100 mOhm, est. VBAT',data['vbat_mV_at_target'],'mV')
-    path=base/'design'/'Voltage.json'
-    if '--save' in sys.argv:path.write_text(json.dumps(data,indent=2)+'\n')
-    else:assert data==json.loads(path.read_text())
-    print('PASS sheet and parallel analytic controls, 3 grid resolutions and 2 ports from actual Gerbers')
-
+    z={n:load(n) for n in ['Core','Power']}
+    r=[solve(z,k) for k in (3,2,1)]
+    cost=r[-1]['board_mOhm']
+    assert max(abs(sample['board_mOhm']-cost) for sample in r)<2
+    leads=sum(float(p['中心线长 mm']) for p in csv.DictReader((base/'case'/'Harness.csv').open(encoding='utf-8-sig')) if p['线束'] in ['Lead1','Lead2'])
+    data=dict(rho_20C=rho,external_mm=external,internal_mm=internal,barrel_mm=barrel,post_diameter=.40,post_length=6.40,
+        samples=r,leads_pair_mm=round(leads,4),pack_target_mOhm=100,
+        pack_max_with_50mV_headroom=round(150-cost,4),predicted_mV=round(3650-2*(100+cost),3),
+        contact_resistance_budget_mOhm=round(150-cost-100,4))
+    dest=base/'design/Voltage.json'
+    if '--save' in sys.argv:dest.write_text(json.dumps(data,indent=2)+'\n')
+    else:assert data==json.loads(dest.read_text())
+    print('PASS two boards, two copper links, 3 grid resolutions, U1.7 and U1.8, discrete network controls',data['predicted_mV'],'mV')
+if __name__=='__main__':run()

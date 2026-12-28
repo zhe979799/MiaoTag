@@ -1,0 +1,90 @@
+{
+  "name": "MiaoTag-A7-Power",
+  "owner_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "creator_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "created_at": "2026-12-28 14:17:55",
+  "updated_at": "2026-12-28 14:17:55",
+  "modifier_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "content": "Air8000A / A7 / Power",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 10000,
+  "g_ticket": 10000,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "default_sheet": "",
+  "branch_uuid": "",
+  "pcb_count": 1,
+  "format": "folder",
+  "profile": {
+    "boards": {
+      "18155c0059ddd0c3": {
+        "uuid": "18155c0059ddd0c3",
+        "title": "A7 Power",
+        "zIndex": 1
+      }
+    },
+    "schematics": {
+      "4931eadff802c5c4": {
+        "uuid": "4931eadff802c5c4",
+        "name": "Power",
+        "board": "18155c0059ddd0c3",
+        "source": "",
+        "version": "1798438518034",
+        "updateTime": 1798438518034
+      }
+    },
+    "sheets": {
+      "948ff27e8db6285c": {
+        "uuid": "948ff27e8db6285c",
+        "title": "A7_Power",
+        "schematic_uuid": "4931eadff802c5c4",
+        "zIndex": 1,
+        "source": "",
+        "version": "1798438518034",
+        "updateTime": 1798438518034
+      }
+    },
+    "pcbs": {
+      "29868980beba3f05": {
+        "uuid": "29868980beba3f05",
+        "title": "A7_Power",
+        "board": "18155c0059ddd0c3",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1798438554551",
+        "updateTime": 1798438554551
+      }
+    },
+    "panels": {},
+    "blockSymbols": {},
+    "owner": {
+      "uuid": "0819f05c4eef4c71ace90d822a990e87"
+    },
+    "simSchematics": {},
+    "simulations": {}
+  },
+  "config": {
+    "defaultSheet": "",
+    "settings": {
+      "UNIVERSAL": {
+        "dataType": "UNIVERSAL",
+        "data": {
+          "allowLibRename": true,
+          "defaultNetName": true,
+          "wireMultipleNet": true,
+          "netFlagCrossLayerConnection": true,
+          "netLabelCrossPageConnection": true,
+          "busGenerateNetClass": true,
+          "relevanceDisplayRow": "SINGLE",
+          "relevanceBelongSchPage": "NAME",
+          "relevanceLocation": "ZONE",
+          "multipartCrossLayer": true,
+          "nonElectronicAddIntoBom": false,
+          "nonElectronicUpdatePcb": false
+        }
+      }
+    }
+  }
+}

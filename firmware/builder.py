@@ -1,4 +1,4 @@
-"""把无密钥的 A5 应用层脚本和设备页中共用的校验函数内联到离线向导。"""
+"""把无密钥的 A7 应用层脚本和设备页中共用的校验函数内联到离线向导。"""
 from pathlib import Path
 import base64, json, re, sys, zlib
 from stage import MODULES, SCHEMA
@@ -23,7 +23,7 @@ def generate():
         files.append([n,len(raw),zlib.crc32(raw),encode(zlib.compress(raw,9)[2:-4])])
     version=re.search('VERSION="([0-9.]+)"',(APP/'main.lua').read_text(encoding='utf-8'))[1]
     for k,value in {'BASECSS':css,'LOGO':logo,'SHARED':shared,'VERSION':version,
-          'BOARD':encode((BASE/'hardware/PCB-top.png').read_bytes()),
+          'BOARD':encode((BASE/'hardware/Core/PCB-top.png').read_bytes()),
           'SOURCES':json.dumps(files,separators=(',',':')),
           'SCHEMA':json.dumps('^(?:'+SCHEMA.pattern+')$')}.items():
         assert '{{'+k+'}}' in template

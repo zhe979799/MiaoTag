@@ -4,7 +4,10 @@ from math import log,exp
 import csv,itertools,json,sys
 BASE=Path(__file__).resolve().parents[1]
 def rows(file):
-    with open(BASE/'hardware'/file,encoding='utf-8-sig') as fp:return list(csv.DictReader(fp))
+    merged=[]
+    for b in ['Core','Power']:
+        with open(BASE/'hardware'/b/file,encoding='utf-8-sig') as fp:merged.extend(csv.DictReader(fp))
+    return merged
 parts={ref:p for p in rows('BOM.csv') for ref in p['Designator'].split(',')}
 nets={(p['Designator'],p['Pin']):p['Net'] for p in rows('Pads.csv')}
 def expect(ref,*seq):
@@ -33,7 +36,21 @@ def sweep(a,b,c):
     return dict(cold_C=limits(cold),hot_C=limits(hot),samples=len(cold)+len(hot))
 def report():
     expect('J1','BAT','GND','NTC')
-    expect('J2','DOCK5','GND')
+    expect('J7','VBAT','GND')
+    expect('J8','VBAT','GND')
+    expect('D2','VBUS','GND')
+    assert {n:v for (r,n),v in nets.items() if r=='J201'}==dict(A1='GND',B9='VBUS',A5='CC1',B5='CC2',B4='VBUS',A12='GND',S1='GND',S2='GND',S3='GND',S4='GND')
+    assert parts['J201']['Manufacturer Part']=='MLD-TYPE-C-6P-L6.5'
+    for ident in (1,2):
+        n='CC'+str(ident)
+        res='R20'+str(ident)
+        tvs='D20'+str(ident)
+        expect(res,n,'GND')
+        expect(tvs,n,'GND')
+        assert parts[res]['LCSC Part #']=='C25905' and parts[res]['Comment']=='5.1k 1%'
+        assert {r for (r,k),v in nets.items() if v==n}=={res,tvs,'J201'}
+    assert {r for (r,k),v in nets.items() if v=='VBUS'}=={'D1','D2','J201'}
+    assert {r for (r,k),v in nets.items() if v=='USB_5V'}=={'TP2','U1'}
     expect('U2','TEMP','PROG','GND','VCHG','BAT','NC','CHG_N','VCHG','GND')
     expect('Q2','VCHG','BAT','VBAT')
     expect('Q1','VCHG','BAT','VBAT')
@@ -42,7 +59,7 @@ def report():
     expect('R3','TEMP','GND')
     expect('R4','TEMP','NTC')
     expect('R5','GND','VCHG')
-    expect('D1','VCHG','DOCK5')
+    expect('D1','VCHG','VBUS')
     expect('R7','PWRKEY','GND')
     expect('L1','VANT','GNSS')
     expect('C8','RF_GNSS','GNSS')
